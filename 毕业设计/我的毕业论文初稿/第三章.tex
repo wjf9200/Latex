@@ -1,0 +1,100 @@
+
+\chapter{Carathéodory型延迟积分微分方程解的性质}
+\section{延迟积分微分方程的分段}
+
+在这一章中研究了在假设 \ref{ass:A1}-\ref{ass:A4} 下，方程\eqref{eq:DIDE}解的存在性和唯一性。接下来，使用以下等效表示来表示方程 \eqref{eq:DIDE} 的解，这在证明其性质和估计随机RK算法的误差时非常方便。对于 $ j=0,1,\ldots,n $ 和 $ t \in [0,\tau] $，定义如下：
+\begin{equation}
+	z(t):= \int_{t-\tau}^{t} x(s) \, ds
+\end{equation}
+\begin{equation}
+	z(t+j\tau ):= \int_{t+(j-1)\tau}^{t+j\tau} x(s) \, ds
+\end{equation}
+则有
+\begin{equation}
+	x'(t+j\tau) = f(t+j\tau, x(t+j\tau), z(t+j\tau )).
+\end{equation}
+
+因此，我们取 {$\phi_{-1}(t):=\varphi(t-\tau)$}，$\phi_j(t):= x(t+j\tau)$，对于 $ j=0,1,\ldots,n $，我们考虑以下初值问题的序列：
+\begin{equation}
+	\label{eqODE_j0}
+	\begin{cases}
+		\phi_j'(t) = g_j(t, \phi_j(t)), & t \in [0, \tau], \\
+		\phi_j(0) = \phi_{j-1}(\tau), 
+	\end{cases}
+\end{equation}
+
+其中$g_j(t,x):=f\!\left(t+j\tau,\;x,\;\int_{t-\tau}^{j\tau}x(s)\,ds+\int_{j\tau}^{t}x(s)\,ds\right)$ ，对于 $ (t, x) \in [0, \tau] \times \mathbb{R}^d $。那么，方程 \eqref{eq:DIDE} 的解可以写为：
+\begin{equation}
+	x(t) = \sum_{j=-1}^n \phi_j(t-j\tau) \cdot \mathbf{1}_{[j\tau, (j+1)\tau]}(t), \quad t \in [-\tau, (n+1)\tau].
+\end{equation}
+
+我们证明了以下关于延迟微分方程 \eqref{eq:DIDE} 解的存在性、唯一性和H\"older连续性的结果。我们将在下一节中使用此定理来证明随机RK算法的误差估计。
+
+\begin{theorem}
+	\label{sol_dde_prop_1}
+	设 $ n \in \mathbb{N} \cup \{0\} $，$ \tau \in (0, +\infty) $，$ x_0 \in \mathbb{R}^d $，且 $ f $，{$\varphi$} 满足假设 \ref{ass:A1}-\ref{ass:A4}。则存在唯一的绝对连续解 $ x = x(x_0, f) $，满足对于 $ j = 0, 1, \ldots, n $，有：
+	\begin{equation}
+		\label{upper_est_Kj}
+		\sup_{0 \leq t \leq \tau} |\phi_j(t)| \leq K_j
+	\end{equation}
+	
+	其中 {$K_{-1}:= \max_{t \in [-\tau, 0]} |\varphi(t)|$}，并且$|z(t)|\le \tau \cdot \max \{{{K}_{-1}},{{K}_{j}}\}:={{K}_{z}}$。
+	\begin{equation}
+		\label{def_K_j}
+		K_j = (1 + K_{j-1})(1 + K\tau) \cdot \exp\left((1 + K_{j-1}) K\tau \right).
+	\end{equation}
+	\begin{equation}
+		\sup_{t \in [0, (n+1)\tau]} |z(t)| \leq K_z.
+	\end{equation}
+	
+	
+	
+	
+	
+	
+	那么，对于所有 $ j = 0, 1, \ldots, n $，$ t, s \in [0, \tau] $，有：
+	\begin{equation}
+		\label{phi_j_Lipschitz}
+		|\phi_j(t) - \phi_j(s)| \leq (1 + K_{z})(1 + K_j) K |t - s|.
+	\end{equation}
+\end{theorem}
+
+{此定理的证明遵循了 \cite{difonzo2024existence} 中的定理 3.1。然而，由于初始条件和假设的不同，证明和结论中存在一些微妙的变化。具体来说，区别如下：}
+
+\begin{enumerate}
+	\item \cite{difonzo2024existence} 考虑了常数初始条件的情况，即 $ \varphi(t) = x_0 $ 对于 $ t \in [-\tau, 0] $，而在我们的延迟微分方程中，采用了一个一般的初始条件 $ \varphi(t) $，允许初始条件随时间变化。
+	
+	\item 与 \cite{difonzo2024existence} 中假设 A3 和 A4相比，我们对 $ f $ 施加了更强的假设 \ref{ass:A3} 和 \ref{ass:A4}，使得线性增长系数和 Lipschitz 条件是时间不变的。
+\end{enumerate}
+
+\begin{remark}
+	上述（2）中提到的变化导致了辅助常微分方程 \eqref{eqODE_j0} 的更强正则性：\cite{difonzo2024existence} 中引理7.1声明真解是霍尔德连续的，而在我们的假设下，精确解是 Lipschitz 连续的，如 \eqref{phi_j_Lipschitz} 所示。
+\end{remark}
+
+\section{归纳法证明解的存在和唯一性}
+
+\begin{proof}
+	按照 \cite{difonzo2024existence} 中定理 3.1 的证明方法，我们通过归纳法来进行证明。首先考虑 $ j=0 $ 的情况，并考虑以下初值问题：
+	
+	\begin{equation}
+		\label{eqODE_0}
+		\begin{cases}
+			\phi_0'(t) = g_0(t, \phi_0(t)), & t \in [0, \tau], \\
+			\phi_0(0) = \varphi(0),
+		\end{cases}
+	\end{equation}
+	
+	其中 $ g_0(t, x) = f(t, x, \phi_{-1}(t)) = f(t, x, x_0) $。显然，对于所有 $ t \in [0, \tau] $，函数 $ g_0(t, \cdot) $ 是连续的，并且对于所有 $ x \in \mathbb{R}^d $，函数 $ g_0(\cdot, x) $ 是 Borell 可测的。 {此外，由于 \eqref{assumpt_a3}，我们有 
+		$${|g_0(t,x)| \leq K(1+|z(t)|)(1+|x|) \leq K(1+K_{z})(1+|x|)}$$
+		对于所有 $ (t,x) \in [0, \tau] \times \mathbb{R}^d $，并且根据 \eqref{assumpt_a4}，存在 $ L \in (0, \infty) $，使得对于所有 $ t \in [0, \tau] $，$ x, y \in \mathbb{R}^d $，我们有：}
+	\begin{equation}
+		{|g_0(t,x)-g_0(t,y)| \leq L (1+|z(t)|) |x-y| \leq L(1+K_{z})|x-y|.}
+	\end{equation}
+	因此，根据引理 \ref{lem_ode_1}，我们知道方程 \eqref{eqODE_0}存在唯一的绝对连续解 $\phi_0: [0, \tau] \to \mathbb{R}^d$，并且满足 \eqref{upper_est_Kj}，其中 $ j=0 $。 {此外，依据引理 \ref{lem_ode_1}，我们得到 $\phi_0$ 满足 \eqref{phi_j_Lipschitz}，其中 $ j=0 $。}
+	
+	对于从 $ j $ 到 $ j+1 $ 的归纳步骤，我们可以直接遵循 \cite{difonzo2024existence} 中提供的方法，因为我们的假设 \ref{ass:A3} 和 \ref{ass:A4} 比 \cite[假设 A3 和 A4]{difonzo2024existence} 更强。需要特别注意的是，\cite[方程 (3.14)]{difonzo2024existence} 将被修改为：
+	\[
+	|\phi_{j+1}(t) - \phi_{j+1}(s)| \leq (1 + K_z)(1 + K_{j+1}) K |t - s|,
+	\]
+	这是由于我们的引理 \ref{lem_ode_1} 和 \cite{difonzo2024existence} 中引理7.1之间的差异。归纳证明到此结束。
+\end{proof}

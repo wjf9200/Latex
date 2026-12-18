@@ -1,0 +1,458 @@
+
+
+\chapter{\texorpdfstring{引 \quad 言}{引言}}
+\section{引言}
+
+过去几十年中，Volterra 型积分--微分方程数值方法的计算实现与理论分析得到了长足发展。相关研究成果已在 Linz（1985）、Brunner 与 van der Houwen（1986）以及 Baker（2000）等专著中得到较为系统的总结。上述文献主要关注不含时滞的积分--微分方程。然而，众所周知，许多实际问题为了获得恰当的刻画，需要采用 Volterra 型时滞积分--微分方程（VDIDEs）模型（参见 Bochararov 与 Rihan，2000）。因此，近年来研究者也逐渐将注意力转向 VDIDEs 的研究。
+
+Baker 与 Ford（1992）、Koto（2002）、Huang 与 Vandewalle（2003）以及 Luzyanina 等（2003）研究了 VDIDEs 数值方法的线性稳定性。Baker 与 Ford（1988）、Brunner（1994）以及 Enright 与 Hu（1997）则分别研究了线性多步法与连续 Runge--Kutta 方法的收敛性。
+
+迄今为止，关于 VDIDEs 数值方法非线性稳定性的研究结果在文献中仍然相对较少。Baker 与 Tang（1997）探讨了具有无界时滞方程的连续 Runge--Kutta 方法的非线性稳定性。由于其分析建立在经典的 Lipschitz 条件之上，因此这些结果主要适用于并且更相关于非刚性问题。Zhang 与 Vandewalle（2003）考察了 BDF 方法在一类刚性 VDIDEs 上的应用，并将该类问题记为 $\mathcal{D}\mathcal{I}(\alpha,\beta,(\sigma_1,\sigma_2),\gamma)$，同时给出了一些解析与数值的稳定性结论。本文在此基础上继续研究：我们针对一类更一般的刚性 VDIDEs，讨论两类经过适配的 Runge--Kutta（RK）方法的非线性稳定性。该更一般的方程类称为 $\mathcal{R}\mathcal{I}(\alpha,\beta,\sigma,\gamma)$（其中 $\mathcal{R}\mathcal{I}$ 表示 \emph{retarded integrals}，即含滞后积分项）。本文将分别推导所给方法的\textbf{全局稳定性}与\textbf{渐近稳定性}判据。
+
+本文结构安排如下：第 2 节定义问题类 $\mathcal{R}\mathcal{I}(\alpha,\beta,\sigma,\gamma)$，给出其稳定性性质，并构造两类离散化格式。其中，一类为结合复合求积公式的 RK 方法；另一类为结合 Pouzet 求积公式的 RK 方法（参见 Brunner 与 van der Houwen，1986）。后者最早由 Koto（2002）提出，并用于研究\emph{线性数值稳定性}。第 3 节给出若干在稳定性结果推导中起关键作用的概念与引理。主要结果在第 4 节与第 5 节给出，我们分别描述上述两类方法的全局与渐近稳定性判据。第 6 节将这些判据应用于若干经典方法，并指出：在一定条件下，基于 Gauss、Radau IA、Radau IIA 以及 Lobatto IIIC 求积公式的离散格式均具有全局与渐近稳定性。最后，第 7 节给出总结性讨论，并将本文结果与关于 DDE（时滞微分方程）情形的一些早期结果进行比较。
+
+\chapter{一类 VDIDEs 及其 Runge--Kutta 离散化}
+
+考虑如下具有常时滞 $\tau>0$ 的复数域 $N$ 维 Volterra 时滞积分--微分方程组（VDIDEs）：
+\begin{equation}\label{tag2.1}
+	\left\{
+	\begin{aligned}
+		y'(t)
+		&= f\!\left(t,\; y(t),\; y(t-\tau),\; \int_{t-\tau}^{t} g\!\left(t,v,y(v)\right)\, \mathrm{d}v\right),
+		&& t\in[t_0,+\infty),\\
+		y(t) &= \varphi(t), && t\in [t_0-\tau,\,t_0],
+	\end{aligned}
+	\right.
+\end{equation}
+其中映射 $f,g$ 以及 $\varphi$ 具有足够的光滑性，使得系统\eqref{tag2.1} 存在唯一的光滑解 $y(t)$，并满足下列条件：
+\begin{equation}\label{tag2.2}
+	\mathfrak{Re}\left\langle
+	f(t,x,y,z)-f(t,\tilde{x},y,z),\, x-\tilde{x}
+	\right\rangle
+	\le \alpha \|x-\tilde{x}\|^2,
+\end{equation}
+\begin{equation}\label{tag2.3}
+	\bigl\|
+	f(t,x,y,z)-f(t,x,\tilde{y},\tilde{z})
+	\bigr\|
+	\le \beta \|y-\tilde{y}\|+\sigma \|z-\tilde{z}\|,
+\end{equation}
+\begin{equation}\label{tag2.4}
+	\bigl\|
+	g(t,v,x)-g(t,v,\tilde{x})
+	\bigr\|
+	\le \gamma \|x-\tilde{x}\|,\qquad (t,v)\in \mathbb{D}.
+\end{equation}
+
+其中 $t\in [t_0,+\infty)$，$ \mathbb{D}=\{(t,v):\, t\in [t_0,+\infty),\ v\in [t-\tau,t]\}, $并且 $x,y,z,\tilde{x},\tilde{y},\tilde{z}\in \mathbb{C}^N$。记号 $\langle\cdot,\cdot\rangle$ 与 $\|\cdot\|$ 分别表示复 $N$ 维空间 $\mathbb{C}^N$ 上给定的内积以及由该内积诱导的相应范数。常数 $(-\alpha)$、$\beta$、$\sigma$ 与 $\gamma$ 为给定的非负常数。本文中，所有满足 \eqref{tag2.1} 且同时满足条件 \eqref{tag2.2}--\eqref{tag2.4} 的问题，统称为 $\mathcal{R}\mathcal{I}(\alpha,\beta,\sigma,\gamma)$ 类问题。
+
+\begin{remark}
+	\textbf{注 2.1}\;
+	Zhang 与 Vandewalle（2003）提出了一类 VDIDE 问题，并将其记为 $\mathcal{D}\mathcal{I}(\alpha,\beta,(\sigma_1,\sigma_2),\gamma)$。由两类问题的定义可以容易验证
+	\[
+	\mathcal{D}\mathcal{I}(\alpha,\beta,(\sigma_1,\sigma_2),\gamma)
+	\subset
+	\mathcal{R}\mathcal{I}(\alpha,\beta\sigma_1,\beta\sigma_2,\gamma).
+	\]
+	因此，本文所得结果较 Zhang 与 Vandewalle（2003）中的结论具有更强的普适性。
+\end{remark}
+为进行后续的稳定性分析，我们还需要考虑具有不同初始条件的系统：
+\begin{equation}\label{tag2.5}
+	\left\{
+	\begin{aligned}
+		\tilde{y}'(t)
+		&= f\!\left(t,\; \tilde{y}(t),\; \tilde{y}(t-\tau),\; \int_{t-\tau}^{t} g\!\left(t,v,\tilde{y}(v)\right)\,\mathrm{d}v\right),
+		&& t\in [t_0,+\infty),\\
+		\tilde{y}(t) &= \psi(t), && t\in [t_0-\tau,\,t_0].
+	\end{aligned}
+	\right.
+\end{equation}
+
+采用与 Zhang 与 Vandewalle（2003）中定理 3.2 相似的证明方法，可以得到系统 \eqref{tag2.1} 的如下稳定性结论。
+
+\begin{theorem}
+	\textbf{定理 2.2}\;
+	设系统 \eqref{tag2.1} 与 \eqref{tag2.5} 均属于 $\mathcal{R}\mathcal{I}(\alpha,\beta,\sigma,\gamma)$ 类，并满足
+	\begin{equation}\label{tag2.6}
+		\beta+\sigma\gamma\tau<-\alpha.
+	\end{equation}
+	则下列两个稳定性结论成立：
+	\begin{equation}\label{tag2.7}
+		\|y(t)-\tilde{y}(t)\|
+		\le
+		\max_{\theta\in [t_0-\tau,\,t_0]}\|\varphi(\theta)-\psi(\theta)\|,
+		\quad \forall\, t\ge t_0,
+		\qquad \text{且}\qquad
+		\lim_{t\to +\infty}\|y(t)-\tilde{y}(t)\|=0.
+	\end{equation}
+\end{theorem}
+
+\begin{remark}
+	\textbf{注 2.3}\;
+	上述定理可应用于下述一种特殊但重要的方程类（参见 Brunner，1994）：
+	\begin{equation}\label{tag2.8}
+		\left\{
+		\begin{aligned}
+			y'(t) &= f\!\left(t,y(t),y(t-\tau)\right)
+			+\int_{t-\tau}^{t} g\!\left(t,v,y(v)\right)\,\mathrm{d}v,
+			&& t\in [t_0,+\infty),\\
+			y(t) &= \varphi(t), && t\in [t_0-\tau,\,t_0],
+		\end{aligned}
+		\right.
+	\end{equation}
+	并满足条件 \eqref{tag2.4} 以及
+	\begin{equation}\label{tag2.9}
+		\mathfrak{Re}\left\langle
+		f(t,x,y)-f(t,\tilde{x},y),\, x-\tilde{x}
+		\right\rangle
+		\le \alpha\|x-\tilde{x}\|^2,
+	\end{equation}
+	\begin{equation}\label{tag2.10}
+		\bigl\|f(t,x,y)-f(t,x,\tilde{y})\bigr\|
+		\le \beta\|y-\tilde{y}\|.
+	\end{equation}
+	
+	该类方程属于 $\mathcal{R}\mathcal{I}(\alpha,\beta,1,\gamma)$。因此，只要满足 $\beta+\gamma\tau<-\alpha$，它们就具有稳定性性质 \eqref{tag2.7}。
+	当从 \eqref{tag2.8} 中去掉积分项 $\int_{t-\tau}^{t} g(t,v,y(v))\,\mathrm{d}v$ 时，定理 2.2 便可化简为 Torelli（1989）中的一个结果：只要 $\beta<-\alpha$，式 \eqref{tag2.7} 仍成立。
+\end{remark}
+
+为了构造 \eqref{tag2.1} 的离散化格式，我们首先回顾一个 $s$ 阶（$s$ 级）基本 Runge--Kutta（RK）方法：
+\begin{equation}\label{tag2.11}
+	\left\{
+	\begin{aligned}
+		Y_i^{(n)} &= y_n + h\sum_{j=1}^{s} a_{ij}\,
+		f\!\left(t_n+c_jh,\;Y_j^{(n)}\right),
+		&& i=1,2,\ldots,s,\\[2mm]
+		y_{n+1} &= y_n + h\sum_{j=1}^{s} b_j\,
+		f\!\left(t_n+c_jh,\;Y_j^{(n)}\right),
+		&& n\ge 0.
+	\end{aligned}
+	\right.
+\end{equation}
+该方法用于求解如下常微分方程组：
+\[
+y'(t)=f(t,y(t)),\quad t>t_0,\qquad y(t_0)=y_0.
+\]
+方法 \eqref{tag2.11} 由节点（abscissae）$c_j$、权重 $b_j$ 以及系数 $a_{ij}$ 所刻画。我们始终假设其满足经典的一致性条件，并满足对 $c_i$ 的通常限制，即$\sum_{i=1}^{s} b_i=1,\qquad 0\le c_i\le 1,\quad i=1,2,\ldots,s. $
+
+将方法 \eqref{tag2.11} 适配到 VDIDE \eqref{tag2.1}，可得到如下离散格式：
+\begin{equation}\label{tag2.12}
+	\left\{
+	\begin{aligned}
+		Y_i^{(n)}
+		&= y_n + h\sum_{j=1}^{s} a_{ij}\,
+		f\!\left(t_j^{(n)},\,Y_j^{(n)},\,Y_j^{(n-m)},\,Z_j^{(n)}\right),
+		&& i=1,2,\ldots,s,\\[2mm]
+		y_{n+1}
+		&= y_n + h\sum_{j=1}^{s} b_j\,
+		f\!\left(t_j^{(n)},\,Y_j^{(n)},\,Y_j^{(n-m)},\,Z_j^{(n)}\right),
+		&& n\ge 0,
+	\end{aligned}
+	\right.
+\end{equation}
+其中步长取$ h=\frac{\tau}{m} $,$m$ 为给定的正整数；时间节点定义为 $t_n=t_0+nh$，并记$ t_j^{(n)}=t_n+c_jh. $此外，$Y_i^{(n)}$、$Z_j^{(n)}$ 与 $y_n$ 分别近似于
+\[
+y\!\left(t_i^{(n)}\right),\qquad
+z\!\left(t_j^{(n)}\right):=\int_{t_j^{(n-m)}}^{t_j^{(n)}} g\!\left(t_j^{(n)},v,y(v)\right)\,\mathrm{d}v,
+\qquad
+y(t_n).
+\]
+
+关于积分项 $Z_j^{(n)}$ 的计算，我们区分两种备选处理方式。第一种基于复合求积（CQ, compound quadrature）公式：
+\begin{equation}\label{tag2.13}
+	Z_j^{(n)}
+	= h\sum_{q=0}^{m} \nu_q\,
+	g\!\left(t_j^{(n)},\,t_j^{(n-q)},\,Y_j^{(n-q)}\right),
+	\qquad j=1,2,\ldots,s.
+\end{equation}
+其中权重 $\{\nu_q\}$ 与 $m$ 无关，并由如下某个收敛的求积公式的权系数所决定：
+\begin{equation}\label{tag2.14}
+	\int_{0}^{\tau}\Phi(v)\,\mathrm{d}v
+	\cong
+	h\sum_{q=0}^{m}\nu_q\,\Phi\!\bigl((m-q)h\bigr),
+	\qquad mh=\tau,\ \ \Phi\in C[0,\tau].
+\end{equation}
+
+这类求积公式可以由一致步长的重复求积规则导出（参见 Baker 与 Ford，1992；Zhang 与 Vandewalle，2003）。
+由 Brunner 与 van der Houwen（1986）中的定理 2.1.1 可知：若该求积公式对所有多项式都收敛，并且存在一个与 $m$ 无关的有限常数 $\nu$ 使得
+\begin{equation}\label{tag2.15}
+	h\sum_{q=0}^{m}|\nu_q|<\nu,
+	\qquad mh=\tau,
+\end{equation}
+则该求积公式是收敛的。
+
+为了得到第 4 节中的稳定性结果，我们还需要一个比 \eqref{tag2.15} 略强的条件：
+\begin{equation}\label{tag2.16}
+	h\sqrt{(m+1)\sum_{q=0}^{m}|\nu_q|^2}<\nu,
+	\qquad mh=\tau.
+\end{equation}
+
+对于形如 \eqref{tag2.14} 的大多数常用求积规则，上述条件都可以满足；相关例子可见 Zhang 与 Vandewalle（2003）。第二种处理方式采用所谓的 Pouzet 求积（PQ, Pouzet quadrature）公式（参见 Brunner 与 van der Houwen，1986；Koto，2002）。
+\begin{equation}\label{tag2.17}
+	Z_j^{(n)}
+	=
+	h\sum_{r=1}^{s} a_{jr}\,
+	g\!\left(t_j^{(n)},\,t_r^{(n)},\,Y_r^{(n)}\right)
+	+
+	h\sum_{q=1}^{m}\sum_{r=1}^{s} b_r\,
+	g\!\left(t_j^{(n)},\,t_r^{(n-q)},\,Y_r^{(n-q)}\right)
+	-
+	h\sum_{r=1}^{s} a_{jr}\,
+	g\!\left(t_j^{(n)},\,t_r^{(n-m)},\,Y_r^{(n-m)}\right).
+\end{equation}
+式 \eqref{tag2.17} 可通过对函数 $g(t_n+c_jh,v,y(v))$ 在区间
+\[
+v\in [\,t_n+c_jh-\tau,\ t_n+c_jh\,]
+\]
+上的积分进行离散化而得到。具体地，将该积分拆分为如下三部分：
+\[
+\int_{t_n}^{t_n+c_jh} g(t_n+c_jh,v,y(v))\,\mathrm{d}v
++\int_{t_{n-m}}^{t_n} g(t_n+c_jh,v,y(v))\,\mathrm{d}v
+-\int_{t_{n-m}}^{t_{n-m}+c_jh} g(t_n+c_jh,v,y(v))\,\mathrm{d}v.
+\]
+
+此外，我们总取 $y_0=y(t_0)$；并且当 $-m\le n<0$ 时，令
+\[
+Y_j^{(n)}=y\!\left(t_j^{(n)}\right),\qquad
+Z_j^{(n)}=\int_{t_j^{(n)}-\tau}^{t_j^{(n)}} g\!\left(t_j^{(n)},v,\varphi(v)\right)\,\mathrm{d}v,
+\qquad
+y_n=y(t_n).
+\]
+
+由此，我们为 \eqref{tag2.1} 定义了两类离散化格式：其一为方法 \eqref{tag2.12} 配合 \eqref{tag2.13}，其二为方法 \eqref{tag2.12} 配合 \eqref{tag2.17}。
+前者进一步称为带 CQ 求积公式的 RK 方法（\emph{RK method with CQ formula}），后者称为带 PQ 求积公式的 RK 方法（\emph{RK method with PQ formula}）。
+当上述任一方法应用于系统 \eqref{tag2.5} 时，相应的离散变量用波浪号上标表示，例如，用 $\tilde{Y}_j^{(n)}$ 近似 $\tilde{y}(t_j^{(n)})$。
+
+\chapter{预备概念与基本引理}
+
+本节将回顾并给出若干概念与引理，它们对于第 4 节与第 5 节中主要结果的陈述与证明是重要的。
+
+\begin{definition}
+	\textbf{定义 3.1}\;（参见 Burrage 与 Butcher，1980）
+	若存在实常数 $k>0$、$l$，以及一个非负对角矩阵
+	\[
+	D=\mathrm{diag}(d_1,d_2,\ldots,d_s)\in\mathbb{R}^{s\times s},
+	\]
+	使得矩阵 $M$ 为半正定（non-negative definite），则称基本 RK 方法 \eqref{2.11} 是 \emph{$(k,l)$-代数稳定的}（$(k,l)$-algebraically stable）。
+	其中
+	\begin{equation}
+		M=
+		\begin{pmatrix}
+			k-1-2l\,e^{T}De & e^{T}D-b^{T}-2l\,e^{T}DA\\[1mm]
+			De-b-2l\,A^{T}De & DA+A^{T}D-bb^{T}-2l\,A^{T}DA
+		\end{pmatrix}
+		\in \mathbb{R}^{(s+1)\times(s+1)},
+	\end{equation}
+	并且
+	\[
+	A=(a_{ij})\in\mathbb{R}^{s\times s},\qquad
+	b=(b_1,b_2,\ldots,b_s)^{T}\in\mathbb{R}^{s},\qquad
+	e=(1,1,\ldots,1)^{T}\in\mathbb{R}^{s}.
+	\]
+	特别地，若方法是 $(1,0)$-代数稳定的，则称其为\emph{代数稳定}（algebraically stable）。
+\end{definition}
+
+关于 $(k,l)$-代数稳定的基本 RK 方法，可参见 Burrage 与 Butcher（1980）以及 Hairer 与 Wanner（1991）。
+利用该概念，Huang 等（1999）研究了 RK 方法在\emph{非分布时滞}微分方程上的非线性稳定性。
+在本文中，我们将把这一概念用于分析 RK 方法在\emph{分布时滞}微分方程（即 VDIDEs）上的非线性稳定性。
+
+首先，我们引入如下记号约定：
+\[
+\mathcal{Y}_n = y_n-\tilde{y}_n,\qquad
+\mathcal{Y}_j^{(n)} = Y_j^{(n)}-\tilde{Y}_j^{(n)},\qquad
+\mathcal{Z}_j^{(n)} = Z_j^{(n)}-\tilde{Z}_j^{(n)},
+\]
+\[
+\mathcal{F}_j^{(n)}
+=
+f\!\left(t_j^{(n)},\,Y_j^{(n)},\,Y_j^{(n-m)},\,Z_j^{(n)}\right)
+-
+f\!\left(t_j^{(n)},\,\tilde{Y}_j^{(n)},\,\tilde{Y}_j^{(n-m)},\,\tilde{Z}_j^{(n)}\right).
+\]
+
+在后续各节中，我们将研究：采用 CQ 求积公式 \eqref{2.13} 的 RK 方法 \eqref{2.12} 以及采用 PQ 求积公式 \eqref{2.17} 的 RK 方法的稳定性行为。
+\begin{definition}
+	\textbf{定义 3.2}\;
+	若存在常数 $\mathcal{H}>0$（其仅依赖于 $\alpha,\beta,\sigma,\gamma,\tau$ 以及所用方法），使得对所有 $n\ge 1$ 都有
+	\begin{equation}
+		\|\mathcal{Y}_n\|
+		\le
+		\mathcal{H}\,
+		\max_{t_0-\tau\le t\le t_0}\|\varphi(t)-\psi(t)\|,
+		\qquad \forall\, n\ge 1,
+		\tag{3.1}
+	\end{equation}
+	则称采用 CQ 公式 \eqref{2.13} 或 PQ 公式 \eqref{2.17} 的方法 \eqref{2.12} 对 $\mathcal{R}\mathcal{I}(\alpha,\beta,\sigma,\gamma)$ 类问题是\emph{全局稳定的}（globally stable）。
+\end{definition}
+
+由于稳定性常数 $\mathcal{H}$ 与时间变量 $t$ 无关，上述“全局稳定性”概念属于一种\emph{长期稳定性}。
+在其他研究中，当考察类似的微分方程数值稳定性时，人们往往要求 $\mathcal{H}=1$。
+然而，我们认为这种要求会排除许多优秀的数值方法。
+
+\begin{definition}
+	\textbf{定义 3.3}\;
+	若采用 CQ 公式 \eqref{2.13} 或 PQ 公式 \eqref{2.17} 的方法 \eqref{2.12} 对 $\mathcal{R}\mathcal{I}(\alpha,\beta,\sigma,\gamma)$ 类问题满足
+	\begin{equation}
+		\lim_{n\to\infty}\|\mathcal{Y}_n\|=0,
+		\tag{3.2}
+	\end{equation}
+	则称该方法是\emph{渐近稳定的}（asymptotically stable）。
+\end{definition}
+
+在给出我们的稳定性分析时，下面证明的两个（技术性较强的）引理将起到关键作用。
+
+\begin{lemma}
+	设基本 RK 方法 \eqref{2.11} 是 $(k,l)$-代数稳定的，且满足 $0<k\le \tilde{k}\le 1$，
+	其中 $\tilde{k}$ 与方法的步指标 $n$ 无关，并且条件 \eqref{2.2}--\eqref{2.3} 成立。
+	则所诱导的方法 \eqref{2.12} 对所有 $n\ge 0$ 满足
+\end{lemma}
+
+\begin{equation}
+	\|\mathcal{Y}_{n+1}\|^{2}
+	\le
+	\tilde{k}^{\,n+1}\|\mathcal{Y}_{0}\|^{2}
+	+
+	\Bigl\{\bigl[h(2\alpha+\beta+\sigma)-2l\bigr]\tilde{k}^{\,m}+h\beta\Bigr\}
+	\sum_{i=0}^{n}\tilde{k}^{\,n-m-i}\sum_{j=1}^{s} d_j\|\mathcal{Y}_{j}^{(i)}\|^{2}
+\end{equation}
+\begin{equation}
+	\qquad
+	+\beta\tau\,\tilde{k}^{\,n-m+1}\sum_{j=1}^{s} d_j
+	\max_{-m\le i\le -1}\Bigl\{\|\mathcal{Y}_{j}^{(i)}\|^{2}\Bigr\}
+	+h\sigma\sum_{i=0}^{n}\tilde{k}^{\,n-i}\sum_{j=1}^{s} d_j\|\mathcal{Z}_{j}^{(i)}\|^{2}.
+	\tag{3.3}
+\end{equation}
+
+\begin{remark}
+	特别地，当 $\tilde{k}=1$ 时，式 \eqref{3.3} 可写为
+	\begin{equation}
+		\|\mathcal{Y}_{n+1}\|^{2}
+		\le
+		\|\mathcal{Y}_{0}\|^{2}
+		+\bigl\{h[2(\alpha+\beta)+\sigma]-2l\bigr\}
+		\sum_{i=0}^{n}\sum_{j=1}^{s} d_j\|\mathcal{Y}_{j}^{(i)}\|^{2}
+	\end{equation}
+	\begin{equation}
+		\qquad
+		+\beta\tau\sum_{j=1}^{s} d_j
+		\max_{-m\le i\le -1}\Bigl\{\|\mathcal{Y}_{j}^{(i)}\|^{2}\Bigr\}
+		+h\sigma\sum_{i=0}^{n}\sum_{j=1}^{s} d_j\|\mathcal{Z}_{j}^{(i)}\|^{2}.
+		\tag{3.4}
+	\end{equation}
+\end{remark}
+
+\noindent\textbf{证明.}
+由直接计算并结合 $(k,l)$-代数稳定性（亦可参见 Burrage 与 Butcher，1980），可得
+\begin{equation}
+	\|\mathcal{Y}_{n+1}\|^{2}
+	-k\|\mathcal{Y}_{n}\|^{2}
+	-2\sum_{j=1}^{s} d_j\,\mathfrak{Re}\left\langle
+	\mathcal{Y}_{j}^{(n)},\,h\mathcal{F}_{j}^{(n)}-l\mathcal{Y}_{j}^{(n)}
+	\right\rangle
+	=
+	-\sum_{i=1}^{s+1}\sum_{j=1}^{s+1} m_{ij}\langle\omega_i,\omega_j\rangle
+	\le 0,
+	\tag{3.5}
+\end{equation}
+其中 $M=(m_{ij})$，$\omega_1=\mathcal{Y}_n$，$\omega_{i+1}=h\mathcal{F}_{i}^{(n)}$（$i=1,2,\ldots,s$）。
+因此有
+\begin{equation}
+	\|\mathcal{Y}_{n+1}\|^{2}
+	\le
+	k\|\mathcal{Y}_{n}\|^{2}
+	+2\sum_{j=1}^{s} d_j\,\mathfrak{Re}\left\langle
+	\mathcal{Y}_{j}^{(n)},\,h\mathcal{F}_{j}^{(n)}-l\mathcal{Y}_{j}^{(n)}
+	\right\rangle.
+	\tag{3.6}
+\end{equation}
+由 \eqref{2.2}--\eqref{2.3} 可得
+\begin{align}
+	2\mathfrak{Re}\left\langle \mathcal{Y}_j^{(n)},\,h\mathcal{F}_j^{(n)}\right\rangle
+	&=2h\,\mathfrak{Re}\Bigl\langle \mathcal{Y}_j^{(n)},\,
+	f\!\left(t_j^{(n)},Y_j^{(n)},Y_j^{(n-m)},Z_j^{(n)}\right)
+	-f\!\left(t_j^{(n)},\tilde{Y}_j^{(n)},\tilde{Y}_j^{(n-m)},Z_j^{(n)}\right)
+	\Bigr\rangle \nonumber\\
+	&\quad +2h\,\mathfrak{Re}\Bigl\langle \mathcal{Y}_j^{(n)},\,
+	f\!\left(t_j^{(n)},\tilde{Y}_j^{(n)},Y_j^{(n-m)},Z_j^{(n)}\right)
+	-f\!\left(t_j^{(n)},\tilde{Y}_j^{(n)},\tilde{Y}_j^{(n-m)},\tilde{Z}_j^{(n)}\right)
+	\Bigr\rangle \nonumber\\
+	&\le 2h\alpha \|\mathcal{Y}_j^{(n)}\|^{2}
+	+2h\|\mathcal{Y}_j^{(n)}\|\,
+	\Bigl\|
+	f\!\left(t_j^{(n)},\tilde{Y}_j^{(n)},Y_j^{(n-m)},Z_j^{(n)}\right)
+	-f\!\left(t_j^{(n)},\tilde{Y}_j^{(n)},\tilde{Y}_j^{(n-m)},\tilde{Z}_j^{(n)}\right)
+	\Bigr\| \nonumber\\
+	&\le 2h\alpha \|\mathcal{Y}_j^{(n)}\|^{2}
+	+2h\|\mathcal{Y}_j^{(n)}\|\bigl(\beta\|\mathcal{Y}_j^{(n-m)}\|
+	+\sigma\|\mathcal{Z}_j^{(n)}\|\bigr) \nonumber\\
+	&\le h(2\alpha+\beta+\sigma)\|\mathcal{Y}_j^{(n)}\|^{2}
+	+h\beta\|\mathcal{Y}_j^{(n-m)}\|^{2}
+	+h\sigma\|\mathcal{Z}_j^{(n)}\|^{2},
+	\tag{3.7}
+\end{align}
+其中最后一步使用了不等式 $2uv\le u^{2}+v^{2}$（$\forall\,u,v\in\mathbb{R}$）。
+将 \eqref{3.7} 以及条件 $0<k\le \tilde{k}$ 代入 \eqref{3.6}，得到
+\begin{align}
+	\|\mathcal{Y}_{n+1}\|^{2}
+	&\le \tilde{k}\|\mathcal{Y}_{n}\|^{2}
+	+\bigl[h(2\alpha+\beta+\sigma)-2l\bigr]\sum_{j=1}^{s} d_j\|\mathcal{Y}_j^{(n)}\|^{2}
+	\nonumber\\
+	&\quad
+	+h\sum_{j=1}^{s} d_j\Bigl[\beta\|\mathcal{Y}_j^{(n-m)}\|^{2}
+	+\sigma\|\mathcal{Z}_j^{(n)}\|^{2}\Bigr].
+\end{align}
+
+对上述不等式作数学归纳法，可得
+\begin{align}
+	\|\mathcal{Y}_{n+1}\|^{2}
+	&\le \tilde{k}^{\,n+1}\|\mathcal{Y}_{0}\|^{2}
+	+\bigl[h(2\alpha+\beta+\sigma)-2l\bigr]\sum_{i=0}^{n}\tilde{k}^{\,n-i}
+	\sum_{j=1}^{s} d_j\|\mathcal{Y}_j^{(i)}\|^{2} \nonumber\\
+	&\quad
+	+h\sum_{i=0}^{n}\tilde{k}^{\,n-i}\sum_{j=1}^{s} d_j
+	\Bigl[\beta\|\mathcal{Y}_j^{(i-m)}\|^{2}+\sigma\|\mathcal{Z}_j^{(i)}\|^{2}\Bigr].
+	\tag{3.8}
+\end{align}
+另外，还有
+\begin{align}
+	h\sum_{i=0}^{n}\tilde{k}^{\,n-i}\sum_{j=1}^{s} d_j\|\mathcal{Y}_j^{(i-m)}\|^{2}
+	&=
+	h\sum_{i=0}^{n-m}\tilde{k}^{\,n-m-i}\sum_{j=1}^{s} d_j\|\mathcal{Y}_j^{(i)}\|^{2}
+	+h\sum_{i=-m}^{-1}\tilde{k}^{\,n-m-i}\sum_{j=1}^{s} d_j\|\mathcal{Y}_j^{(i)}\|^{2}
+	\nonumber\\
+	&\le
+	h\sum_{i=0}^{n}\tilde{k}^{\,n-m-i}\sum_{j=1}^{s} d_j\|\mathcal{Y}_j^{(i)}\|^{2}
+	+\tau\,\tilde{k}^{\,n-m+1}\sum_{j=1}^{s} d_j\,
+	\max_{-m\le i\le -1}\|\mathcal{Y}_j^{(i)}\|^{2},
+	\tag{3.9}
+\end{align}
+其中使用了条件 $mh=\tau$ 以及 $0<\tilde{k}\le 1$。
+由 \eqref{3.8} 与 \eqref{3.9} 联合即可推出 \eqref{3.3}。
+证明完毕。\hfill$\Box$
+
+\begin{lemma}
+	设 $\{A_i\}_{i=0}^{n}$ 与 $\{B_i\}_{i=-m}^{n}$ 为任意非负实数序列，则下列不等式成立：
+	\begin{equation}
+		\sum_{i=0}^{n}\left(A_i\sum_{j=0}^{m} B_{i-j}\right)
+		\le
+		\sum_{j=0}^{m}\sum_{i=0}^{n} A_{i+j}B_i
+		+
+		\left(\sum_{j=1}^{m}\sum_{i=1}^{j} A_{j-i}\right)
+		\max_{-m\le q\le -1}\{B_q\},
+		\qquad \forall\, n,m\ge 0.
+		\tag{3.10}
+	\end{equation}
+\end{lemma}
+
+
+
+
+
+
+
+
+
+
+
+
+

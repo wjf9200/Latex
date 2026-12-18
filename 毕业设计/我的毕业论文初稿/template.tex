@@ -1,0 +1,201 @@
+% !TEX TS-program = xelatex
+% !TEX encoding = UTF-8 Unicode
+
+% \documentclass[AutoFakeBold]{LZUThesis}
+\documentclass[AutoFakeBold]{LZUThesis}
+%\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{graphicx}
+%\usepackage{showframe} %生成边框
+%\usepackage{subfigure}
+%\usepackage{amssymb} 
+\usepackage{wasysym}
+\usepackage{pifont} 
+\usepackage{subcaption} %插入子图
+
+\begin{document}
+
+
+%=====%
+%
+%封皮页填写内容
+%
+%=====%
+
+% 标题样式 使用 \title{{}}; 使用时必须保证至少两个外侧括号
+%  如： 短标题 \title{{第一行}},  
+% 	      长标题 \title{{第一行}{第二行}}
+%             超长标题\tiitle{{第一行}{...}{第N行}}
+
+\title{{随机龙格-库塔方法求解一类非定常时滞微分积分方程}}
+
+
+
+% 标题样式 使用 \entitle{{}}; 使用时必须保证至少两个外侧括号
+%  如： 短标题 \entitle{{First row}},  
+% 	      长标题 \entitle{{First row}{ Second row}}
+%             超长标题\entitle{{First row}{...}{ Next N row}}
+% 注意：  英文标题多行时 需要在开头加个空格 防止摘要标题处英语单词粘连。
+\entitle{{Solving a Class of Non-stationary Time-Delay Differential-Integral Equations Using the Randomized Runge-Kutta Method}}
+
+\author{吴建锋}
+\major{数学与应用数学（师范）}
+\advisor{蒋宜蓉}
+\college{数学科学学院}
+\grade{2022数学与应用数学（师范）01班}
+\studentnumber{202213141001818}
+\titleone{随机龙格-库塔方法求解一类非}
+\titletwo{定常时滞微分积分方程}
+\professionaltitle{教授}
+
+\maketitle        
+
+%==============================%
+% ↓ ↓ ↓ 诚信说明页 授权说明书
+%==============================%
+
+% 1. 可以调整签字的宽度，现在是40
+% 2. 去掉raisebox的相关注释(注意上下大括号对应)，可以改变-5那个数字调整签名和横线的上下位置
+
+% 你的签名，signature.pdf 改为你的签名文件名，
+\mysignature{
+	% \raisebox{-5pt}{
+		\includegraphics[width=60pt]{我的签名.jpg}
+%		 }
+}
+% 你手写的日期，signature.pdf 改为你的手写的日期文件名
+\mytime{
+	% \raisebox{-5pt}{
+		\includegraphics[width=90pt]{我的日期.jpg}
+%		 }
+}
+% 老师的手写签名，signature.pdf 改为老师的手写签名文件名
+%\supervisorsignature{
+%	% \raisebox{-5pt}{
+%		\includegraphics[width=40pt]{signature.pdf}
+%		% }
+%}
+% 老师手写的时间，signature.pdf 改为老师的手写的日期文件名
+%\teachertime{
+%	% \raisebox{-5pSt}{
+%		\includegraphics[width=40pt]{signature.pdf}
+%		% }
+%}
+% 老师手写的成绩
+%\recommendedgrade{
+%	% \raisebox{-5pt}{
+%		\includegraphics[width=40pt]{signature.pdf}
+%		% }
+%}
+
+
+
+%==============================%
+% ↑ ↑ ↑ 诚信说明页 授权说明书
+%==============================%
+%\makestatement
+
+%=====%
+%论文（设计）成绩：注意2007的模板要求，成绩页在最后，2021要求成绩页在摘要前面
+%=====%
+
+% 下面这些注释掉可以去掉成绩、评语什么的
+%\supervisorcomment{导师评价你人很好}
+%
+%\committeecomment{优秀}
+%%
+%\finalgrade{100}
+%% 上面这些注释掉可以去掉成绩、评语什么的
+%
+%
+
+%\clearpage
+%\pagestyle{empty} % 强制目录页不显示页码
+\tableofcontents
+\thispagestyle{empty} % 额外保险
+
+%\tableofcontents
+
+
+\frontmatter
+%中文摘要
+\ZhAbstract{在本文中，我们研究了具有右侧函数关于状态变量是利普希茨连续的，但对时间变量和积分变量是满足Holder连续的。在理论分析方面，首先在相应假设下构建该类延迟积分微分方程（DIDEs）解的存在性唯一性，并对函数进行了分段，为后续数值方法的误差分析奠定基础。其次，在加强条件下研究了随机龙格库塔的误差估计，得到了在$L^p$范数意义下的误差上界。最后，通过两个例子进行数值实验，利用Python对构造方法的实现，验证了该方法的可行性以及理论误差分析的合理性。研究表明，随机龙格–库塔方法能够较好地处理一类具有低正则性右端项的非定常时滞微分积分方程，具有一定的理论意义与应用价值。}{时滞积分微分方程 \: 随机二阶龙格库塔 \: 误差界}
+
+
+%英文摘要
+\EnAbstract{In this paper, we study delayed integral-differential equations (DIDEs) where the right-hand-side function is Lipschitz continuous with respect to the state variable but satisfies Holder continuity with respect to the time and integration variables. In terms of theoretical analysis, we first establish the existence and uniqueness of solutions for this class of DIDEs under the corresponding assumptions, and then perform piecewise analysis of the function to lay the foundation for subsequent error analysis of numerical methods. Second, we investigate the error estimates of the stochastic Runge–Kutta method under strengthened conditions and obtain an error upper bound in the $L^p$ norm. Finally, through numerical experiments on two examples and the implementation of the constructed method using Python, we verify the feasibility of the method and the validity of the theoretical error analysis. The study demonstrates that the random Runge–Kutta method can effectively handle a class of non-stationary time-delay differential-integral equations with low-regularity right-hand sides, possessing both theoretical significance and practical value.}
+{Delayed integral-differential equations \: Random second-order Runge-Kutta \: Error bounds
+}
+
+%生成目录
+%\tableofcontents
+% 下面这个包含图表目录
+%\customcontent
+
+
+% % 部分同学需要专业术语注释表，* 表示不加入目录
+% \chapter*{专业术语注释表}
+% \begin{longtable}{lll}
+%   \caption*{缩略词说明}\\
+%   SS & Spread Spectrum & 扩展频谱 \\
+%   PAPR & Peak to Average Power Ratio & 峰均比\\
+%   DCSK & Differential Chaos Shift Keying &差分混移位键控\\
+%   dasd & fdhfudw eqwrqw fasfasfs fewev wqfwefew &\tabincell{l}{太长了\\换行一下}\\
+% \end{longtable}
+
+
+%文章主体
+\mainmatter
+
+
+\input{第一章}
+\input{第二章}
+\input{第三章}
+\input{第四章第三版}
+\input{第五章}
+
+
+
+
+% \input{test.tex}
+
+%论文后部
+\backmatter
+
+
+%=======%
+%引入参考文献文件
+%=======%
+%\printbib
+%\bibliographystyle{unsrt}
+%\nocite{JAXK20251022002}
+\printbib
+%\bibliographystyle{plain}
+%\bibliography{reference}
+ %显示数据库中有的，但是正文没有引用的文献
+
+\Thanks
+
+在完成论文之际，满心感恩。
+
+我尤其要感谢我的导师。论文完成期间，每一步都离不开您的悉心指导，关心我们论文进展以及遇到的难题，线上通过视频指出需要修改的地方，线下指导论文写作方法以及格式要求，让我顺利解决难题并且完成论文。也要感谢我成长路上遇到的每一位老师，正是对他们的感恩敬佩，让我坚定地迈上学习这条道路。感恩生命中的遇见，我会带着这份感恩继续前行。
+
+我还要谢谢我的父母，你们用无私的爱与辛勤付出，为我遮风挡雨，是我永远的温暖港湾与前进动力。还要谢谢我的同学和朋友们，在我迷茫困惑、压力巨大时，给予陪伴、鼓励与支持，让我能一路坚持。
+
+
+\Appendix  %%%附录
+
+\input{附录内容}
+
+
+
+%声明
+\newpage
+\makestatement
+
+\newpage
+\makesAItatement
+%\Grade %这一句才是成绩页，上面是填写
+
+
+\end{document}

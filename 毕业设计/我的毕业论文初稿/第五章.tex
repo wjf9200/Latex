@@ -1,0 +1,244 @@
+
+\chapter{数值实验}
+\section{实现方法}
+随机化 Runge--Kutta 方法在积分型时滞微分方程中的实现同样并不直接。对区间 $[j\tau,(j+1)\tau]$（$j\ge 1$），在时间点 $t_i^j=j\tau+ih$ 处计算数值解时，可按如下步骤进行。
+
+\textbf{步骤 (j1)}：模拟 $\gamma\sim U(0,1)$，并令随机时间点 $\theta_i^j=t_{i-1}^j+\gamma h\in[t_{i-1}^j,t_i^j]$。
+
+\textbf{步骤 (j2)}：在网格点 $t_{i-1}^j$ 处，用左矩形公式对积分项 $\int_{t_{i-1}^j-\tau}^{t_{i-1}^j}x(s)\,\mathrm{d}s$ 作数值近似，记为 $Z_{i-1}^j$，并据此计算第一阶段的中间值 $\tilde y_i^j$，即利用随机步长 $\gamma h$ 对右端函数作一次预测。
+
+\textbf{步骤 (j3)}：在随机点 $\theta_i^j$ 处对积分项作相应更新，得到随机点处的积分近似 $Z(\theta_i^j)$。该更新与代码实现一致：在保持左矩形积分框架的同时，利用当前步在 $[t_{i-1}^j,\theta_i^j]$ 上的新信息对 $Z_{i-1}^j$ 进行局部修正，从而获得随机点处的的积分项。
+
+\textbf{步骤 (j4)}：在第二阶段中，将随机时间点 $\theta_i^j$、第一阶段中间值 $\tilde y_i^j$ 以及随机点处的积分近似 $Z(\theta_i^j)$ 代入右端函数，并用步长 $h$ 完成更新，得到 $y_i^j$。
+
+\begin{lstlisting}[caption={用Python实现公式\eqref{eqn:rrk_0} and \eqref{eqn:rrk_j}}, label=py:RandEM]
+def f(t,x,z):
+return [...]
+	
+def randPK2_eq11_integral(
+	tau,
+	initial_func,
+	h,
+	f,          # f(t, x, z)
+	n_taus,
+	gammas      # (n_taus, N)
+	):
+	N = int(round(tau / h))
+	if abs(N * h - tau) > 1e-12:
+		raise ValueError("需要 tau/h 为整数（保证 N*h == tau）。")
+	if gammas.shape != (n_taus, N):
+		raise ValueError(f"gammas 形状应为 ({n_taus},{N})，但收到 {gammas.shape}")
+
+	# sol[k,0] 历史段；sol[k,j] 第 j 段
+	sol = np.zeros((N + 1, n_taus + 1), dtype=float)
+
+	# 历史段填充
+	grid_hist = -tau + h * np.arange(0, N + 1)
+	sol[:, 0] = np.array([initial_func(t) for t in grid_hist], dtype=float)
+
+	# 左矩形：Z_0^j = h * sum_{m=0}^{N-1} y_m^{j-1}
+	def compute_Z0(j):
+		return h * np.sum(sol[0:N, j - 1])
+
+	for j in range(1, n_taus + 1):
+		t0 = (j - 1) * tau
+
+		# 拼接：y_0^j = y_N^{j-1}
+		sol[0, j] = sol[N, j - 1]
+
+		# 初始化 Z_0^j
+		Z = compute_Z0(j)
+
+		# 段内推进
+		for k in range(0, N):
+
+			# 步骤1（j1）：生成随机点
+			gamma = float(gammas[j - 1, k])
+			if not (0.0 <= gamma <= 1.0):
+				raise ValueError(f"gamma 超出[0,1]：j={j}, k={k}, gamma={gamma}")
+
+			# 网格点与随机点
+			t_k = t0 + k * h
+			theta = t_k + gamma * h
+			h_gamma = gamma * h
+
+			yk = sol[k, j]
+			y_prev_k = sol[k, j - 1]
+
+			# 网格点积分近似
+			Zk = Z
+
+			# 步骤2（j2）：在网格点处计算积分近似，并作第一阶段预测
+			y_tilde = yk + h_gamma * f(t_k, yk, Zk)
+
+			# 步骤3（j3）：在随机点处对积分项进行修正
+			Z_theta = Zk + h_gamma * (yk - y_prev_k)
+
+			# 步骤4（j4）：用随机点信息完成第二阶段更新
+			sol[k + 1, j] = yk + h * f(theta, y_tilde, Z_theta)
+
+			# 滑窗递推更新积分项：
+			# Z_{k+1}^j = Z_k^j + h( y_{k+1}^j - y_{k+1}^{j-1} )
+			Z = Z + h * (sol[k + 1, j] - sol[k + 1, j - 1])
+
+	return sol
+\end{lstlisting}
+
+\section{示例 1} 
+我们将\cite{kruse2017randomized}中例6.2修改如下：
+\begin{equation}\label{eq:ex1_dide}
+	\left\{
+	\begin{aligned}
+		\dot u(t) &= g(t)\cdot\Bigl(u(t)+\bigl(1+\bigl|\int_{t-\tau}^{t}u(s)\,\mathrm{d}s\bigr|\bigr)^{\alpha}\Bigr), \quad t\in[0,3\tau],\\
+		u(t) &= 1,\quad t\in[-\tau,0],
+	\end{aligned}
+	\right.
+\end{equation}
+其中
+\begin{equation}\label{eq:g_def}
+	g(t):=-\frac{1}{10}\,\mathrm{sgn}\!\left(\frac{1}{4}T-t\right)-\frac{1}{5}\,\mathrm{sgn}\!\left(\frac{1}{2}T-t\right)-\frac{7}{10}\,\mathrm{sgn}\!\left(\frac{3}{4}T-t\right),\quad T=3\tau,
+\end{equation}
+且
+\begin{equation}\label{eq:sgn_def}
+	\mathrm{sgn}(t):=
+	\begin{cases}
+		-1,& t<0,\\
+		0,& t=0,\\
+		1,& t>0.
+	\end{cases}
+\end{equation}
+
+在这里，我们在 \(t=\frac{1}{4}T\)、\(t=\frac{1}{2}T\) 和 \(t=\frac{3}{4}T\) 处有三个跳跃点。注意，当 \(\alpha=0\) 时，我们提出的方法能够恢复文献 \cite{kruse2017randomized} 中例子6.2 所展示的性能，其收敛阶大约为 \(1.5\)。
+
+在本例中，选择 \(\alpha=0.5\)，并考察所提出的随机化 Runge--Kutta 方法在求解此类时间不规则积分型时滞方程时的性能表现。该方法进一步与随机化欧拉方法进行比较，并且能够有效处理 Carath\'eodory 型积分型时滞方程。我们从收敛率、精度以及计算效率三个方面进行评价。参考解通过随机化 Runge--Kutta 方法在步长 \(h_{\mathrm{ref}}=2^{-15}\) 下计算得到。我们取步长 \(h=2^{-l}\)（\(l=2,\ldots,7\)）进行 \(1000\) 次实验，并分别记录两种方法的均方误差（MSE）以及 MSE 对应的耗时，如图 5.1 所示。
+
+从图\ref{fig:alpha0.5,f62,rrk} 和图 \ref{fig:alpha0.5,f62,re} 可以观察到，随机化 Runge--Kutta 方法在所有区间上的精度和收敛阶均表现优异。显然，由于该方法在\eqref{eqn:rrk_j}中包含两阶段计算，其在相同步长下的计算时间成本大约是随机化欧拉方法的三倍。但由于其更高的精度，对于步长小于 \(2^{-3}\) 的情形，随机化 Runge--Kutta 方法表现更优。
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{例子11.png}
+			\caption{随机化 Runge-Kutta 方法的均方误差（MSE）。}
+			\label{fig:alpha0.5,f62,rrk}
+		\end{subfigure}
+	\begin{subfigure}{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{例子12.png}
+			\caption{随机化 Euler 方法的均方误差（MSE）。}
+			\label{fig:alpha0.5,f62,re}
+		\end{subfigure}\\
+	\begin{subfigure}{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{例子13.png}
+			\caption{区间 $[\tau, 2\tau]$ 上时间成本与 MSE 的关系。}
+			\label{fig:alpha0.5,f62,time,interval1}
+		\end{subfigure} 
+	\begin{subfigure}{0.45\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{例子14.png}
+			\caption{区间 $[2\tau, 3\tau]$ 上时间成本与 MSE 的关系。}
+			\label{fig:alpha0.5,f62,time,interval2}
+		\end{subfigure}
+	\caption{通过随机化 Runge-Kutta 方法和随机化 Euler 方法求解 DIDE \eqref{eq:DIDE} 的性能比较。}
+	\label{fig:f62}
+\end{figure}
+
+\section{示例 2} 为了验证定理 \ref{rate_of_conv_expl_Eul} 中公式 \eqref{error_main_rk_thm}，测试了随机化 Runge-Kutta 方法在以下 DIDE 中对参数 $\alpha, \gamma\in (0,1]$ 的敏感性：
+\begin{equation}\label{eq:ex2_dide}
+	\left\{
+	\begin{aligned}
+		\dot u(t) &= u(t)-\left|\int_{t-\tau}^{t}u(s)\,\mathrm{d}s\right|^{\alpha}+|t|^{\gamma},\quad t\in[0,3\tau],\\
+		u(t) &= t+\tau,\quad t\in[-\tau,0].
+	\end{aligned}
+	\right.
+\end{equation}
+
+显然，DIDE \eqref{eq:DIDE} 满足定理 \ref{rate_of_conv_expl_Eul} 的所有假设。我们选择以下组合：
+$$(\alpha,\gamma)\in \{(0.1,0.1), (0.1,0.5), (0.5,0.1), (0.5,0.5), (0.5,1), (1,0.5)\}.$$
+
+对于每一对参数，参考解通过随机化 Runge-Kutta 方法在步长 $h_{\text{ref}}=2^{-16}$ 下计算得到。我们通过每个 $h=2^{-l}$, $l=5,\ldots,10$ 进行 $1000$ 次实验，并分别记录均方误差（MSE）及其负斜率，如图\ref{fig:newexample}和表 \ref{tab:DDEexample2} 所示。由表 \ref{tab:DDEexample2} 可见，对于每一对 $(\alpha, \gamma)$，在区间 $[j\tau, (j+1)\tau]$ 上的收敛阶始终高于理论收敛阶（$j=0,1,2$），理论收敛阶为公式 \eqref{error_main_rk_thm} 中的 $(\frac{1}{2}+\min\{\gamma,\alpha\})\alpha^j$。特别地，发现图\ref{fig:newexample}上的收敛阶都高于理论的收敛阶，该结果与定理 \ref{rate_of_conv_expl_Eul} 相一致。
+
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.31\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{例子21.png}
+			\caption{$(\alpha,\gamma)=(0.1,0.1)$}
+			\label{fig:alpha0.1,c0.1,new}
+		\end{subfigure}
+	\begin{subfigure}{0.31\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{例子22.png}
+			\caption{$(\alpha,\gamma)=(0.5,0.1)$}
+			\label{fig:alpha0.5,c0.1,new}
+		\end{subfigure}
+	\begin{subfigure}{0.31\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{例子23.png}
+			\caption{$(\alpha,\gamma)=(0.1,0.5)$}
+			\label{fig:alpha0.1,c0.5,new}
+		\end{subfigure}\\
+	\begin{subfigure}{0.31\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{例子24.png}
+			\caption{$(\alpha,\gamma)=(0.5,0.5)$}
+			\label{fig:alpha0.5,c0.5,new}
+		\end{subfigure}
+	\begin{subfigure}{0.31\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{例子25.png}
+			\caption{$(\alpha,\gamma)=(0.5,1)$}
+			\label{fig:alpha0.5,c1,new}
+		\end{subfigure}
+	\begin{subfigure}{0.31\textwidth}
+			\centering
+			\includegraphics[width=\textwidth]{例子26.png}
+			\caption{$(\alpha,\gamma)=(1,0.5)$}
+			\label{fig:alpha1,c0.5,new}
+		\end{subfigure}
+	\caption{通过随机化 Runge-Kutta 方法求解 DDE \eqref{eq:DIDE} 的性能表现。}
+	\label{fig:newexample}
+\end{figure}
+\clearpage
+%\begin{table}[htbp]
+%	\centering
+%	\caption{使用随机化 Runge-Kutta 方法求解 DDE \eqref{eq:DIDE} 的性能表现：不同 $\alpha$ 和 $\gamma$ 下的负均方误差（MSE）斜率。}
+%	\label{tab:DDEexample2}
+%	\begin{tabular}{ccccc}
+%		\toprule
+%		$\alpha$ & $\gamma$ & $[0,\tau]$ & $[\tau,2\tau]$ & $[2\tau,3\tau]$  \\ 
+%		\midrule
+%		0.1 & 0.1 & 1.11 & 1.21 & 1.24 \\
+%		0.5 & 0.1 & 1.03 & 1.04 & 1.04 \\
+%		0.1 & 0.5 & 1.17 & 1.26 & 1.27 \\
+%		0.5 & 0.5 & 1.04 & 1.05 & 1.05 \\
+%		0.5 & 1.0 & 1.02 & 1.05 & 1.04 \\
+%		1.0 & 0.5 & 1.02 & 1.02 & 1.01 \\
+%		\bottomrule
+%	\end{tabular}
+%\end{table}
+
+
+ \begin{table*}[ht]
+	\centering
+	\small
+	\tabcolsep 2.5pt
+	\caption{使用随机化 Runge-Kutta 方法求解 DDE \eqref{eq:DIDE} 的性能表现：不同 $\alpha$ 和 $\gamma$ 下的负均方误差（MSE）斜率.}
+	\label{tab:DDEexample2}
+	\begin{tabular*}{0.65\linewidth}{p{50pt}<{\centering}p{50pt}<{\centering}
+			p{50pt}<{\centering}p{60pt}<{\centering}p{60pt}<{\centering}}
+		\toprule
+			$\alpha$ & $\gamma$ & $[0,\tau]$ & $[\tau,2\tau]$ & $[2\tau,3\tau]$  \\ 
+		\midrule
+		0.1 & 0.1 & 1.11 & 1.21 & 1.24 \\
+		0.5 & 0.1 & 1.03 & 1.04 & 1.04 \\
+		0.1 & 0.5 & 1.17 & 1.26 & 1.27 \\
+		0.5 & 0.5 & 1.04 & 1.05 & 1.05 \\
+		0.5 & 1.0 & 1.02 & 1.05 & 1.04 \\
+		1.0 & 0.5 & 1.02 & 1.02 & 1.01 \\
+		\bottomrule
+	\end{tabular*}
+	\label{tab10}
+\end{table*}
+

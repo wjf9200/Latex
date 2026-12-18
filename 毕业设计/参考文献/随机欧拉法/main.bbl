@@ -1,0 +1,108 @@
+\begin{thebibliography}{10}
+
+\bibitem{andresgorniewicz1}
+J.~Andres and L.~G\'orniewicz.
+\newblock {\em Topological Fixed Point Principles for Boundary Value Problems,
+  vol. I}.
+\newblock Springer Science+Business Media Dordrecht, 2003.
+
+\bibitem{bellen1}
+A.~Bellen and M.~Zennaro.
+\newblock {\em Numerical methods for delay differential equations}.
+\newblock Oxford, New York, 2003.
+
+\bibitem{BGMP2021}
+T.~Bochacik, M.~Go\'cwin, P.~M. Morkisz, and P.~Przyby{\l}owicz.
+\newblock Randomized {R}unge-{K}utta method--{S}tability and convergence under
+  inexact information.
+\newblock {\em J. Complex.}, 65:101554, 2021.
+
+\bibitem{bochacik2}
+T.~Bochacik and P.~Przyby\l owicz.
+\newblock On the randomized {E}uler schemes for {ODEs} under inexact
+  information.
+\newblock {\em to appear in Numerical Algorithms}, 2022.
+
+\bibitem{CZPMPP}
+N.~Czy\.z{}ewska, P.~M. Morkisz, and P.~Przyby{\l}owicz.
+\newblock Approximation of solutions of {DDEs} under nonstandard assumptions
+  via {Euler} scheme.
+\newblock {\em https://arxiv.org/abs/2106.03731}, 2022.
+
+\bibitem{daun1}
+T.~Daun.
+\newblock On the randomized solution of initial value problems.
+\newblock {\em J. Complex.}, 27:300--311, 2011.
+
+\bibitem{hale1977theory}
+J.~K. Hale.
+\newblock {\em Theory of Functional Differential Equations}.
+\newblock Applied Mathematical Sciences. Springer New York, 1977.
+
+\bibitem{Hale1993IntroductionTF}
+J.~K. Hale and S.~M.~V. Lunel.
+\newblock {\em Introduction to Functional Differential Equations}.
+\newblock Springer-Verlag, New York, 1993.
+
+\bibitem{hein_milla1}
+S.~Heinrich and B.~Milla.
+\newblock The randomized complexity of initial value problems.
+\newblock {\em J. Complex.}, 24:77--88, 2008.
+
+\bibitem{jen_neuen1}
+A.~Jentzen and A.~Neuenkirch.
+\newblock A random {E}uler scheme for {C}arath\'eodory differential equations.
+\newblock {\em J. Comp. Appl. Math.}, 224:346--359, 2009.
+
+\bibitem{BK2006}
+B.~Kacewicz.
+\newblock Almost optimal solution of initial-value problems by randomized and
+  quantum algorithms.
+\newblock {\em J. Complex.}, 22:676--690, 2006.
+
+\bibitem{kainhofer}
+R.~Kainhofer.
+\newblock {QMC} methods for the solution of delay differential equations.
+\newblock {\em Journal of Computational and Applied Mathematics},
+  155(2):239--252, jun 2003.
+
+\bibitem{KloNeu2007}
+P.~E. Kloeden and A.~Neuenkirch.
+\newblock The pathwise convergence of approximation schemes for stochastic
+  differential equations.
+\newblock {\em LMS J. Comput. Math.}, 10:235--253, 2007.
+
+\bibitem{RKYW2017}
+R.~Kruse and Y.~Wu.
+\newblock Error analysis of randomized {R}unge--{K}utta methods for
+  differential equations with time-irregular coefficients.
+\newblock {\em Comput. Methods Appl. Math.}, 17:479--498, 2017.
+
+\bibitem{kruse2017randomized}
+Raphael Kruse and Yue Wu.
+\newblock A randomized milstein method for stochastic differential equations
+  with non-differentiable drift coefficients.
+\newblock {\em arXiv preprint arXiv:1706.09964}, 2017.
+
+\bibitem{novak1}
+E.~Novak.
+\newblock {\em Deterministic and Stochastic Error Bounds in Numerical
+  Analysis}.
+\newblock Lecture Notes in Mathematics, vol. 1349, New York, Springer-Verlag,
+  1988.
+
+\bibitem{PARRAS}
+E.~Pardoux and A.~Rascanu.
+\newblock {\em Stochastic Differential Equations, Backward SDEs, Partial
+  Differential Equations}.
+\newblock Stochastic Modelling and Applied Probability. Springer International
+  Publishing Switzerland, 2014.
+
+\bibitem{PLBR}
+E.~Platen and N.~Bruti-Liberati.
+\newblock {\em Numerical Solution of Stochastic Differential Equations with
+  Jumps in Finance}.
+\newblock Stochastic Modelling and Applied Probability. Springer--Verlag Berlin
+  Heidelberg, 2010.
+
+\end{thebibliography}

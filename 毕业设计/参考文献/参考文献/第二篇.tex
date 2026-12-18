@@ -1,0 +1,582 @@
+
+
+\chapter{\texorpdfstring{引 \quad 言}{引言}}
+
+\section{引言}
+
+考虑具有时滞 $\tau>0$ 的时滞积分--微分方程（DIDEs）初值问题：
+\begin{equation}\label{tag1}
+	\frac{\mathrm{d}u}{\mathrm{d}t}
+	=
+	f\!\left(t,\;u(t),\;u(t-\tau),\;\int_{t-\tau}^{t} g\!\left(t,\theta,u(\theta)\right)\,\mathrm{d}\theta\right),
+	\qquad t\ge 0,
+\end{equation}
+\begin{equation}\label{tag2}
+	u(t)=\varphi(t),\qquad -\tau\le t\le 0.
+\end{equation}
+其中
+\[
+f:\mathbb{R}\times\mathbb{C}^{d}\times\mathbb{C}^{d}\times\mathbb{C}^{d}\to\mathbb{C}^{d},
+\qquad
+g:\mathbb{R}\times\mathbb{R}\times\mathbb{C}^{d}\to\mathbb{C}^{d}.
+\]
+并且 $\varphi$ 假设具有足够的可微性。自 Volterra（见文献[25]）开展首次系统研究以来，这类方程已在多个领域得到研究，例如数学生物学与控制理论（参见如[11,16,20]）。用于求解 DIDEs 的数值方法（其形式可比式 \eqref{tag1} 更一般）也已有大量研究（参见[2--6,8,10,13--15,22]）。
+
+当 $\tau$ 为常数时，我们可以将一个 Runge--Kutta（RK）方法作适当改造以求解问题 \eqref{tag1}--\eqref{tag2}。设 $a_{ij}$（$1\le i,j\le s$）、$b_i,c_i$（$1\le i\le s$）为一个 $s$ 级 RK 方法的参数，其中$ c_i=\sum_{j=1}^{s} a_{ij} $
+并假设满足 $0\le c_i\le 1$。令 $t_n=nh$（$n\in\mathbb{Z}$）表示离散网格点，步长取为
+\begin{equation}\label{tag3}
+	h=\frac{\tau}{m}\qquad (m:\ \text{正整数}).
+\end{equation}
+
+为简便起见，我们尝试在区间 $0\le t\le \tau N$（$N$ 为整数）上求解 \eqref{tag1}。用 RK 公式分别近似 \eqref{tag1} 中的微分项与积分项，可得到如下近似格式：
+\begin{equation}\label{tag4}
+	U_{n,i}
+	=
+	u_n+h\sum_{j=1}^{s} a_{ij}\,
+	f\!\left(t_n+c_jh,\;U_{n,j},\;U_{n-m,j},\;G_{n,j}\right),
+\end{equation}
+
+\begin{equation}\label{tag5}
+	\begin{aligned}
+		G_{n,i}
+		&=
+		h\sum_{j=1}^{s} a_{ij}\,
+		g\!\left(t_n+c_ih,\;t_n+c_jh,\;U_{n,j}\right)
+		+h\sum_{k=1}^{m}\sum_{j=1}^{s} b_j\,
+		g\!\left(t_n+c_ih,\;t_{n-k}+c_jh,\;U_{n-k,j}\right)\\
+		&\quad
+		-h\sum_{j=1}^{s} a_{ij}\,
+		g\!\left(t_n+c_ih,\;t_{n-m}+c_jh,\;U_{n-m,j}\right),
+	\end{aligned}
+\end{equation}
+
+\begin{equation}\label{tag6}
+	u_{n+1}
+	=
+	u_n+h\sum_{i=1}^{s} b_i\,
+	f\!\left(t_n+c_ih,\;U_{n,i},\;U_{n-m,i},\;G_{n,i}\right),
+	\qquad n=0,1,\ldots,mN-1.
+\end{equation}
+
+这里，$u_n$ 是 $u(t_n)$ 的近似值；$U_{n,i}$（$1\le i\le s$）是用于计算 $u_n$ 的中间变量，同时也可看作 $u(t_n+c_ih)$ 的近似值；$G_{n,i}$ 给出了如下积分项的近似：
+\[
+\int_{t_n+c_ih-\tau}^{t_n+c_ih} g\!\left(t_n+c_ih,\theta,u(\theta)\right)\,\mathrm{d}\theta
+=
+\int_{t_n}^{t_n+c_ih} g\!\left(t_n+c_ih,\theta,u(\theta)\right)\,\mathrm{d}\theta
++\int_{t_{n-m}}^{t_n} g\!\left(t_n+c_ih,\theta,u(\theta)\right)\,\mathrm{d}\theta
+-\int_{t_{n-m}}^{t_{n-m}+c_ih} g\!\left(t_n+c_ih,\theta,u(\theta)\right)\,\mathrm{d}\theta.
+\]
+
+方法 \eqref{tag4}--\eqref{tag6} 的初始条件取为
+\begin{equation}\label{tag7}
+	U_{n,i}=\varphi(t_n+c_ih),\qquad -m\le n\le -1,\qquad u_0=\varphi(t_0).
+\end{equation}
+利用步进法（method of steps），式 \eqref{tag1}--\eqref{tag2} 可被转化为一个更大的积分--微分方程组，使得其中的积分项不再显含时滞 $\tau$。此时，\eqref{tag4}--\eqref{tag6} 实质上就是将 Pouzet 型 RK 方法（参见例如[9]）应用于该系统所得到的离散格式。下面的定理可由 Pouzet 型 RK 方法用于积分--微分方程时的一条基本性质（参见[9,21]）直接推出。
+\begin{theorem}
+	若 $a_{ij},\,b_i,\,c_i$ 是某个 $p$ 阶 RK 方法的参数，则格式 \eqref{tag4}--\eqref{tag6} 具有 $p$ 阶收敛性。
+\end{theorem}
+
+本文的主要目的，是利用如下线性方程来研究 RK 方法 \eqref{tag4}--\eqref{tag6} 的稳定性：
+\begin{equation}\label{tag8}
+	\frac{\mathrm{d}u}{\mathrm{d}t}
+	=
+	Lu(t)+Mu(t-\tau)+K\int_{t-\tau}^{t}u(\theta)\,\mathrm{d}\theta,
+\end{equation}
+其中 $L,M,K$ 为常复矩阵。该研究与 in't Hout \,[12] 以及 Koto \,[17] 的工作密切相关；在这些工作中，针对时滞微分方程（DDEs）的数值方法稳定性研究，是在式 \eqref{tag8} 且 $K=0$ 的基础上展开的。
+
+当 $f(t,u,v,w)\equiv f(u,v,w)$、$g(t,\theta,u)\equiv g(u)$，且 $u,v,w\in\mathbb{C}^{d}$，并满足 $f(0,0,0)=g(0)=0$ 时，围绕平衡解 $u(t)\equiv 0$ 对 \eqref{tag1} 作线性化可得到 \eqref{tag8}，其中
+\[
+L=D_{u}f(0),\qquad
+M=D_{v}f(0),\qquad
+K=D_{w}f(0)\,D_{u}g(0).
+\]
+从线性化的角度出发，用式 \eqref{tag8} 来进行数值方法的稳定性分析是自然的。
+
+尽管数值方法的稳定性对于实际计算非常重要，但在 DIDEs 情形下直接研究该问题的文献并不多。从这一意义上说，Baker 与 Ford \,[5] 的工作较为突出，他们基于另一种测试方程研究了多步法的稳定性（关于时滞积分方程的稳定性分析亦可参见[24]）。
+
+\chapter{RK 方法的稳定性}
+
+参照 DDE 情形下的 $P$-稳定性分析（例如见[26]），我们考虑如下条件：对任意 $\tau\ge 0$，方程 \eqref{tag8} 的零解都是渐近稳定的（即\emph{与时滞无关的稳定性}），并在此条件基础上考察 RK 方法的稳定性。
+
+记 $\Delta(z)$ 为 \eqref{tag8} 的特征矩阵，即
+\begin{equation}\label{tag9}
+	\Delta(z)=zI_d-L-\mathrm{e}^{-\tau z}M-z^{-1}\bigl(1-\mathrm{e}^{-\tau z}\bigr)K.
+\end{equation}
+
+由于 $z=0$ 是 $\Delta(z)$ 的一个可去奇点，我们可以将 $\Delta(z)$ 视为一个矩阵值整函数，并且
+\[
+\Delta(0)=-(L+M+\tau K).
+\]
+此外，方程 \eqref{tag8} 的零解渐近稳定当且仅当 $\det[\Delta(z)]=0$ 的所有根都具有负的实部（例如见[11] 第 7.6 节推论 6.1）。因此，与时滞无关的稳定性可刻画为
+\[
+(\mathrm{S})\qquad
+\det[\Delta(z)]=0\ \Longrightarrow\ \mathrm{Re}\,z<0,\qquad \forall\,\tau\ge 0.
+\]
+
+我们首先用与文献[12]中定理 3.1 的证明相同的思路证明如下定理。
+
+\begin{theorem}
+	条件 $(\mathrm{S})$ 等价于下列三个条件：
+	\[
+	(\mathrm{S}_0)\qquad \det[L+M+\tau K]\neq 0,\qquad \forall\,\tau\ge 0,
+	\]
+	\[
+	(\mathrm{S}_1)\qquad \det[z^2I_d-zL-K]=0,\ z\neq 0\ \Longrightarrow\ \mathrm{Re}\,z<0,
+	\]
+	\[
+	(\mathrm{S}_2)\qquad
+	\rho\!\left[(z^2I_d-zL-K)^{-1}(zM-K)\right]<1,
+	\quad \text{对任意 }\mathrm{Re}\,z=0\text{ 且 }z\neq 0.
+	\]
+	其中 $\rho[\cdot]$ 表示矩阵的谱半径。
+\end{theorem}
+
+\noindent\textbf{证明.}
+先假设条件 $(\mathrm{S})$ 成立。由于对任意 $\tau\ge 0$ 都有 $\det[\Delta(0)]\neq 0$，故 $(\mathrm{S}_0)$ 成立。
+此外，由 Rouch\'e 定理可验证
+\begin{equation}\label{tag10}
+	\det\!\left[z^{2}I_d-zL-K\right]=0 \ \Longrightarrow\ \mathrm{Re}\,z\le 0.
+\end{equation}
+事实上，若 $\det[z^{2}I_d-zL-K]=0$ 存在某个满足 $\mathrm{Re}\,z>0$ 的解，则当 $\tau$ 足够大时，$\det[\Delta(z)]=0$ 也将存在一个满足 $\mathrm{Re}\,z>0$ 的解，因为
+\begin{equation}\label{tag11}
+	z\Delta(z)=\left(z^{2}I_d-zL-K\right)-\mathrm{e}^{-\tau z}(zM-K),
+\end{equation}
+且当 $\mathrm{Re}\,z>0$ 时有 $\mathrm{e}^{-\tau z}\to 0$（$\tau\to\infty$）。
+
+设存在 $z_0\neq 0$ 且 $\mathrm{Re}\,z_0=0$ 使得 $\det[z_0^{2}I_d-z_0L-K]=0$。
+不失一般性，可假设 $\mathrm{Im}\,z_0>0$，并且对任意满足 $\mathrm{Re}\,z=0$ 且 $\mathrm{Im}\,z>\mathrm{Im}\,z_0$ 的 $z\in\mathbb{C}$，都有 $\det[z^{2}I_d-zL-K]\neq 0$。
+由于
+\begin{equation}\label{tag12}
+	\rho\!\left[(z^{2}I_d-zL-K)^{-1}(zM-K)\right]\to 0,\qquad |z|\to\infty,
+\end{equation}
+由条件 $(\mathrm{S})$ 可推出：若 $\mathrm{Re}\,z=0$ 且 $\mathrm{Im}\,z>\mathrm{Im}\,z_0$，则
+\begin{equation}\label{tag13}
+	\rho\!\left[(z^{2}I_d-zL-K)^{-1}(zM-K)\right]<1,
+\end{equation}
+即多项式
+\begin{equation}\label{tag14}
+	P_z(\zeta)=\det\!\left[\zeta\,(z^{2}I_d-zL-K)-(zM-K)\right]
+\end{equation}
+的全部根都满足 $|\zeta|<1$。
+另一方面，$P_z(\zeta)$ 可展开为
+\begin{equation}\label{tag15}
+	P_z(\zeta)=\sum_{j=0}^{d} p_j(z)\,\zeta^{\,d-j},\qquad
+	p_0(z)=\det\!\left[z^{2}I_d-zL-K\right].
+\end{equation}
+
+其中 $p_j(z)$（$1\le j\le d$）都是关于 $z$ 的多项式。由上述关于根的条件可知：对任意满足 $\mathrm{Re}\,z=0$ 且 $\mathrm{Im}\,z>\mathrm{Im}\,z_0$ 的 $z\in\mathbb{C}$，都有
+\[
+\left|\frac{p_d(z)}{p_0(z)}\right|<1.
+\]
+因此由 $p_0(z_0)=0$ 可推出 $p_d(z_0)=0$。同理可得对每个 $j\le d-1$ 都有 $p_j(z_0)=0$，这意味着 $P_{z_0}(\zeta)$ 恒为零，从而与条件 $(\mathrm{S})$ 矛盾。故 $(\mathrm{S}_1)$ 成立，并且由 $(\mathrm{S})$ 与 \eqref{tag12} 可推出 $(\mathrm{S}_2)$。
+
+反过来，设 $(\mathrm{S}_0)$、$(\mathrm{S}_1)$、$(\mathrm{S}_2)$ 成立。令
+\[
+\mathbb{C}_{+}=\{z\in\mathbb{C}:\mathrm{Re}\,z>0\},
+\]
+并用 $\Lambda$ 表示 $P_z(\zeta)$ 的判别式（discriminant）的零点所对应的根的（有限）集合，它包含于 $\mathbb{C}_{+}$ 中。
+由 $(\mathrm{S}_1)$ 可知：当 $z\in \mathbb{C}_{+}\setminus\Lambda$ 时，$P_z(\zeta)$ 的根关于 $z$ 是解析的；并且
+\[
+\rho\!\left[(z^{2}I_d-zL-K)^{-1}(zM-K)\right]
+\]
+在 $\mathbb{C}_{+}\setminus\Lambda$ 中是次调和函数（subharmonic）（例如见[1]中关于代数函数与次调和函数基本性质的讨论）。
+
+另一方面，当 $z_0\in\Lambda$ 时，多项式 $P_{z_0}(\zeta)$ 可分解为
+\begin{equation}\label{tag16}
+	P_{z_0}(\zeta)
+	=
+	p_0(z_0)\prod_{\mu=1}^{\nu}(\zeta-\gamma_{\mu})^{m_{\mu}},
+	\qquad
+	\sum_{\mu=1}^{\nu} m_{\mu}=d,
+\end{equation}
+其中 $\gamma_{\mu}$ 为复数，$m_{\mu}$ 为正整数。并且在 $z_0$ 的某个邻域内，$P_z(\zeta)$ 的根可表示为
+\begin{equation}\label{tag17}
+	\zeta_{\mu,k}(z)
+	=
+	\gamma_{\mu}
+	+\alpha_{\mu}\bigl[\omega_{\mu}^{k}(z-z_0)^{1/m_{\mu}}\bigr]^{n_{\mu}}
+	+\mathcal{O}\!\left(|z-z_0|^{(n_{\mu}+1)/m_{\mu}}\right).
+\end{equation}
+对 $\mu=1,2,\ldots,\nu$ 与 $k=0,1,\ldots,m_{\mu}-1$，其中 $n_{\mu}$ 为正整数，$\alpha_{\mu}\in\mathbb{C}$ 且 $\alpha_{\mu}\neq 0$，并且
+\[
+\omega_{\mu}=\exp\!\left(\frac{2\pi i}{m_{\mu}}\right)
+\quad
+(\text{例如见[11]第 8 章第 2 节}).
+\]
+由上述表示式容易验证：对每个 $\mu$（$1\le \mu\le \nu$），存在某个 $k$（$0\le k\le m_{\mu}-1$），使得对所有 $z\in\mathbb{C}_{+}\setminus\Lambda$ 都有
+\[
+|\zeta_{\mu,k}(z_0)|\le |\zeta_{\mu,k}(z)|.
+\]
+因此，结合次调和函数的最大模原理以及条件 $(\mathrm{S}_2)$，可得
+\begin{equation}\label{tag18}
+	\sup_{\mathrm{Re}\,z>0}\rho\!\left[(z^{2}I_d-zL-K)^{-1}(zM-K)\right]
+	<
+	\sup_{\mathrm{Re}\,z=0}\rho\!\left[(z^{2}I_d-zL-K)^{-1}(zM-K)\right]
+	\le 1.
+\end{equation}
+
+由此并结合 $(\mathrm{S}_0)$、$(\mathrm{S}_1)$、$(\mathrm{S}_2)$ 可推出条件 $(\mathrm{S})$。
+事实上，由 $(\mathrm{S}_0)$ 可知：对任意 $\tau\ge 0$ 都有 $\det[\Delta(0)]\neq 0$。
+若存在某个满足 $\mathrm{Re}\,z\ge 0$、$z\neq 0$ 以及 $\tau\ge 0$ 的 $z$ 使得 $\det[\Delta(z)]=0$，则由 \eqref{tag11} 与 $(\mathrm{S}_1)$ 可得
+\[
+\mathrm{e}^{\tau z}\in \sigma\!\left[(z^{2}I_d-zL-K)^{-1}(zM-K)\right],
+\]
+其中 $\sigma[\cdot]$ 表示矩阵的谱。于是由 \eqref{tag18} 与 $(\mathrm{S}_2)$ 推出 $|\mathrm{e}^{\tau z}|<1$，但这与 $\mathrm{Re}\,z\ge 0$ 且 $\tau\ge 0$ 相矛盾。
+因此 $(\mathrm{S})$ 成立。\hfill$\Box$
+
+由定理 2，我们可以推广文献[17]中的主要定理。为便于记号，记 RK 方法的参数为
+\[
+A=(a_{ij})_{1\le i,j\le s},\qquad b=[b_1,b_2,\ldots,b_s]^T.
+\]
+
+\begin{theorem}
+	\textbf{定理 3.}\;
+	设条件 $(\mathrm{S})$ 成立。若 RK 方法是 $A$-稳定的，并且矩阵 $A$ 满足
+	\[
+	\sigma(A)\subset \{z\in\mathbb{C}:\mathrm{Re}\,z\ge 0\},
+	\]
+	则对于测试方程 \eqref{tag8}，差分格式 \eqref{tag4}--\eqref{tag6} 的零解是渐近稳定的。
+\end{theorem}
+
+
+
+\noindent\textbf{证明.}
+将测试方程 \eqref{tag8} 代入 RK 格式 \eqref{tag4}--\eqref{tag6}，可将其写成
+\begin{equation}\label{tag19}
+	U_{n,i}
+	=
+	u_n+h\sum_{j=1}^{s} a_{ij}\bigl(LU_{n,j}+MU_{n-m,j}+V_{n,j}\bigr),
+\end{equation}
+\begin{equation}\label{tag20}
+	u_{n+1}
+	=
+	u_n+h\sum_{i=1}^{s} b_i\bigl(LU_{n,i}+MU_{n-m,i}+V_{n,i}\bigr),
+\end{equation}
+其中
+\begin{equation}\label{tag21}
+	V_{n,i}
+	=
+	hK\left(
+	\sum_{j=1}^{s} a_{ij}U_{n,j}
+	+\sum_{k=1}^{m}\sum_{j=1}^{s} b_jU_{n-k,j}
+	-\sum_{j=1}^{s} a_{ij}U_{n-m,j}
+	\right).
+\end{equation}
+
+对 $n=0,1,2,\ldots$，定义
+\begin{equation}\label{tag22}
+	v_n
+	=
+	hK\sum_{k=1}^{m}\sum_{i=1}^{s} b_iU_{n-k,i}.
+\end{equation}
+则 \eqref{tag21} 可改写为
+\begin{equation}\label{tag23}
+	V_{n,i}
+	=
+	v_n+h\sum_{j=1}^{s} a_{ij}\bigl(KU_{n,j}-KU_{n-m,j}\bigr),
+\end{equation}
+并且由 \eqref{tag22} 可推出
+\begin{equation}\label{tag24}
+	v_{n+1}
+	=
+	v_n+h\sum_{i=1}^{s} b_i\bigl(KU_{n,i}-KU_{n-m,i}\bigr).
+\end{equation}
+我们将原差分方程组 \eqref{tag19}--\eqref{tag21} 记为 (A)，并将扩充后的方程组 \eqref{tag19}、\eqref{tag20}、\eqref{tag23}、\eqref{tag24} 记为 (B)。
+若在 $n=0$ 时通过 \eqref{tag22} 给定 $v_0$，则在初始条件 \eqref{tag7} 下，差分方程 (B) 所确定的 $u_n,\,U_{n,i}$ 与 (A) 所确定者相同。
+
+我们可以将 (B) 视为一个 RK 方法（参见[17]）作用于如下时滞微分方程：
+\begin{equation}\label{tag25}
+	\frac{\mathrm{d}}{\mathrm{d}t}
+	\begin{bmatrix}
+		u(t)\\
+		v(t)
+	\end{bmatrix}
+	=
+	\mathcal{L}
+	\begin{bmatrix}
+		u(t)\\
+		v(t)
+	\end{bmatrix}
+	+
+	\mathcal{M}
+	\begin{bmatrix}
+		u(t-\tau)\\
+		v(t-\tau)
+	\end{bmatrix},
+\end{equation}
+其中
+\begin{equation}\label{tag26}
+	\mathcal{L}=
+	\begin{bmatrix}
+		L & I_d\\
+		K & 0
+	\end{bmatrix},
+	\qquad
+	\mathcal{M}=
+	\begin{bmatrix}
+		M & 0\\
+		-K & 0
+	\end{bmatrix}.
+\end{equation}
+
+此外，由 $(\mathrm{S}_1)$、$(\mathrm{S}_2)$、\eqref{tag18} 以及恒等式
+\[
+\begin{bmatrix}
+	zI_d & I_d\\
+	0 & I_d
+\end{bmatrix}
+\bigl(zI_{2d}-\mathcal{L}-\zeta\mathcal{M}\bigr)
+=
+\begin{bmatrix}
+	z^{2}I_d-zL-K-\zeta(zM-K) & 0\\
+	(\zeta-1)K & zI_d
+\end{bmatrix}
+\]
+可得
+\begin{equation}\label{tag27}
+	\mathrm{Re}\,z\ge 0,\quad z\neq 0,\quad |\zeta|\le 1
+	\ \Longrightarrow\
+	\det\!\bigl[zI_{2d}-\mathcal{L}-\zeta\mathcal{M}\bigr]\neq 0.
+\end{equation}
+
+因此，利用与文献[17]主要定理证明中相同的论证（亦可参见[18,19]），可以验证：方程 (B) 的任一特征根要么等于 $1$，要么位于单位圆内部。
+
+为完成证明，只需说明 $1$ 不是 (A) 的特征根，因为 (A) 的每个特征根也是 (B) 的特征根。
+若 $1$ 是 (A) 的一个特征根，则存在 $u,U_1,U_2,\ldots,U_s\in\mathbb{R}^{d}$（不全为零），使得 $u_n=u$、$U_{n,i}=U_i$ 满足 (A)，即
+\begin{equation}\label{tag28}
+	U_i
+	=
+	u+h\sum_{j=1}^{s} a_{ij}
+	\left[(L+M)U_j+\tau K\sum_{k=1}^{s} b_kU_k\right],
+\end{equation}
+\begin{equation}\label{tag29}
+	u
+	=
+	u+h\sum_{i=1}^{s} b_i
+	\left[(L+M)U_i+\tau K\sum_{k=1}^{s} b_kU_i\right].
+\end{equation}
+由 \eqref{tag29} 可推出
+\[
+(L+M+\tau K)\sum_{i=1}^{s} b_iU_i=0.
+\]
+由 $(\mathrm{S}_0)$ 可知，从
+\[
+(L+M+\tau K)\sum_{i=1}^{s} b_iU_i=0
+\]
+可推出
+\[
+\sum_{i=1}^{s} b_iU_i=0.
+\]
+因此，由 \eqref{tag28} 与 \eqref{tag29} 得到
+\[
+u=r\!\bigl(h(L+M)\bigr)\,u,
+\]
+其中 $r(z)$ 为 RK 方法的稳定函数，即
+\begin{equation}\label{tag30a}
+	r(z)=1+z\,b^{T}(I-zA)^{-1}\mathbf{1},\qquad
+	\mathbf{1}=[1,1,\ldots,1]^{T}\in\mathbb{R}^{s}.
+\end{equation}
+
+由于当 $\tau=0$ 时 $\Delta(z)=zI_d-L-M$，于是有
+\begin{equation}\label{tag30}
+	\sigma[L+M]\subset\{z\in\mathbb{C}:\mathrm{Re}\,z<0\}.
+\end{equation}
+结合 \eqref{tag30} 与 RK 方法的 $A$-稳定性，可得
+\[
+\det\!\left[I_d-r\!\bigl(h(L+M)\bigr)\right]\neq 0,
+\]
+从而 $u=0$。进一步地，由于 $\sigma(A)\subset\{z\in\mathbb{C}:\mathrm{Re}\,z\ge 0\}$，结合 \eqref{tag28} 与 \eqref{tag30} 可推出对所有 $1\le i\le s$ 都有 $U_i=0$，这与 $u,U_1,U_2,\ldots,U_s$ 不全为零的假设相矛盾。因此，$1$ 不是 (A) 的特征根。\hfill$\Box$
+
+\chapter{测试方程的稳定性条件}
+
+对于标量方程
+\begin{equation}\label{tag31}
+	\frac{\mathrm{d}u}{\mathrm{d}t}
+	=
+	\lambda u(t)+\mu u(t-\tau)+\kappa\int_{t-\tau}^{t}u(\theta)\,\mathrm{d}\theta,
+	\qquad
+	\lambda,\mu,\kappa\in\mathbb{C},\ \ \kappa\neq 0,
+\end{equation}
+定理 2 中的条件可表述为
+\begin{equation}\label{tag32}
+	\lambda+\mu+\kappa\tau\neq 0,\qquad \forall\,\tau\ge 0,
+\end{equation}
+\begin{equation}\label{tag33}
+	\mathrm{Re}\,\lambda<0,
+	\qquad \text{且}\qquad
+	\mathrm{Re}\,\lambda\,\mathrm{Re}(\lambda\bar{\kappa})+(\mathrm{Im}\,\kappa)^{2}<0,
+\end{equation}
+\begin{equation}\label{tag34}
+	\mathrm{Im}\bigl[(\lambda+\mu)\bar{\kappa}\bigr]=0,
+	\quad \text{且}\quad
+	\Bigl(|\mu|^{2}<(\mathrm{Re}\,\lambda)^{2}+2\,\mathrm{Re}\,\kappa\Bigr)
+	\ \text{或}\
+	\Bigl(\mathrm{Im}\,\lambda=0,\ |\mu|^{2}=(\mathrm{Re}\,\lambda)^{2}+2\,\mathrm{Re}\,\kappa\Bigr).
+\end{equation}
+其验证如下。
+
+通过 Cayley 变换 $w=(1+z)/(1-z)$，方程 $z^{2}-\lambda z-\kappa=0$ 可化为
+\begin{equation}\label{tag35}
+	(1-\lambda-\kappa)w^{2}-2(1+\kappa)w+(1+\lambda-\kappa)=0.
+\end{equation}
+因此，条件 $(\mathrm{S}_1)$ 成立当且仅当方程 \eqref{tag35} 的全部根都位于单位圆内部。由 Schur 判据可得
+\begin{equation}\label{tag36}
+	|1-\lambda-\kappa|^{2}-|1+\lambda-\kappa|^{2}
+	=4\bigl[-\mathrm{Re}\,\lambda+\mathrm{Re}(\lambda\bar{\kappa})\bigr]>0,
+\end{equation}
+以及
+\begin{align}
+	&\Bigl(|1-\lambda-\kappa|^{2}-|1+\lambda-\kappa|^{2}\Bigr)^{2}
+	-\Bigl|\,2(1-\lambda-\kappa)(1+\bar{\kappa})-2(1+\kappa)(1+\bar{\lambda}-\bar{\kappa})\,\Bigr|^{2}
+	\nonumber\\
+	&\qquad
+	=-64\Bigl[\mathrm{Re}\,\lambda\,\mathrm{Re}(\lambda\bar{\kappa})+(\mathrm{Im}\,\kappa)^{2}\Bigr]>0,
+	\tag{3.37}\label{tag37}
+\end{align}
+这与条件 \eqref{tag33} 等价。
+
+此外，令 $z=iy$（$y\in\mathbb{R}$），得到
+\begin{equation}\label{tag38}
+	|z^{2}-\lambda z-\kappa|^{2}-|\mu z-\kappa|^{2}
+	=
+	y\Bigl\{
+	y^{3}-2(\mathrm{Im}\,\lambda)y^{2}
+	+\bigl(|\lambda|^{2}+2\,\mathrm{Re}\,\kappa-|\mu|^{2}\bigr)y
+	-2\,\mathrm{Im}\bigl[(\lambda+\mu)\bar{\kappa}\bigr]
+	\Bigr\}.
+\end{equation}
+条件 $(\mathrm{S}_2)$ 成立当且仅当对任意 $y\neq 0$，式 \eqref{tag38} 为正，这与条件 \eqref{tag34} 等价。
+
+特别地，若 $\lambda,\mu,\kappa\in\mathbb{R}$ 且 $\kappa\neq 0$，则 $(\mathrm{S}_0)$、$(\mathrm{S}_1)$、$(\mathrm{S}_2)$ 可化简为
+\begin{equation}\label{tag39}
+	\lambda<0,\qquad \kappa<0,\qquad \mu^{2}\le \lambda^{2}+2\kappa.
+\end{equation}
+
+该条件在多维方程情形下可推广为保证 $(\mathrm{S})$ 的一个充分条件。
+\begin{theorem}
+	设 $L,M,K(\neq 0)$ 为对称矩阵。若
+	\begin{equation}\label{tag40}
+		L<0,\qquad K\le 0,\qquad \|M\|^{2}\le \lambda_{\max}[L]^{2}+2\,\lambda_{\min}[K],
+	\end{equation}
+	并且
+	\begin{equation}\label{tag41}
+		(L+M)K=K(L+M),
+	\end{equation}
+	则条件 $(\mathrm{S}_0)$、$(\mathrm{S}_1)$、$(\mathrm{S}_2)$ 均成立。
+	其中，“$<0$”（分别地，“$\le 0$”）表示对称矩阵负定（分别地，负半定），$\|\cdot\|$ 表示由欧氏范数诱导的矩阵范数，$\lambda_{\max}[\cdot]$（分别地，$\lambda_{\min}[\cdot]$）表示对称矩阵的最大（分别地，最小）特征值。
+\end{theorem}
+
+\noindent\textbf{证明.}
+由 $K\neq 0$ 可知 $\lambda_{\min}[K]<0$。因此，\eqref{tag40} 推出 $\|M\|<-\lambda_{\max}[L]$，并且对任意 $\tau\ge 0$ 都有
+\[
+L+M+\tau K<0.
+\]
+于是 $(\mathrm{S}_0)$ 成立。条件 $(\mathrm{S}_1)$ 可由文献[7]第 13 章定理 3（第 245 页）推出。
+
+令 $z=iy$（$y\in\mathbb{R}$），并取 $v\in\mathbb{C}^{d}$。利用 \eqref{tag41} 可得
+\begin{equation}\label{tag42}
+	\bigl\|(z^{2}I_d-zL-K)v\bigr\|^{2}-\bigl\|(zM-K)v\bigr\|^{2}
+	=
+	y^{4}\|v\|^{2}+y^{2}v^{T}(L^{2}+2K-M^{2})v.
+\end{equation}
+由 \eqref{tag40} 可知：当 $y\neq 0$ 且 $v\neq 0$ 时，式 \eqref{tag42} 为正，从而推出 $(\mathrm{S}_2)$。\hfill$\Box$
+
+最后我们再给出一个满足条件 $(\mathrm{S})$ 的例子。令 $\lambda,\nu,\kappa$ 为实数，并考虑如下二阶方程：
+\begin{equation}\label{tag43}
+	\frac{\mathrm{d}^{2}u}{\mathrm{d}t^{2}}
+	=
+	\lambda\frac{\mathrm{d}u}{\mathrm{d}t}
+	+\nu u(t)+\kappa\int_{t-\tau}^{t}u(\theta)\,\mathrm{d}\theta.
+\end{equation}
+将 \eqref{tag43} 改写为一阶系统，可得
+\begin{equation}\label{tag44}
+	\frac{\mathrm{d}}{\mathrm{d}t}
+	\begin{bmatrix}
+		u(t)\\
+		v(t)
+	\end{bmatrix}
+	=
+	L
+	\begin{bmatrix}
+		u(t)\\
+		v(t)
+	\end{bmatrix}
+	+
+	K\int_{t-\tau}^{t}
+	\begin{bmatrix}
+		u(\theta)\\
+		v(\theta)
+	\end{bmatrix}\mathrm{d}\theta,
+\end{equation}
+其中
+\begin{equation}\label{tag45}
+	L=
+	\begin{bmatrix}
+		0 & 1\\
+		\nu & \lambda
+	\end{bmatrix},
+	\qquad
+	K=
+	\begin{bmatrix}
+		0 & 0\\
+		\kappa & 0
+	\end{bmatrix}.
+\end{equation}
+
+容易看出，当 $\kappa=0$ 时，系统 \eqref{tag44} 的零解渐近稳定当且仅当 $\lambda<0$ 且 $\nu<0$。
+下面我们将证明：当 $\lambda<0$、$\nu<0$、$\kappa<0$ 且 $|\kappa|$ 受由 $\lambda$ 与 $\nu$ 所决定的某个上界约束时，条件 $(\mathrm{S})$ 成立。
+
+简单计算可得
+\begin{equation}\label{tag46}
+	\det[L+\tau K]=-(\nu+\tau\kappa),
+\end{equation}
+\begin{equation}\label{tag47}
+	\det[z^{2}I_2-zL-K]=z\bigl(z^{3}-\lambda z^{2}-\nu z-\kappa\bigr).
+\end{equation}
+因此，若 $\nu<0$、$\kappa<0$，则 $(\mathrm{S}_0)$ 成立；并且当
+\begin{equation}\label{tag48}
+	\lambda<0,\qquad \kappa<0,\qquad \lambda\nu+\kappa>0,
+\end{equation}
+条件 $(\mathrm{S}_1)$ 成立。后者可由 Routh--Hurwitz 判据验证。
+此外，矩阵 $(z^{2}I_2-zL-K)^{-1}K$ 的特征值分别为 $0$ 与
+\[
+\frac{\kappa}{\,z^{3}-\lambda z^{2}-\nu z-\kappa\,}.
+\]
+并且当 $z=iy$（$y\in\mathbb{R}$）时，有
+\begin{equation}\label{tag49}
+	\left|z^{3}-\lambda z^{2}-\nu z-\kappa\right|^{2}-\kappa^{2}
+	=
+	Y\Bigl[Y^{2}+(\lambda^{2}+2\nu)Y+(\nu^{2}-2\lambda\kappa)\Bigr],
+	\qquad Y=y^{2}.
+\end{equation}
+
+条件 $(\mathrm{S}_2)$ 成立当且仅当对任意 $Y>0$，式 \eqref{tag49} 为正；这等价于（当 $\lambda<0$ 时）
+\begin{equation}\label{tag50}
+	\frac{\nu^{2}}{2\lambda}\le \kappa \quad (\lambda^{2}+2\nu\ge 0),
+	\qquad
+	-\frac{\lambda(\lambda^{2}+4\nu)}{8}<\kappa \quad (\lambda^{2}+2\nu<0).
+\end{equation}
+
+注意到：当 $\lambda<0$、$\nu<0$ 且 $\lambda^{2}+2\nu\ge 0$ 时，
+\[
+\lambda\nu+\frac{\nu^{2}}{2\lambda}=\frac{\nu(2\lambda^{2}+\nu)}{2\lambda}>0;
+\]
+当 $\lambda<0$、$\nu<0$ 且 $\lambda^{2}+2\nu<0$ 时，
+\[
+\lambda\nu-\frac{\lambda(\lambda^{2}+4\nu)}{8}=\frac{\lambda(4\nu-\lambda^{2})}{8}>0.
+\]
+因此，当 $\lambda<0$、$\nu<0$、$\kappa<0$ 且 $|\kappa|$ 受 \eqref{tag50} 所给界限约束时，条件 $(\mathrm{S}_0)$、$(\mathrm{S}_1)$、$(\mathrm{S}_2)$ 均成立。
+
+在 DDE 情形下，关于与时滞无关的稳定性已经提出了多种判据（例如见“导览式”综述[23]）。
+而在 DIDEs 情形下寻找类似的判据，看起来是线性系统理论中一个颇具意义的问题。
+
+\section*{致谢}
+作者感谢匿名审稿人的宝贵意见，这些建议改进了本文的表述与质量。
+
+
+
+
+
+
+
+

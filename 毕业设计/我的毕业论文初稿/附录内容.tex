@@ -1,0 +1,71 @@
+
+\section{Gronwall 引理}
+以下是连续形式的 Gronwall 引理的证明参考 \cite{PLBR}，也可参见 \cite{PARRAS}。
+\begin{lemma}
+	\label{gron_cont}
+	设 $f:[t_0,T]\to [0,\infty)$ 可积，$\alpha,\beta:[t_0,T]\to\mathbb{R}$ 在 $[t_0,T]$ 上连续，且 $\beta$ 为非减函数。如果对所有 $t\in [t_0,T]$ 有
+	\begin{equation}
+		\alpha(t)\leq \beta(t)+\int\limits_{t_0}^t f(s)\alpha(s)\,ds,
+	\end{equation}
+	则有
+	\begin{equation}
+		\alpha(t)\leq \beta(t)\exp\Bigl(\int\limits_{t_0}^t f(s)\,ds\Bigr).
+	\end{equation}
+\end{lemma}
+
+以下加权离散形式的 Gronwall 不等式，参见 \cite{RKYW2017}引理2.1。
+\begin{lemma}\label{gron_disc}  
+	设两列非负数列 $(u_n)_{n\in\mathbb{N}}$ 和 $(w_n)_{n\in\mathbb{N}}$，对于某个 $a\in [0,\infty)$ 有
+	\begin{equation}
+		u_n\leq a+\sum\limits_{j=1}^{n-1} w_j u_j, \quad \text{对所有 } n\in\mathbb{N},
+	\end{equation}
+	则对所有 $n\in\mathbb{N}$ 也有
+	\begin{equation}
+		u_n\leq a\exp\Bigl(\sum\limits_{j=1}^{n-1} w_j\Bigr).
+	\end{equation}
+\end{lemma}
+\section{Carath\'eodory型ODE解的性质引理}
+以下引理涉及 Carath\'eodory 型 ODE 解的性质，参见 \cite{andresgorniewicz1}定理2.12（也可参考 \cite{RKYW2017}）。
+\begin{lemma}
+	\label{lem_ode_1}
+	考虑 ODE
+	\begin{equation}
+		\label{ODE_1_Peano}
+		z'(t)=g(t,z(t)), \quad t\in [a,b], \quad z(a)=\xi,
+	\end{equation}
+	其中 $-\infty<a<b<+\infty$，$\xi\in\mathbb{R}^d$，$g:[a,b]\times \mathbb{R}^d\to \mathbb{R}^d$ 满足：
+	\begin{enumerate}[label=\textbf{(G\arabic*)},ref=(G\arabic*)]
+		\item\label{ass:G1} 对所有 $t\in [a,b]$，$g(t,\cdot):\mathbb{R}^d\to \mathbb{R}^d$ 连续，
+		\item\label{ass:G2} 对所有 $y\in \mathbb{R}^d$，$g(\cdot,y):[a,b]\to \mathbb{R}^d$ 可测，
+		\item\label{ass:G3} 存在 $K\in(0,\infty)$ 使得对所有 $t\in[a,b], y\in\mathbb{R}^d$ 有
+		\[
+		|g(t,y)|\leq K(1+|y|),
+		\]
+		\item\label{ass:G4} 存在 $L\in(0,\infty)$ 使得对所有 $t\in[a,b], x,y\in\mathbb{R}^d$ 有
+		\[
+		|g(t,x)-g(t,y)|\leq L|x-y|.
+		\]
+	\end{enumerate}
+	
+	则 \eqref{ODE_1_Peano} 存在唯一绝对连续解 $z:[a,b]\to\mathbb{R}^d$ 且满足
+	\begin{equation}
+		\label{est_sol_z}
+		\sup_{t\in[a,b]} |z(t)| \leq (|\xi| + K(b-a)) e^{K(b-a)}.
+	\end{equation}
+	此外，对所有 $t,s\in [a,b]$ 有
+	\begin{equation}
+		\label{lip_sol_z}
+		|z(t)-z(s)| \leq \bar K |t-s|, \quad 
+		\bar K = K\Bigl(1 + (|\xi| + K(b-a)) e^{K(b-a)}\Bigr).
+	\end{equation}
+\end{lemma}
+
+证明方法沿用 \cite{difonzo2024existence} 中引理7.1的思路。由于我们的假设 (G3) 和 (G4) 强于 \cite{difonzo2024existence}中的假设(G3) and (G4)。特别地，原文中的 \cite{difonzo2024existence}方程(7.8) and (7.9)可修改为：
+\begin{align}
+	\begin{split}
+		|z(t)-z(s)| &\leq K(1+\sup_{a\leq t\leq b}|z(t)|)|t-s|,
+	\end{split}
+\end{align}
+由此可得到改进后的结论。
+
+

@@ -1,0 +1,562 @@
+% !TEX TS-program = xelatex
+% !TEX encoding = UTF-8 Unicode
+
+% \documentclass[AutoFakeBold]{LZUThesis}
+\documentclass[AutoFakeBold]{LZUThesis}
+%\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{graphicx}
+%\usepackage{showframe} %生成边框
+%\usepackage{subfigure}
+\usepackage{subcaption} %插入子图
+
+
+
+\begin{document}
+
+
+%=====%
+%
+%封皮页填写内容
+%
+%=====%
+
+% 标题样式 使用 \title{{}}; 使用时必须保证至少两个外侧括号
+%  如： 短标题 \title{{第一行}},  
+% 	      长标题 \title{{第一行}{第二行}}
+%             超长标题\tiitle{{第一行}{...}{第N行}}
+
+\title{{用于求解人口分数阶逻辑斯蒂增长的拉普拉斯优化分解方法}}
+
+
+
+% 标题样式 使用 \entitle{{}}; 使用时必须保证至少两个外侧括号
+%  如： 短标题 \entitle{{First row}},  
+% 	      长标题 \entitle{{First row}{ Second row}}
+%             超长标题\entitle{{First row}{...}{ Next N row}}
+% 注意：  英文标题多行时 需要在开头加个空格 防止摘要标题处英语单词粘连。
+\entitle{{Studies in Analytic }}
+
+\author{吴建锋}
+\major{数学与应用数学（师范）}
+\advisor{蒋宜蓉}
+\college{数学科学学院}
+\grade{2022数学与应用数学（师范）01班}
+\studentnumber{202213141001818}
+\titleone{用于求解人口分数阶逻辑斯蒂增长}
+\titletwo{的拉普拉斯优化分解方法}
+\professionaltitle{教授}
+
+\maketitle
+
+%==============================%
+% ↓ ↓ ↓ 诚信说明页 授权说明书
+%==============================%
+
+% 1. 可以调整签字的宽度，现在是40
+% 2. 去掉raisebox的相关注释(注意上下大括号对应)，可以改变-5那个数字调整签名和横线的上下位置
+
+% 你的签名，signature.pdf 改为你的签名文件名，
+\mysignature{
+	% \raisebox{-5pt}{
+		\includegraphics[width=60pt]{我的签名.jpg}
+		% }
+}
+%% 你手写的日期，signature.pdf 改为你的手写的日期文件名
+\mytime{
+	% \raisebox{-5pt}{
+		\includegraphics[width=90pt]{我的日期.jpg}
+		% }
+}
+% 老师的手写签名，signature.pdf 改为老师的手写签名文件名
+%\supervisorsignature{
+%	% \raisebox{-5pt}{
+%		\includegraphics[width=40pt]{signature.pdf}
+%		% }
+%}
+% 老师手写的时间，signature.pdf 改为老师的手写的日期文件名
+%\teachertime{
+%	% \raisebox{-5pSt}{
+%		\includegraphics[width=40pt]{signature.pdf}
+%		% }
+%}
+% 老师手写的成绩
+%\recommendedgrade{
+%	% \raisebox{-5pt}{
+%		\includegraphics[width=40pt]{signature.pdf}
+%		% }
+%}
+
+
+
+%==============================%
+% ↑ ↑ ↑ 诚信说明页 授权说明书
+%==============================%
+%\makestatement
+
+%=====%
+%论文（设计）成绩：注意2007的模板要求，成绩页在最后，2021要求成绩页在摘要前面
+%=====%
+
+% 下面这些注释掉可以去掉成绩、评语什么的
+%\supervisorcomment{导师评价你人很好}
+%
+%\committeecomment{优秀}
+%%
+%\finalgrade{100}
+%% 上面这些注释掉可以去掉成绩、评语什么的
+%
+%
+
+%\clearpage
+%\pagestyle{empty} % 强制目录页不显示页码
+\tableofcontents
+\thispagestyle{empty} % 额外保险
+
+%\tableofcontents
+
+
+\frontmatter
+%中文摘要
+\ZhAbstract{在本文中，我们提出一种用于求解描述种群增长的非线性常微分方程模型的半解析方法——拉普拉斯优化分解法（Laplace Optimized Decomposition Method，简称 LODM）。该模型为分数阶形式的 Logistic 方程，并在 Caputo 分数阶导数意义下刻画系统动力学。所提出的方法将拉普拉斯变换（Laplace Transform，LT）与一种新的优化分解技术——优化分解法（Optimized Decomposition Method，ODM）相结合。本文将该方法所得结果与其他方法的计算结果进行了对比，并最终借助表格与图形展示数值实验结果。}{拉普拉斯优化分解法，Caputo 分数阶导数，分数阶微分方程，Logistic 方程}
+
+
+%英文摘要
+\EnAbstract{In this paper we investigate the existence, uniqueness and approximation of solutions of delay differential equations (DDEs) with the right-hand side functions $f=f(t,x,z)$ that are Lipschitz continuous with respect to $x$ but only H\"older continuous with respect to $(t,z)$. We give a construction of the  randomized two-stage Runge-Kutta scheme for DDEs and investigate its upper error bound in the $L^p(\Omega)$-norm for $p\in [2,+\infty)$. Finally, we report on results of numerical experiments.}
+{analytical philosophy; Chinese philosophers; philosophical analysis;
+    dialogue in philosophy.
+}
+
+%生成目录
+%\tableofcontents
+% 下面这个包含图表目录
+%\customcontent
+
+
+% % 部分同学需要专业术语注释表，* 表示不加入目录
+% \chapter*{专业术语注释表}
+% \begin{longtable}{lll}
+%   \caption*{缩略词说明}\\
+%   SS & Spread Spectrum & 扩展频谱 \\
+%   PAPR & Peak to Average Power Ratio & 峰均比\\
+%   DCSK & Differential Chaos Shift Keying &差分混移位键控\\
+%   dasd & fdhfudw eqwrqw fasfasfs fewev wqfwefew &\tabincell{l}{太长了\\换行一下}\\
+% \end{longtable}
+
+
+%文章主体
+\mainmatter
+
+\chapter{\texorpdfstring{引 \quad 言}{引言}}
+
+% ！学校要求的规范，绪论是单独的，不是第一章，但是老师们都是让作为第一章，这里我把它放在了论文里，如果你要让在外面，只需要把上面的 \mainmatter 这一句话放在“绪论内容后面，正文第一章前面”即可，也就是 \chapter{latex部分用法简介} 这一句话上面
+分数阶微积分是应用分析的一个专门分支，研究任意（实数或复数）阶导数与积分等算子。含分数阶导数的微分方程已被广泛用于刻画诸多科学领域中的各类现象。在相关文献中，学者们提出了大量任意阶算子；其中最著名且应用最为广泛的包括 Riemann–Liouville（RL）分数阶导数、Caputo 分数阶导数（CD）、Caputo–Fabrizio 分数阶导数（CFD）以及 Atangana–Baleanu（AB）分数阶导数等。上述分数阶导数在科学与工程的多个方向均得到了深入研究与应用。
+
+然而，分数阶微分方程精确解的求取往往极为困难，这对科学家与数学工作者而言是一项重要挑战，尤其当所研究现象由非线性方程建模时更是如此。为此，研究者提出了多种数值与解析近似方法，例如：变分迭代法（VIM）、微分变换法（DTM）、同伦分析法（HAM）、同伦摄动法（HPM）、Hussein–Jassim 方法（HJM）、残差幂级数法（RPSM）、数值逆拉普拉斯变换方法、预测—校正方法、Daftardar–Jafari 方法（DJM）、拉普拉斯变换法等。
+
+在这些方法中，George Adomian 于 20 世纪 80 年代首次提出一种半解析技术——Adomian 分解法（ADM）。此后，ADM 被广泛用于求解非线性分数阶微分方程的近似解。最近，Zaid Odibat 提出并发展了一种有效的分解技术——优化分解法（Optimized Decomposition Method，ODM），用于构造非线性常微分方程或偏微分方程的解析近似解。ODM的核心思想在于：对非线性项进行线性化逼近，并据此将解表示为无穷级数形式的分解展开，详见文献[47,49]。此外，M. Laoubi 等人[41]对 ODM 进行了修正与推广，使其适用于非线性分数阶微分方程的求解。Bana Maayah 等人[45]在 Caputo–Fabrizio 分数阶导数意义下，采用拉普拉斯优化分解法（Laplace Optimized Decomposition Method，LODM）给出了登革热分数阶模型的解析解。
+
+描述种群增长的非线性常微分方程——即所谓的 Logistic 方程模型——最早由 Pierre Verhulst 于 1938 年研究[20]。该模型在生物学[56]、医学[59]、经济学[58]以及光网络数据安全[26]等多个科学领域具有广泛应用。近年来，研究者亦利用 Logistic 方程研究 COVID-19 流行病的演化过程[53,50]。在既有文献中，关于分数阶形式的 Logistic 方程模型已提出并讨论了多种不同版本及其推广形式（参见[12,13,18,25,30,46,57]）。
+
+最近，Area 等人[11]在 Λ-空间中研究了 Λ-分数阶 Logistic 微分方程。文献[17]的作者基于再生核理论提出了一种高效计算技术，用于近似求解分数阶 Logistic 微分方程。Alshammari 等人[10]采用残差幂级数法建立了分数阶 Logistic 方程的数值解；另有研究给出了分数阶 Euler 方法以获得分数阶 Logistic 方程的近似解[60]。Ahmed[7]进一步发展了拉普拉斯变换法（Laplace Transform Method，LTM）的一种新应用，并通过对因变量作级数展开，求解种群分数阶 Logistic 增长模型及分数阶捕食—被捕食模型。分数阶 Logistic 常微分方程可写为如下形式：
+\begin{align}
+	{}^{C}D_t^{\alpha} y(t) &= \rho\, y(t)\bigl(1-y(t)\bigr), \qquad t>0,\ \rho>0,\ 0<\alpha\le 1, \tag{1.1}\\
+	y(0) &= \mu, \qquad \mu>0. \tag{1.2}
+\end{align}
+
+特别地，在式\,(1.1) 中令 $\alpha=1$，则得到经典的 Logistic 微分方程
+\begin{align}
+	\frac{\mathrm{d}y}{\mathrm{d}t} &= \rho\, y(t)\bigl(1-y(t)\bigr), \qquad t>0, \tag{1.3}
+\end{align}
+其精确解可表示为
+\begin{align}
+	y(t) &= \frac{\mu}{\mu+(1-\mu)e^{-\rho t}}. \tag{1.4}
+\end{align}
+
+本文工作的主要目标是：在 Caputo 分数阶导数意义下，针对描述种群增长的非线性微分方程模型（即 Logistic 方程）的分数阶形式，构造其近似解。为此，本文采用拉普拉斯优化分解法（Laplace Optimized Decomposition Method，LODM）获得数值结果，并将所得结果与其他方法的计算结果进行比较。
+
+本文其余部分安排如下：第\ref{sec:2}节回顾若干基本定义；第\ref{sec:3}节给出所提出方法的构造与推导；第\ref{sec:4}节给出若干数值算例并进行讨论。
+
+
+\chapter{预备知识}
+
+本节给出本文后续所需的一些基本概念与定义，相关内容可参见文献\cite{34,14}。
+
+\begin{definition}\label{def:RL}
+	设 $f(t)\in C([a,b])$，且 $a<t<b$。当 $\alpha>0$ 时，$f$ 的 Riemann--Liouville 型 $\alpha$ 阶分数阶积分算子定义为
+	\begin{equation}\label{eq:RL_int}
+		I_t^{\alpha} f(t)=\frac{1}{\Gamma(\alpha)}\int_a^{t}\frac{f(\tau)}{(t-\tau)^{1-\alpha}}\,\mathrm{d}\tau,\qquad \alpha>0,
+		\tag{2.1}
+	\end{equation}
+	其中 $\Gamma(\cdot)$ 表示 Gamma 函数。关于 Riemann--Liouville 分数阶积分的若干性质可参见文献\cite{34}。
+\end{definition}
+
+\begin{definition}\label{def:Caputo}
+	分数阶 Caputo 导数定义为（见\cite{34}）
+	\begin{equation}\label{eq:Caputo}
+		{}^{C}_{a}D_t^{\alpha} f(t)
+		=\frac{1}{\Gamma(m-\alpha)}\int_{a}^{t}(t-\tau)^{m-\alpha-1} f^{(m)}(\tau)\,\mathrm{d}\tau,
+		\qquad m-1<\alpha\le m,\; m\in\mathbb{N}.
+		\tag{2.2}
+	\end{equation}
+\end{definition}
+此外，关于 Caputo 分数阶导数的若干性质可参见文献\cite{34}。
+
+\begin{definition}\label{def:Laplace}
+	设 $y(t)$ 为在 $t>0$ 上分段连续的函数。则 $y(t)$ 的拉普拉斯变换定义为（见\cite{14}）
+	\begin{equation}\label{eq:Laplace_def}
+		\mathcal{L}\{y(t)\}
+		= L[y(t)]
+		= \int_{0}^{\infty} e^{-st}y(t)\,\mathrm{d}t
+		= Y(s).
+	\end{equation}
+\end{definition}
+
+当 $m-1<\alpha\le m$ 时，Caputo $\alpha$ 阶分数阶导数的拉普拉斯变换为
+\begin{equation}\label{eq:Laplace_Caputo}
+	\mathcal{L}\left\{{}^{C}D_t^{\alpha}y(t)\right\}
+	= s^{\alpha}\mathcal{L}\{y(t)\}
+	-\sum_{i=1}^{m} y^{(i-1)}(0)\, s^{\alpha-i}.
+\end{equation}
+\chapter{拉普拉斯优化分解法（LODM）}
+
+本节将描述拉普拉斯优化分解法（LODM）求解分数阶微分方程的基本步骤。为此，考虑如下形式的非线性分数阶微分方程
+\begin{equation}\label{eq:3.1}
+	{}^{C}D_t^{\alpha}y(t)=\chi\!\bigl[y(t)\bigr]+f(t),\qquad t>0,\quad 0<\alpha\le 1,
+	\tag{3.1}
+\end{equation}
+并给定初值条件 $y(0)=\mu$。其中 $y(t)$ 为解析函数，${}^{C}D_t^{\alpha}(\cdot)$ 表示 Caputo 型分数阶导数，$\chi$ 为非线性算子，$f(t)$ 为已知函数。对式\eqref{eq:3.1}两端施加拉普拉斯变换并结合初值条件，可得
+\begin{equation}\label{eq:3.2}
+	L\{y(t)\}
+	=\frac{\mu}{s}+\frac{1}{s^{\alpha}}
+	\Bigl(L\{f(t)\}+L\{\chi[y(t)]\}\Bigr).
+	\tag{3.2}
+\end{equation}
+
+对式\eqref{eq:3.2}作逆拉普拉斯变换，得到
+\begin{equation}\label{eq:3.3}
+	y(t)
+	=\mu+L^{-1}\!\left[
+	\frac{1}{s^{\alpha}}
+	\Bigl(L\{f(t)\}+L\{\chi[y(t)]\}\Bigr)
+	\right].
+	\tag{3.3}
+\end{equation}
+
+拉普拉斯优化分解法的思想是将解 $y(t)$ 表示为如下分解级数
+\begin{equation}\label{eq:3.4}
+	y(t)=\sum_{k=0}^{\infty}y_k(t),
+	\tag{3.4}
+\end{equation}
+同时将非线性项 $\chi[y(t)]$ 表示为
+\begin{equation}\label{eq:3.5}
+	\chi[y(t)]=\sum_{k=0}^{\infty}P_k(t).
+	\tag{3.5}
+\end{equation}
+其中 $k\ge 0$，$y_k(t)$ 为解 $y(t)$ 的分量并将通过递推方式确定；而 $P_k(t)$ 称为 \emph{Adomian 多项式}，用于表征非线性项 $\chi[y(t)]$，其可由下式给出
+\begin{equation}\label{eq:3.6}
+	P_k(t)=\frac{1}{k!}\left[\frac{\mathrm{d}^k}{\mathrm{d}\lambda^k}\,
+	\chi\!\left(\sum_{k=0}^{\infty}\lambda^{k}y_k(t)\right)\right]_{\lambda=0},
+	\qquad k\ge 0.
+	\tag{3.6}
+\end{equation}
+
+将式\eqref{eq:3.4}与式\eqref{eq:3.5}代入式\eqref{eq:3.3}，可得
+\begin{equation}\label{eq:3.7}
+	\sum_{k=0}^{\infty}y_k(t)
+	=\mu+L^{-1}\!\left[
+	\frac{1}{s^{\alpha}}
+	\left(
+	L\{f(t)\}+L\left\{\sum_{k=0}^{\infty}P_k(t)\right\}
+	\right)\right].
+	\tag{3.7}
+\end{equation}
+
+因此，$y(t)$ 的各分量可由如下递推迭代关系较为简洁地确定：
+\begin{equation}\label{eq:3.8}
+	\left\{
+	\begin{aligned}
+		y_0(t) &= \mu + L^{-1}\!\left[\frac{1}{s^{\alpha}}\,L\{f(t)\}\right],\\
+		y_1(t) &= L^{-1}\!\left[\frac{1}{s^{\alpha}}\,L\{P_0(t)\}\right],\\
+		y_2(t) &= L^{-1}\!\left[\frac{1}{s^{\alpha}}\,L\{P_1(t)+\zeta(y_1(t))\}\right],\\
+		&\ \vdots\\
+		y_{k+1}(t) &= L^{-1}\!\left[\frac{1}{s^{\alpha}}\,L\{P_k(t)+\zeta(y_k(t))-\zeta(y_{k-1}(t))\}\right],
+		\qquad k\ge 2.
+	\end{aligned}
+	\right.
+	\tag{3.8}
+\end{equation}
+其中
+\begin{equation}\label{eq:3.9}
+	\zeta
+	=\left.\frac{\dfrac{\partial}{\partial y}\,\varphi\!\left({}^{C}D_t^{\alpha}y(t),\,y(t)\right)}
+	{\dfrac{\partial}{\partial\left({}^{C}D_t^{\alpha}y\right)}\,\varphi\!\left({}^{C}D_t^{\alpha}y(t),\,y(t)\right)}\right|_{t=0}
+	=\left.-\,\frac{\partial}{\partial y}\,\varphi\!\left({}^{C}D_t^{\alpha}y(t),\,y(t)\right)\right|_{t=0},
+	\tag{3.9}
+\end{equation}
+并假设函数
+\[
+\varphi\!\left({}^{C}D_t^{\alpha}y(t),\,y(t)\right)
+={}^{C}D_t^{\alpha}y(t)-\chi[y(t)]
+\]
+可在 $t=0$ 处由一阶 Taylor 级数实现线性化。由方程
+$\varphi\!\left({}^{C}D_t^{\alpha}y(0),\,y(0)\right)=0$
+可得：当 $t$ 在 $(Y,\mu)$ 的邻域内变化时，其中
+$Y={}^{C}D_t^{\alpha}y(0)$ 且 $\mu=y(0)$，函数
+$\varphi\!\left({}^{C}D_t^{\alpha}y(t),\,y(t)\right)$
+在 $(Y,\mu)$ 附近的 Taylor 展开近似为
+\begin{equation}\label{eq:3.10}
+	\varphi\!\left({}^{C}D_t^{\alpha}y(t),\,y(t)\right)
+	\approx {}^{C}D_t^{\alpha}y
+	+\left.\frac{\partial \varphi}{\partial y(t)}\right|_{(Y,\mu)}\,y(t).
+	\tag{3.10}
+\end{equation}
+
+\chapter{数值算例与讨论}
+
+本节考虑分数阶 Logistic 微分方程，并应用拉普拉斯优化分解法（LODM）以获得其近似解。
+
+\begin{example}\label{ex:4.1}
+	考虑如下分数阶 Logistic 微分方程（见\cite{10}）：
+	\begin{equation}\label{eq:4.1}
+		{}^{C}D_t^{\alpha}y(t)=\frac{1}{4}\,y(t)\bigl(1-y(t)\bigr),\qquad t>0,\quad 0<\alpha\le 1,
+		\tag{4.1}
+	\end{equation}
+	并给定初值条件
+	\begin{equation}\label{eq:4.2}
+		y(0)=\frac{1}{3}.
+		\tag{4.2}
+	\end{equation}
+	
+	特别地，在式\eqref{eq:4.1}中令 $\alpha=1$，则其精确解为
+	\begin{equation}\label{eq:4.3}
+		y(t)=\frac{1}{1+2e^{-\frac{1}{4}t}}.
+		\tag{4.3}
+	\end{equation}
+	
+	由式\eqref{eq:3.3} 可得
+	\begin{equation}\label{eq:4.4}
+		y(t)=\frac{1}{3}
+		+L^{-1}\!\left[
+		\frac{1}{s^{\alpha}}
+		\left(\frac{1}{4}\,L\{y(t)-y^{2}(t)\}\right)
+		\right].
+		\tag{4.4}
+	\end{equation}
+\end{example}
+在点 $(Y,\mu)$ 的邻域内，对函数
+\[
+\varphi\!\left({}^{C}D_t^{\alpha}y(t),\,y(t)\right)
+={}^{C}D_t^{\alpha}y(t)-\frac{1}{4}y(t)+\frac{1}{4}y^{2}(t)
+\]
+作线性化处理，可得其线性近似为
+\begin{equation}\label{eq:4.5}
+	\varphi\!\left({}^{C}D_t^{\alpha}y(t),\,y(t)\right)
+	\approx {}^{C}D_t^{\alpha}y(t)+\zeta\,y(t),
+	\tag{4.5}
+\end{equation}
+其中
+\begin{equation}\label{eq:4.5zeta}
+	\zeta=\left.\frac{\partial}{\partial y}\Bigl(\varphi\!\left({}^{C}D_t^{\alpha}y(t),\,y(t)\right)\Bigr)\right|_{t=0}
+	=-\frac{1}{12}.
+\end{equation}
+
+设级数解具有如下形式
+\begin{equation}\label{eq:4.6}
+	y(t)=\sum_{k=0}^{\infty}y_k(t).
+	\tag{4.6}
+\end{equation}
+
+关于非线性项 $y-y^{2}$ 的 Adomian 多项式 $P_k$ 已可预先计算，其表达式为
+\begin{equation}\label{eq:4.7}
+	P_k(t)=\frac{1}{k!}\left[\frac{\mathrm{d}^k}{\mathrm{d}\lambda^k}
+	\left(\sum_{k=0}^{\infty}\lambda^{k}y_k(t)
+	-\left(\sum_{k=0}^{\infty}\lambda^{k}y_k(t)\right)^{2}\right)\right]_{\lambda=0},
+	\qquad k\ge 0.
+	\tag{4.7}
+\end{equation}
+由式\eqref{eq:3.8} 可得
+\begin{equation}\label{eq:4.8}
+	\left\{
+	\begin{aligned}
+		y_{0}(t) &= \frac{1}{3},\\[2mm]
+		y_{1}(t) &= \frac{0.0555555556}{\Gamma(\alpha+1)}\,t^{\alpha},\\[2mm]
+		y_{2}(t) &= 0,\\[2mm]
+		y_{3}(t) &= \frac{0.0046296296}{\Gamma(2\alpha+1)}\,t^{2\alpha}
+		-\frac{0.0007716049\,\Gamma(2\alpha+1)}{\Gamma^{2}(\alpha+1)\,\Gamma(3\alpha+1)}\,t^{3\alpha},\\
+		&\ \vdots
+	\end{aligned}
+	\right.
+	\tag{4.8}
+\end{equation}
+利用式\eqref{eq:4.6}，可得 $y(t)$ 的四阶近似解为
+\begin{align}
+	y_{\mathrm{LODM}}(t)
+	&=y_0(t)+\sum_{k=1}^{3}y_k(t) \notag\\
+	&=\frac{1}{3}
+	+\frac{0.0555555556}{\Gamma(\alpha+1)}\,t^{\alpha}
+	+\frac{0.0046296296}{\Gamma(2\alpha+1)}\,t^{2\alpha}
+	-\frac{0.0007716049\,\Gamma(2\alpha+1)}{\Gamma^{2}(\alpha+1)\,\Gamma(3\alpha+1)}\,t^{3\alpha}.
+	\tag{4.9}
+\end{align}
+
+表\ref{tab:1} 给出了算例\ref{ex:4.1}（四项近似解）在 $\alpha=1$ 情形下的数值结果，并将本文结果与精确解、分数阶残差幂级数法（FRPSM）\cite{10}、变分迭代法（VIM）\cite{17} 以及再生核 Hilbert 空间方法（RKHS）\cite{17} 的结果进行了对比。表\ref{tab:2} 进一步给出了上述方法的绝对误差比较。此外，在表\ref{tab:3} 中，我们列出了算例\ref{ex:4.1} 在不同 $\alpha$ 取值下由 LODM 得到的近似解。图\ref{fig:lodm_alpha} 展示了不同 $\alpha$ 取值对应的 LODM 数值解曲线。
+\begin{table}[htbp]
+	\centering
+	\caption{当 $\alpha=1$ 时，算例\ref{ex:4.1} 采用 LODM 得到的数值结果与其他方法的对比}
+	\label{tab:1}
+	\begin{tabular}{cccccc}
+		\hline
+		$t$ & $y_{\mathrm{EXACT}}(t)$ & $y_{\mathrm{VIM}}(t)$ & $y_{\mathrm{LODM}}(t)$ & $y_{\mathrm{RKHSM}}(t)$ & $y_{\mathrm{FRPSM}}(t)$\\
+		\hline
+		0.0 & 0.3333333333 & 0.3333333333 & 0.3333333333 & 0.3333333333 & 0.3333333333 \\
+		0.3 & 0.3502029635 & 0.3502013889 & 0.3502013889 & 0.3502029364 & 0.3502029634 \\
+		0.5 & 0.3616644631 & 0.3616576645 & 0.3616576646 & 0.3616644354 & 0.3616644609 \\
+		0.8 & 0.3791524531 & 0.3791275720 & 0.3791275720 & 0.3791524268 & 0.3791524170 \\
+		1.0 & 0.3909913152 & 0.3909465021 & 0.3909465021 & 0.3909912851 & 0.3909911774 \\
+		\hline
+	\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+	\centering
+	\caption{当 $\alpha=1$ 时，算例\ref{ex:4.1} 采用 LODM 得到的绝对误差与其他方法的比较}
+	\label{tab:2}
+	\begin{tabular}{ccccc}
+		\hline
+		$t$ & $|y_{\mathrm{VIM}}(t)-y_{\mathrm{EXACT}}(t)|$
+		& $|y_{\mathrm{LODM}}(t)-y_{\mathrm{EXACT}}(t)|$
+		& $|y_{\mathrm{RKHSM}}(t)-y_{\mathrm{EXACT}}(t)|$
+		& $|y_{\mathrm{FRPSM}}(t)-y_{\mathrm{EXACT}}(t)|$ \\
+		\hline
+		0.0 & 0.0000000 & 0.0000000 & 0.0000000 & 0.0000000 \\
+		0.3 & $1.5746\times 10^{-6}$ & $1.5746\times 10^{-6}$ & $2.71\times 10^{-8}$ & $1.00\times 10^{-8}$ \\
+		0.5 & $6.7986\times 10^{-6}$ & $6.7985\times 10^{-6}$ & $2.77\times 10^{-8}$ & $2.15\times 10^{-8}$ \\
+		0.8 & $2.4881\times 10^{-5}$ & $2.4881\times 10^{-5}$ & $2.63\times 10^{-8}$ & $3.61\times 10^{-8}$ \\
+		1.0 & $4.4813\times 10^{-5}$ & $4.4813\times 10^{-5}$ & $3.01\times 10^{-8}$ & $1.378\times 10^{-7}$ \\
+		\hline
+	\end{tabular}
+\end{table}
+
+
+
+
+
+
+\begin{example}\label{ex:4.2}
+	考虑如下分数阶 Logistic 微分方程（见\cite{10}）：
+	\begin{equation}\label{eq:4.10}
+		{}^{C}D_t^{\alpha}y(t)=\frac{1}{2}\,y(t)\bigl(1-y(t)\bigr),\qquad t>0,\quad 0<\alpha\le 1.
+		\tag{4.10}
+	\end{equation}
+\end{example}
+
+并给定初值条件
+\begin{equation}\label{eq:4.11}
+	y(0)=\frac{1}{2}.
+	\tag{4.11}
+\end{equation}
+
+特别地，在式\eqref{eq:4.10} 中令 $\alpha=1$，则其精确解为
+\begin{equation}\label{eq:4.12}
+	y(t)=\frac{1}{1+e^{-\frac{1}{2}t}}.
+	\tag{4.12}
+\end{equation}
+
+根据本文方法并结合式\eqref{eq:3.8}，拉普拉斯优化分解级数的各分量可表示为
+\begin{equation}\label{eq:4.13}
+	\left\{
+	\begin{aligned}
+		y_0(t) &= \frac{1}{2},\\[2mm]
+		y_1(t) &= \frac{0.125}{\Gamma(\alpha+1)}\,t^{\alpha},\\[2mm]
+		y_2(t) &= \frac{0.0625}{\Gamma(2\alpha+1)}\,t^{2\alpha},\\[2mm]
+		y_3(t) &= -\frac{0.0625}{\Gamma(2\alpha+1)}\,t^{2\alpha}
+		+\frac{0.03125}{\Gamma(3\alpha+1)}\,t^{3\alpha}
+		-\frac{0.015625\,\Gamma(2\alpha+1)}{\Gamma^{2}(\alpha+1)\,\Gamma(3\alpha+1)}\,t^{3\alpha},\\
+		&\ \vdots
+	\end{aligned}
+	\right.
+	\tag{4.13}
+\end{equation}
+等等。
+
+因此，$y(t)$ 的四阶近似解可写为
+\begin{align}
+	y_{\mathrm{LODM}}(t)
+	&=y_0(t)+\sum_{k=1}^{3}y_k(t)\notag\\
+	&=\frac{1}{2}
+	+\frac{0.0625}{\Gamma(2\alpha+1)}\,t^{\alpha}
+	+\frac{0.03125}{\Gamma(3\alpha+1)}\,t^{3\alpha}
+	-\frac{0.015625\,\Gamma(2\alpha+1)}{\Gamma^{2}(\alpha+1)\,\Gamma(3\alpha+1)}\,t^{3\alpha}.
+	\tag{4.14}
+\end{align}
+
+等等。因此$ y(t) $的四阶近似解可表示为
+\begin{equation}
+	y_{\mathrm{LODM}}(t)
+= y_0(t)+\sum_{k=1}^{3}y_k(t)
+= \frac{1}{2}
++\frac{0.0625}{\Gamma(2\alpha+1)}\,t^{\alpha}
++\frac{0.03125}{\Gamma(3\alpha+1)}\,t^{3\alpha}
+-\frac{0.015625\,\Gamma(2\alpha+1)}{\Gamma^{2}(\alpha+1)\Gamma(3\alpha+1)}\,t^{3\alpha}.
+\tag{4.14}
+\end{equation}
+
+% 文字说明（重新翻译）
+表\ref{tab:4} 给出了算例\ref{ex:4.2} 的近似解数值结果（四项截断解）。当 $\alpha=1$ 时，
+我们将 LODM 的结果与精确解、分数阶残差幂级数法（FRPSM）\cite{10}、再生核 Hilbert 空间方法（RKHSM）\cite{17}
+以及最优同伦渐近法（OHAM）\cite{17} 的结果进行比较；对应的绝对误差对比见表\ref{tab:5}。
+此外，表\ref{tab:6} 列出了算例\ref{ex:4.2} 在不同 $\alpha$ 取值下由 LODM 得到的近似解，
+图\ref{fig:ex42_alpha} 展示了不同 $\alpha$ 下 LODM 近似解曲线。
+
+	
+评述 1. 根据表 2 和表 5 的结果，并对各方法的绝对误差进行比较可以看出：不同方法所得的数值近似结果差异并不显著。此外，“RKHSM”“FRPSM”和“OHAM”三种方法表现出更高的计算精度，因而取得了更好的结果。
+
+
+\chapter{总结}
+在本研究中，我们在 Caputo 分数阶导数意义下，给出了刻画种群增长的非线性分数阶常微分方程的解析近似解，并将本文方法与其他方法进行了对比。结果表明，本文讨论的拉普拉斯优化分解法（LODM）是一种高效且有力的技术，能够为分数阶 Logistic 微分方程构造精度较高的解析近似解。未来工作将进一步探讨将该技术推广应用于模糊微分方程及更复杂的动力系统中，例如传染病动力学模型等。
+\chapter{致谢
+}
+本人谨向苏丹科学与技术大学数学系的 Mohamed Khabir 博士，以及编辑和各位审稿人致以诚挚的感谢。感谢他们在审阅稿件过程中付出的时间与提出的宝贵意见，这些建议为本文工作的完善与改进提供了重要帮助。
+
+
+% \input{test.tex}
+
+%论文后部
+\backmatter
+
+
+%=======%
+%引入参考文献文件
+%=======%
+%\printbib
+%\bibliographystyle{unsrt}
+%\nocite{JAXK20251022002,JGSS201906003,KJFT202304032,XUSJ200703003,1014403362.nh,1998000026.nh,XUSJ200803010}
+\printbib
+%\bibliographystyle{plain}
+%\bibliography{reference}
+ %显示数据库中有的，但是正文没有引用的文献
+
+
+
+\Appendix  %%%附录
+
+
+
+
+\Thanks
+
+在完成论文之际，满心感恩。
+
+我尤其要感谢我的导师。论文完成期间，每一步都离不开您的悉心指导。老师不仅在指导论文时面面俱到，还给我们的职业规划提供指导，在我们临近毕业正对找工作迷茫之际支起一盏明灯。也要感谢我成长路上遇到的每一位老师，正是对他们的感恩敬佩，让我坚定地迈上教育这条道路。感恩生命中的遇见，我会带着这份感恩继续前行。
+
+我还要谢谢我的父母，你们用无私的爱与辛勤付出，为我遮风挡雨，是我永远的温暖港湾与前进动力。还要谢谢我的朋友们，在我迷茫困惑、压力巨大时，给予陪伴、鼓励与支持，让我能一路坚持。
+
+%声明
+\newpage
+\makestatement
+
+%\Grade %这一句才是成绩页，上面是填写
+
+
+\end{document}

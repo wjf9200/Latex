@@ -1,0 +1,1302 @@
+
+\chapter{\texorpdfstring{引 \quad 言}{引言}}
+
+本文研究如下时滞微分方程（DDEs）解的近似：
+\begin{equation}\label{tag1_1}
+	\left\{
+	\begin{aligned}
+		x'(t) &= f\bigl(t,x(t),x(t-\tau)\bigr), && t\in[0,(n+1)\tau],\\
+		x(t) &= x_0, && t\in[-\tau,0),
+	\end{aligned}
+	\right.
+\end{equation}
+其中常时滞 $\tau\in(0,+\infty)$，固定时间区间参数 $n\in\mathbb{N}$，
+$f:[0,(n+1)\tau]\times\mathbb{R}^{d}\times\mathbb{R}^{d}\to\mathbb{R}^{d}$，
+且 $x_0\in\mathbb{R}^{d}$。我们假设 $f$ 关于 $t$ 可积，并且关于 $(x,z)$（至少）连续。
+因此，我们对 $f$ 采用 Carath\'eodory 型条件。
+
+考虑这类 DDE 的动机例如来自带记忆的切换系统建模问题，见文献[7]、[8]。
+另外一个动机来源于具有粗糙路径（rough paths）的时滞微分方程，例如
+\begin{equation}\label{tag1_2}
+	\left\{
+	\begin{aligned}
+		\mathrm{d}U(t) &= a\bigl(U(t),U(t-\tau)\bigr)+\mathrm{d}Z(t), && t\in[0,(n+1)\tau],\\
+		U(t) &= U_0, && t\in[-\tau,0),
+	\end{aligned}
+	\right.
+\end{equation}
+其中 $Z$ 是一个可积扰动（其可能具有随机性）。此时 $x(t)=U(t)-Z(t)$ 满足（可能随机的）DDE
+\eqref{tag1_1}，其中
+\[
+f(t,x,z)=a\bigl(x+Z(t),\,z+Z(t-\tau)\bigr),\qquad x(t)=U_0,
+\]
+并假设对 $t\in[-\tau,0]$ 有 $Z(t)=0$。
+在这种情况下，函数 $f$ 会从 $Z$ 继承其关于变量 $t$ 的较低光滑性。（示例方程 \eqref{tag1_2}
+是文献[14]中所讨论的粗糙路径 ODE 的一种推广。）
+
+在经典假设（例如右端函数 $f=f(t,x,z)$ 关于变量 $t,x,z$ 具有 $C^{r}$ 正则性）下，
+确定性数值格式的误差结果已经被建立，例如标准参考书[2]中给出了相关结论。
+
+另见文献[5]：在一些非标准假设（如单侧 Lipschitz 条件与局部 H\"older 连续性）下，作者研究了 Euler 格式在某类非线性 DDE 上的误差。相比之下，对于右端函数 $f$ 仅具较弱正则性的 Carath\'eodory 型 DDE，其解的近似问题目前所知甚少。在 Carath\'eodory 型 ODE 的情形中，我们需要转而采用随机化算法（例如随机化 Euler 格式），因为众所周知确定性算法可能缺乏收敛性（见[14]）。由于 ODE 是 DDE 的一个子类，这种现象也会在 DDE 中体现出来。因此，我们定义一种适用于 \eqref{tag1_1} 这类 DDE 的随机化 Euler 格式。
+
+尽管针对 ODE 的随机化算法已在文献中得到广泛研究（例如见[4]、[3]、[6]、[9]、[10]、[11]、[14]），但据我们所知，本文是首篇给出随机化 Euler 格式并对（Carath\'eodory 型）DDE 的误差进行严格分析的工作。
+
+本文的主要贡献如下：
+\begin{itemize}
+	\item 当右端函数 $f=f(t,x,z)$ 仅关于 $t$ 可积、并且关于 $(x,z)$ 满足局部 Lipschitz 条件时，我们证明了 \eqref{tag1_1} 的解的存在性、唯一性以及 H\"older 正则性（定理 3.1）。
+	\item 当右端函数 $f=f(t,x,z)$ 仅关于 $t$ 可积、关于 $x$ 满足全局 Lipschitz 条件、并且关于 $z$ 全局 H\"older 连续时，我们对应用于 \eqref{tag1_1} 的随机化 Euler 格式进行了严格的误差分析（定理 4.2）。
+	\item 我们给出了数值实验结果，表明误差表现稳定，并与定理 4.2 的结论一致。
+\end{itemize}
+此外，作为定理 3.1 的一个推论，我们还建立了随机化 Euler 格式的几乎必然收敛性，见命题 4.3。
+
+我们在此强调：与文献[4]、[3]、[6]、[9]、[10]、[14]中针对常微分方程所定义的随机化算法相比，用于证明定理 4.2 上误差界的技术方法有显著不同。其主要原因在于：DDE 必须按区间逐段（interval-by-interval）进行处理，因此我们发展了一种基于数学归纳法的合适证明技术。特别地，合适的归纳假设需要与 $f=f(t,x,z)$ 关于（时滞）变量 $z$ 的 H\"older 连续性相联系。由证明过程可以看出，文献[14]中的主要结果只能用于归纳的初始步：在该步中，$f$ 关于 $z$ 的 H\"older 连续性尚不起作用；等价地，此时 CDDE 及其数值对应项具有相同的时滞变量取值。随着系统随时间迭代，必须采用不同的策略来处理时滞变量带来的影响。因此，我们引入了一个辅助的随机化 Euler 格式；尽管该格式在实践中并不实用，但在理论上有助于误差分解，从而既能利用前一步的归纳估计，也能结合文献[14]中的随机化求积规则。
+
+本文结构安排如下：第 2 节给出基本概念与定义，列出所需假设，并给出随机化 Euler 格式的定义。第 3 节专门讨论 Carath\'eodory 型 DDE \eqref{tag1_1} 的解的存在性与唯一性：在该节中，我们假设 $f=f(t,x,z)$ 仅关于 $t$ 可积，并且关于 $(x,z)$ 满足局部 Lipschitz 条件。第 4 节给出了本文主要结果（定理 3.1）的证明，该结果给出了随机化 Euler 格式误差的上界。第 5 节报告数值实验结果。最后，附录给出了本文所需的 Carath\'eodory 型常微分方程的一些辅助性结论。
+
+\chapter{预备知识}
+
+本文中，$\|\cdot\|$ 表示 $\mathbb{R}^{d}$ 中的欧氏范数。我们考虑一个完备概率空间
+$(\Omega,\Sigma,\mathbb{P})$。对随机变量 $X:\Omega\to\mathbb{R}$，记
+\[
+\|X\|_{L^{p}(\Omega)}=\bigl(\mathbb{E}|X|^{p}\bigr)^{1/p},\qquad p\in[2,+\infty).
+\]
+
+固定时间区间参数 $n\in\mathbb{N}$。对右端函数 $f$，我们作如下假设：
+\begin{itemize}
+	\item[(A1)] 对所有 $t\in[0,(n+1)\tau]$，有
+	\[
+	f(t,\cdot,\cdot)\in C(\mathbb{R}^{d}\times\mathbb{R}^{d};\mathbb{R}^{d}).
+	\]
+	\item[(A2)] 对所有 $(x,z)\in\mathbb{R}^{d}\times\mathbb{R}^{d}$，函数 $f(\cdot,x,z)$ 是 Borel 可测的。
+	\item[(A3)] 存在 $K:[0,(n+1)\tau]\to[0,+\infty)$，使得 $K\in L^{1}([0,(n+1)\tau])$，并且对所有
+	$(t,x,z)\in[0,(n+1)\tau]\times\mathbb{R}^{d}\times\mathbb{R}^{d}$，
+	\begin{equation}\label{tag2_1}
+		\|f(t,x,z)\|\le K(t)\bigl(1+\|x\|\bigr)\bigl(1+\|z\|\bigr).
+	\end{equation}
+	\item[(A4)] 对任意紧集 $U\subset\mathbb{R}^{d}$，存在 $L_{U}:[0,(n+1)\tau]\to[0,+\infty)$，使得
+	$L_{U}\in L^{1}([0,(n+1)\tau])$，并且对所有 $t\in[0,(n+1)\tau]$、$x_{1},x_{2}\in U$、$z\in\mathbb{R}^{d}$，
+	\begin{equation}\label{tag2_2}
+		\|f(t,x_{1},z)-f(t,x_{2},z)\|
+		\le L_{U}(t)\bigl(1+\|z\|\bigr)\|x_{1}-x_{2}\|.
+	\end{equation}
+\end{itemize}
+
+在第 3 节中，我们在假设 (A1)--(A4) 下研究 \eqref{tag1_1} 的解的存在性与唯一性。
+随后在第 4 节中，我们在稍强的假设下研究随机化 Euler 格式的误差。
+具体而言，我们用关于 $(x,z)$ 的\emph{全局} Lipschitz 假设来替代其局部版本 (A4)。
+
+下面给出上述随机化 Euler 格式的定义。固定离散化参数 $N\in\mathbb{N}$，并令
+\[
+t_{k}^{j}=j\tau+kh,\qquad k=0,1,\ldots,N,\quad j=0,1,\ldots,n,
+\]
+其中
+\begin{equation}\label{tag2_3}
+	h=\frac{\tau}{N}.
+\end{equation}
+注意：对每个 $j$，序列 $\{t_{k}^{j}\}_{k=0}^{N}$ 给出了子区间 $[j\tau,(j+1)\tau]$ 的均匀剖分。
+令 $\{\gamma_{k}^{j}\}_{j\in\mathbb{N}_{0},\,k\in\mathbb{N}}$ 为定义在完备概率空间 $(\Omega,\Sigma,\mathbb{P})$ 上的一列独立同分布随机变量，
+且每个 $\gamma_{k}^{j}$ 在 $[0,1]$ 上服从均匀分布。令
+\[
+y_{0}^{-1}=\cdots=y_{N}^{-1}=x_{0},
+\]
+并对 $j=0,1,\ldots,n$、$k=0,1,\ldots,N-1$，定义
+\begin{equation}\label{tag2_4}
+	y_{0}^{j}=y_{N}^{j-1},
+\end{equation}
+\begin{equation}\label{tag2_5}
+	y_{k+1}^{j}=y_{k}^{j}+h\cdot f\!\bigl(\theta_{k+1}^{j},\,y_{k}^{j},\,y_{k}^{j-1}\bigr),
+\end{equation}
+```latex id="m7v1q3"
+其中
+\[
+\theta_{k+1}^{j}=t_{k}^{j}+h\,\gamma_{k+1}^{j}.
+\]
+作为输出，我们得到一列取值于 $\mathbb{R}^{d}$ 的随机向量序列
+$\{y_{k}^{j}\}_{k=0,1,\ldots,N;\,j=0,1,\ldots,n}$，它给出了
+$\{x(t_{k}^{j})\}_{k=0,1,\ldots,N;\,j=0,1,\ldots,n}$ 的离散近似。
+容易看出，对每个 $j=0,1,\ldots,n$ 与 $k=0,1,\ldots,N$，随机向量 $y_{k}^{j}$
+关于由下列相互独立的随机变量族所生成的 $\sigma$-代数是可测的：
+\begin{equation}\label{tag2_6}
+	\bigl\{
+	\theta_{1}^{0},\ldots,\theta_{N}^{0},\ldots,
+	\theta_{1}^{j-1},\ldots,\theta_{N}^{j-1},
+	\theta_{1}^{j},\ldots,\theta_{k}^{j}
+	\bigr\}.
+\end{equation}
+
+由于时间区间参数 $n$ 是固定的，随机化 Euler 格式需要对 $f$ 进行 $O(N)$ 次函数值计算
+（其中 $O(\cdot)$ 记号中的常数仅依赖于 $n$ 而与 $N$ 无关）。
+
+在第 4 节中，我们将给出下述误差的上界：
+\begin{equation}\label{tag2_7}
+	\left\|
+	\max_{0\le i\le N}\,\bigl\|x(t_{i}^{j})-y_{i}^{j}\bigr\|
+	\right\|_{L^{p}(\Omega)},
+	\qquad j=0,1,\ldots,n.
+\end{equation}
+\chapter{Carath\'eodory 型 DDE 解的性质}
+
+本节在假设 (A1)--(A4) 下，研究方程 \eqref{tag1_1} 解的存在性与唯一性。
+
+在后续分析中，我们将使用 \eqref{tag1_1} 的如下等价表示；该表示在证明解的性质以及估计随机化 Euler 格式误差时都非常方便。对 $j=0,1,\ldots,n$ 以及 $t\in[0,\tau]$，有
+\begin{equation}\label{tag3_1}
+	x'(t+j\tau)=f\bigl(t+j\tau,\,x(t+j\tau),\,x(t+(j-1)\tau)\bigr).
+\end{equation}
+
+因此，取 $\phi_{-1}(t):=x_0$，并令 $\phi_j(t):=x(t+j\tau)$。对 $j=0,1,\ldots,n$，我们考虑如下初值问题序列：
+\begin{equation}\label{tag3_2}
+	\left\{
+	\begin{aligned}
+		\phi_j'(t) &= g_j\bigl(t,\phi_j(t)\bigr), && t\in[0,\tau],\\
+		\phi_j(0) &= \phi_{j-1}(\tau),
+	\end{aligned}
+	\right.
+\end{equation}
+其中
+\[
+g_j(t,x)=f\bigl(t+j\tau,\,x,\,\phi_{j-1}(t)\bigr),
+\qquad (t,x)\in[0,\tau]\times\mathbb{R}^{d}.
+\]
+于是，\eqref{tag1_1} 的解可写为
+\begin{equation}\label{tag3_3}
+	x(t)=\sum_{j=-1}^{n}\phi_j(t-j\tau)\,\mathbf{1}_{[j\tau,(j+1)\tau]}(t),
+	\qquad t\in[-\tau,(n+1)\tau].
+\end{equation}
+
+我们将证明如下关于时滞微分方程 \eqref{tag1_1} 解的存在性、唯一性以及 H\"older 正则性的结果。
+在下一节中证明随机化 Euler 算法的误差估计时，我们将用到该定理。
+
+\begin{theorem}
+	设 $n\in\mathbb{N}\cup\{0\}$、$\tau\in(0,+\infty)$、$x_0\in\mathbb{R}^{d}$，并且 $f$ 满足假设 (A1)--(A4)。
+	则 \eqref{tag1_1} 存在唯一的绝对连续解 $x=x(x_0,f)$，并且对 $j=0,1,\ldots,n$ 有
+	\begin{equation}\label{tag3_1b}
+		\sup_{0\le t\le \tau}\|\phi_j(t)\|\le K_j,
+	\end{equation}
+	其中 $K_{-1}:=\|x_0\|$ 且
+	\begin{equation}\label{tag3_4}
+		K_j=(1+K_{j-1})\Bigl(1+\|K\|_{L^{1}([j\tau,(j+1)\tau])}\Bigr)\,
+		\exp\!\Bigl((1+K_{j-1})\|K\|_{L^{1}([j\tau,(j+1)\tau])}\Bigr).
+	\end{equation}
+	
+	此外，若进一步假设对某个 $p\in(1,+\infty)$，(A3) 中的函数 $K$ 满足
+	\begin{equation}\label{tagA5}
+		K\in L^{p}\bigl([0,(n+1)\tau]\bigr),
+	\end{equation}
+\end{theorem}
+```latex id="u8n2c7"
+则对所有 $j=0,1,\ldots,n$ 以及 $t,s\in[0,\tau]$，有
+\begin{equation}\label{tag3_5}
+	\|\phi_j(t)-\phi_j(s)\|
+	\le (1+K_{j-1})(1+K_j)\,\|K\|_{L^{p}([j\tau,(j+1)\tau])}\,|t-s|^{1-\frac{1}{p}}.
+\end{equation}
+
+\noindent\textbf{证明.}
+我们采用归纳法。先从 $j=0$ 的情形开始，考虑初值问题
+\begin{equation}\label{tag3_6}
+	\left\{
+	\begin{aligned}
+		\phi_0'(t) &= g_0\bigl(t,\phi_0(t)\bigr), && t\in[0,\tau],\\
+		\phi_0(0) &= x_0,
+	\end{aligned}
+	\right.
+\end{equation}
+其中 $g_0(t,x)=f\bigl(t,x,\phi_{-1}(t)\bigr)=f(t,x,x_0)$。
+显然，对所有 $t\in[0,\tau]$，函数 $g_0(t,\cdot)$ 连续；并且对所有 $x\in\mathbb{R}^{d}$，函数 $g_0(\cdot,x)$ 为 Borel 可测。
+此外，由 \eqref{tag2_1} 可得：对所有 $(t,x)\in[a,b]\times\mathbb{R}^{d}$，
+\[
+\|g_0(t,x)\|\le K(t)\bigl(1+\|x_0\|\bigr)\bigl(1+\|x\|\bigr),
+\]
+并且由 \eqref{tag2_2} 可知：对任意紧集 $U\subset\mathbb{R}^{d}$，存在正函数 $L_U\in L^{1}([0,(n+1)\tau])$，使得对所有
+$t\in[0,\tau]$、$x,y\in U$ 有
+\begin{equation}\label{tag3_7}
+	\|g_0(t,x)-g_0(t,y)\|
+	\le L_U(t)\bigl(1+\|x_0\|\bigr)\|x-y\|.
+\end{equation}
+因此，由引理 7.1 可知：方程 \eqref{tag3_6} 存在唯一的绝对连续解 $\phi_0:[0,\tau]\to\mathbb{R}^{d}$，并且在 $j=0$ 时满足 \eqref{tag3_1b}。
+进一步地，若对某个 $p\in(1,+\infty]$ 有 $K\in L^{p}([0,(n+1)\tau])$，则由引理 7.1 可得 $\phi_0$ 在 $j=0$ 时满足 \eqref{tag3_5}。
+
+现在假设对某个 $j\in\{0,1,\ldots,n-1\}$，存在唯一的绝对连续解 $\phi_j:[0,\tau]\to\mathbb{R}^{d}$ 满足
+\begin{equation}\label{tag3_8}
+	\left\{
+	\begin{aligned}
+		\phi_j'(t) &= g_j\bigl(t,\phi_j(t)\bigr), && t\in[0,\tau],\\
+		\phi_j(0) &= \phi_{j-1}(\tau),
+	\end{aligned}
+	\right.
+\end{equation}
+其中 $g_j(t,x)=f\bigl(t+j\tau,\,x,\,\phi_{j-1}(t)\bigr)$，并且满足 \eqref{tag3_1b}；若进一步有 $K\in L^{p}([0,(n+1)\tau])$（某个 $p\in(1,+\infty]$），则还满足 \eqref{tag3_5}。
+我们考虑如下初值问题：
+\begin{equation}\label{tag3_9}
+	\left\{
+	\begin{aligned}
+		\phi_{j+1}'(t) &= g_{j+1}\bigl(t,\phi_{j+1}(t)\bigr), && t\in[0,\tau],\\
+		\phi_{j+1}(0) &= \phi_j(\tau),
+	\end{aligned}
+	\right.
+\end{equation}
+其中 $g_{j+1}(t,x)=f\bigl(t+(j+1)\tau,\,x,\,\phi_j(t)\bigr)$。
+由于 $\phi_j$ 在 $[0,\tau]$ 上连续，易知对所有 $t\in[0,\tau]$，函数 $g_{j+1}(t,\cdot)$ 连续；并且对所有 $x\in\mathbb{R}^{d}$，函数 $g_{j+1}(\cdot,x)$ 为 Borel 可测。
+同时，由 \eqref{tag3_1b} 对所有 $(t,x)\in[0,\tau]\times\mathbb{R}^{d}$ 有
+\begin{equation}\label{tag3_10}
+	\|g_{j+1}(t,x)\|
+	\le K\bigl(t+(j+1)\tau\bigr)\bigl(1+\|\phi_j(t)\|\bigr)\bigl(1+\|x\|\bigr)
+	\le K\bigl(t+(j+1)\tau\bigr)(1+K_j)\bigl(1+\|x\|\bigr),
+\end{equation}
+其中
+\begin{equation}\label{tag3_11}
+	\int_{0}^{\tau} K\bigl(t+(j+1)\tau\bigr)\,\mathrm{d}t
+	=
+	\int_{(j+1)\tau}^{(j+2)\tau} K(t)\,\mathrm{d}t
+	\le \int_{0}^{(n+1)\tau} K(t)\,\mathrm{d}t<+\infty.
+\end{equation}
+
+此外，由 \eqref{tag2_2} 与 \eqref{tag3_1b} 可知：对任意紧集 $U\subset\mathbb{R}^{d}$，存在正函数 $L_U\in L^{1}([0,(n+1)\tau])$，使得对所有
+$t\in[0,\tau]$、$x,y\in U$ 有
+\begin{equation}\label{tag3_12}
+	\|g_{j+1}(t,x)-g_{j+1}(t,y)\|
+	\le L_U\bigl(t+(j+1)\tau\bigr)(1+K_j)\|x-y\|.
+\end{equation}
+```latex id="z5n1p4"
+其中
+\begin{equation}\label{tag3_13}
+	\int_{0}^{\tau} L_U\bigl(t+(j+1)\tau\bigr)\,\mathrm{d}t
+	=
+	\int_{(j+1)\tau}^{(j+2)\tau} L_U(t)\,\mathrm{d}t
+	\le
+	\int_{0}^{(n+1)\tau} L_U(t)\,\mathrm{d}t
+	<+\infty.
+\end{equation}
+
+因此，由引理 7.1 可知：初值问题 \eqref{tag3_9} 存在唯一的绝对连续解
+$\phi_{j+1}:[0,\tau]\to\mathbb{R}^{d}$。
+由归纳假设与引理 7.1 进一步得到
+\begin{align*}
+	\sup_{0\le t\le\tau}\|\phi_{j+1}(t)\|
+	&\le \Bigl(\|\phi_j(\tau)\|+(1+K_j)\int_{0}^{\tau}K\bigl(t+(j+1)\tau\bigr)\,\mathrm{d}t\Bigr)
+	\exp\!\Bigl((1+K_j)\int_{0}^{\tau}K\bigl(t+(j+1)\tau\bigr)\,\mathrm{d}t\Bigr)\\
+	&\le (1+K_j)\Bigl(1+\|K\|_{L^{1}([(j+1)\tau,(j+2)\tau])}\Bigr)
+	\exp\!\Bigl((1+K_j)\|K\|_{L^{1}([(j+1)\tau,(j+2)\tau])}\Bigr)
+	=K_{j+1},
+\end{align*}
+并且
+\begin{equation}\label{tag3_14}
+	\|\phi_{j+1}(t)-\phi_{j+1}(s)\|\le \bar{K}_{j+1}\,|t-s|^{1-\frac{1}{p}},
+\end{equation}
+其中
+\begin{align*}
+	\bar{K}_{j+1}
+	&=(1+K_j)\left(\int_{0}^{\tau}\bigl|K\bigl(t+(j+1)\tau\bigr)\bigr|^{p}\,\mathrm{d}t\right)^{1/p}\\
+	&\quad\times
+	\Bigl(1+\bigl(\|\phi_j(\tau)\|+(1+K_j)\int_{0}^{\tau}K\bigl(t+(j+1)\tau\bigr)\,\mathrm{d}t\bigr)
+	\exp\!\bigl((1+K_j)\int_{0}^{\tau}K\bigl(t+(j+1)\tau\bigr)\,\mathrm{d}t\bigr)\Bigr)\\
+	&\le (1+K_j)\,\|K\|_{L^{p}([(j+1)\tau,(j+2)\tau])}\,(1+K_{j+1}).
+\end{align*}
+这就完成了归纳证明。\hfill$\Box$
+
+\begin{remark}
+	\textbf{注 3.2}\;
+	例如，定理 3.1 可应用于如下函数：
+	\begin{equation}\label{tag3_15}
+		f(t,x,z)=K(t)\cdot \cos(x^{2})\cdot |z|^{\alpha},
+		\qquad (t,x,z)\in[0,(n+1)\tau]\times\mathbb{R}\times\mathbb{R},
+	\end{equation}
+	其中 $K$ 为任意属于 $L^{1}([0,(n+1)\tau])$ 的函数，且 $\alpha\in(0,1]$。
+\end{remark}
+
+\chapter{随机化 Euler 格式的误差}
+
+本节将对随机化 Euler 方法进行细致的误差分析。正如第 1 节所述，为进行误差分析，
+我们对 $f=f(t,x,z)$ 施加关于 $x$ 的全局 Lipschitz 假设，并对 $z$ 施加全局 H\"older 条件。
+具体地，用下列假设替代 (A3) 与 (A4)：
+\begin{itemize}
+	\item[(A3$^\prime$)] 存在 $p\in[2,+\infty)$、$\alpha\in(0,1]$ 以及函数
+	$\tilde{K},L:[0,(n+1)\tau]\to[0,+\infty)$，使得 $\tilde{K},L\in L^{p}([0,(n+1)\tau])$，并且对所有
+	$t\in[0,(n+1)\tau]$，
+	\begin{equation}\label{tag4_1}
+		\|f(t,0,0)\|\le \tilde{K}(t),
+	\end{equation}
+	以及对所有 $t\in[0,(n+1)\tau]$、$x_1,x_2,z_1,z_2\in\mathbb{R}^{d}$，
+	\begin{equation}\label{tag4_2}
+		\|f(t,x_1,z_1)-f(t,x_2,z_2)\|
+		\le L(t)\Bigl(\|x_1-x_2\|+\|z_1-z_2\|^{\alpha}\Bigr).
+	\end{equation}
+\end{itemize}
+\begin{remark}
+	注意：假设 (A1)、(A2)、(A3$^\prime$) 比假设 (A1)--(A4) 更强。
+	为说明这一点，注意若 $f$ 满足 (A1)、(A2)、(A3$^\prime$)，则对所有
+	$t\in[0,(n+1)\tau]$ 以及 $x,x_1,x_2,z\in\mathbb{R}^{d}$ 有
+	\begin{equation}\label{tag4_3}
+		\|f(t,x,z)\|
+		\le \bigl(\tilde{K}(t)+L(t)\bigr)\bigl(1+\|x\|\bigr)\bigl(1+\|z\|\bigr),
+	\end{equation}
+	以及
+	\begin{equation}\label{tag4_4}
+		\|f(t,x_1,z)-f(t,x_2,z)\|
+		\le L(t)\|x_1-x_2\|,
+	\end{equation}
+	这是因为对所有 $x,z\in\mathbb{R}^{d}$ 都有
+	$1+\|x\|+\|z\|\le (1+\|x\|)(1+\|z\|)$，且 $\|z\|^{\alpha}\le 1+\|z\|$。
+	因此，只要取 $K=\tilde{K}+L\in L^{p}([0,(n+1)\tau])$，
+	并对任意紧集 $U\subset\mathbb{R}^{d}$ 取 $L_U=L\in L^{p}([0,(n+1)\tau])$，
+	便可知假设 (A1)--(A4) 成立；从而在 (A1)、(A2)、(A3$^\prime$) 下，定理 3.1 的结论同样成立。
+\end{remark}
+
+本节的主要结果如下。
+
+\begin{theorem}
+	设 $n\in\mathbb{N}\cup\{0\}$、$\tau\in(0,+\infty)$、$x_0\in\mathbb{R}^{d}$，
+	并且对某个 $p\in[2,+\infty)$ 与 $\alpha\in(0,1]$，右端函数 $f$ 满足假设
+	(A1)、(A2)、(A3$^\prime$)。
+	则存在常数 $C_0,C_1,\ldots,C_n\in(0,+\infty)$，使得对所有 $N\ge \lceil\tau\rceil$
+	以及 $j=0,1,\ldots,n$ 有
+	\begin{equation}\label{tag4_5}
+		\left\|
+		\max_{0\le i\le N}\,\bigl\|x(t_i^{j})-y_i^{j}\bigr\|
+		\right\|_{L^{p}(\Omega)}
+		\le C_j\,h^{\frac{1}{2}\alpha^{j}}.
+	\end{equation}
+	特别地，当 $\alpha=1$ 时，对 $j=0,1,\ldots,n$ 有
+	\begin{equation}\label{tag4_6}
+		\left\|
+		\max_{0\le i\le N}\,\bigl\|x(t_i^{j})-y_i^{j}\bigr\|
+		\right\|_{L^{p}(\Omega)}
+		\le C_j\,h^{1/2}.
+	\end{equation}
+\end{theorem}
+
+\noindent\textbf{证明.}
+在证明中我们使用如下辅助记号：
+\[
+\alpha_k^{j}=k+\gamma_{k+1}^{j},
+\qquad
+\delta_{k+1}^{j}=h\,\alpha_k^{j}.
+\]
+于是 $\delta_{k+1}^{j}$ 在区间 $(t_k^{0},t_{k+1}^{0})$ 上服从均匀分布，并且
+\[
+\theta_{k+1}^{j}=\delta_{k+1}^{j}+j\tau
+\]
+在区间 $(t_k^{j},t_{k+1}^{j})$ 上服从均匀分布。
+
+我们从 $j=0$ 开始，考虑初值问题 \eqref{tag3_6}。定义辅助的随机化 Euler 格式为
+\begin{equation}\label{tag4_7}
+	\bar{y}_{0}^{0}=y_{0}^{0}=y_{N}^{-1}=x_{0},
+\end{equation}
+\begin{equation}\label{tag4_8}
+	\bar{y}_{k+1}^{0}=\bar{y}_{k}^{0}+h\cdot g_{0}\!\left(\theta_{k+1}^{0},\bar{y}_{k}^{0}\right),
+	\qquad k=0,1,\ldots,N-1.
+\end{equation}
+由于 $\bar{y}_{0}^{0}=y_{0}^{0}=x_{0}$ 且 $g_0(t,x)=f(t,x,x_0)$，对所有 $k=0,\ldots,N$ 有
+$\bar{y}_{k}^{0}=y_{k}^{0}$。
+
+此外，由 (A1)、(A2) 与 (A3$^\prime$) 可知 $g_0$ 是 Borel 可测的，并且对所有
+$t\in[0,\tau]$ 与 $x,y\in\mathbb{R}^{d}$ 有
+\begin{equation}\label{tag4_9}
+	\|g_0(t,x)\|\le K(t)\bigl(1+\|x_0\|\bigr)\bigl(1+\|x\|\bigr),
+	\qquad
+	\|g_0(t,x)-g_0(t,y)\|\le L(t)\|x-y\|,
+\end{equation}
+其中 $K=\tilde{K}+L$，如注 4.1 所述。
+因此，由定理 3.1 并结合与文献[14]中定理 4.3 的证明类似的论证，可得
+\begin{align*}
+	\left\|
+	\max_{0\le i\le N}\|\phi_0(t_i^{0})-y_i^{0}\|
+	\right\|_{L^{p}(\Omega)}
+	&\le 2^{1-\frac{1}{p}}
+	\exp\!\left(\frac{(2\tau)^{p-1}}{p}\,\|L\|_{L^{p}([0,\tau])}^{p}\right)\\
+	&\quad\times (1+K_{-1})(1+K_0)\,\|K\|_{L^{p}([0,\tau])}
+	\left(2C_p\,\tau^{\frac{p-2}{2p}}+\tau^{1-\frac{1}{p}}\|L\|_{L^{p}([0,\tau])}\right)h^{1/2}\\
+	&= C_0\,h^{1/2},
+\end{align*}
+其中常数 $C_0$ 与 $N$ 无关。由于 $\phi_0(t_i^{0})=x(t_i^{0})$，因此当 $j=0$ 时便得到 \eqref{tag4_5}。
+现在假设存在 $l\in\{0,1,\ldots,n-1\}$，使得存在常数 $C_l\in(0,+\infty)$，并且对所有
+$N\ge \lceil\tau\rceil$ 有
+\begin{equation}\label{tag4_10}
+	\left\|
+	\max_{0\le i\le N}\,\bigl\|\phi_l(t_i^{0})-y_i^{l}\bigr\|
+	\right\|_{L^{p}(\Omega)}
+	\le C_l\,h^{\frac{1}{2}\alpha^{l}}.
+\end{equation}
+
+我们考虑如下初值问题：
+\begin{equation}\label{tag4_11}
+	\left\{
+	\begin{aligned}
+		\phi_{l+1}'(t) &= g_{l+1}\bigl(t,\phi_{l+1}(t)\bigr), && t\in[0,\tau],\\
+		\phi_{l+1}(0) &= \phi_l(\tau),
+	\end{aligned}
+	\right.
+\end{equation}
+其中 $g_{l+1}(t,x)=f\bigl(t+(l+1)\tau,\,x,\,\phi_l(t)\bigr)$。
+回顾由 (A1)、(A2)、(A3$^\prime$)、定理 3.1 以及注 4.1 可知：函数 $g_{l+1}$ 是 Borel 可测的，并且对所有
+$t\in[0,\tau]$、$x,y\in\mathbb{R}^{d}$ 有
+\begin{equation}\label{tag4_12}
+	\|g_{l+1}(t,x)\|
+	\le K\bigl(t+(l+1)\tau\bigr)\,(1+K_l)\,(1+\|x\|),
+\end{equation}
+\begin{equation}\label{tag4_13}
+	\|g_{l+1}(t,x)-g_{l+1}(t,y)\|
+	\le L\bigl(t+(l+1)\tau\bigr)\,\|x-y\|.
+\end{equation}
+
+我们定义辅助的随机化 Euler 格式如下：
+\begin{equation}\label{tag4_14}
+	\bar{y}_{0}^{\,l+1}=y_{0}^{\,l+1}=y_{N}^{\,l},
+\end{equation}
+\begin{equation}\label{tag4_15}
+	\bar{y}_{k+1}^{\,l+1}
+	=
+	\bar{y}_{k}^{\,l+1}
+	+h\cdot g_{l+1}\!\left(\alpha_k^{\,l+1}\cdot h,\ \bar{y}_{k}^{\,l+1}\right),
+	\qquad k=0,1,\ldots,N-1.
+\end{equation}
+
+由定义可知，对 $j=0,1,\ldots,n$ 与 $k=0,1,\ldots,N$，随机变量 $\bar{y}_k^{\,j}$ 关于由 \eqref{tag2_6} 所生成的 $\sigma$-代数是可测的，因而 $y_k^{\,j}$ 亦然。
+此外，$\bar{y}_i^{\,l+1}$ 近似于 $\phi_{l+1}(t_i^{0})$，但序列 $\{\bar{y}_i^{\,l+1}\}_{i=0,1,\ldots,N}$ 并不可实现（implementable）。
+我们引入 $\bar{y}_i^{\,l+1}$ 仅用于估计 $y_i^{\,l+1}$ 的误差 \eqref{tag4_5}，因为有
+\begin{equation}\label{tag4_16}
+	\left\|
+	\max_{0\le i\le N}\,\bigl\|\phi_{l+1}(t_i^{0})-y_i^{\,l+1}\bigr\|
+	\right\|_{L^{p}(\Omega)}
+	\le
+	\left\|
+	\max_{0\le i\le N}\,\bigl\|\phi_{l+1}(t_i^{0})-\bar{y}_i^{\,l+1}\bigr\|
+	\right\|_{L^{p}(\Omega)}
+	+
+	\left\|
+	\max_{0\le i\le N}\,\bigl\|\bar{y}_i^{\,l+1}-y_i^{\,l+1}\bigr\|
+	\right\|_{L^{p}(\Omega)}.
+\end{equation}
+首先，我们估计
+\[
+\left\|
+\max_{0\le i\le N}\,\|\bar{y}_i^{\,l+1}-y_i^{\,l+1}\|
+\right\|_{L^{p}(\Omega)}.
+\]
+对任意 $k\in\{1,\ldots,N\}$，有
+\begin{align*}
+	\bar{y}_k^{\,l+1}-y_k^{\,l+1}
+	&=\sum_{j=1}^{k}\bigl(\bar{y}_j^{\,l+1}-\bar{y}_{j-1}^{\,l+1}\bigr)
+	-\sum_{j=1}^{k}\bigl(y_j^{\,l+1}-y_{j-1}^{\,l+1}\bigr)\\
+	&=
+	h\sum_{j=1}^{k}\Bigl(
+	f\!\left(\theta_j^{\,l+1},\,\bar{y}_{j-1}^{\,l+1},\,\phi_l(\alpha_{j-1}^{\,l+1}\cdot h)\right)
+	-
+	f\!\left(\theta_j^{\,l+1},\,\bar{y}_{j-1}^{\,l+1},\,y_{j-1}^{\,l}\right)
+	\Bigr),
+\end{align*}
+从而
+\begin{align*}
+	\|\bar{y}_k^{\,l+1}-y_k^{\,l+1}\|
+	&\le
+	h\sum_{j=1}^{k} L(\theta_j^{\,l+1})\,\|\bar{y}_{j-1}^{\,l+1}-y_{j-1}^{\,l+1}\|
+	+h\sum_{j=1}^{k} L(\theta_j^{\,l+1})\,\|\phi_l(\alpha_{j-1}^{\,l+1}\cdot h)-y_{j-1}^{\,l}\|^{\alpha}.
+\end{align*}
+注意随机变量 $L(\theta_j^{\,l+1})$ 与 $\|\phi_l(\alpha_{j-1}^{\,l+1}\cdot h)-y_{j-1}^{\,l}\|^{\alpha}$ 并不独立。
+然而，由定理 3.1 可得
+\begin{align*}
+	\|\phi_l(\alpha_{j-1}^{\,l+1}\cdot h)-y_{j-1}^{\,l}\|
+	&\le \|\phi_l(\alpha_{j-1}^{\,l+1}\cdot h)-\phi_l(t_{j-1}^{0})\|
+	+\|\phi_l(t_{j-1}^{0})-y_{j-1}^{\,l}\|\\
+	&\le (1+K_{l-1})(1+K_l)\,\|K\|_{L^{p}([l\tau,(l+1)\tau])}\,h^{1-\frac{1}{p}}
+	+\|\phi_l(t_{j-1}^{0})-y_{j-1}^{\,l}\|.
+\end{align*}
+
+因此对任意 $k\in\{1,\ldots,N\}$，
+\begin{align*}
+	\|\bar{y}_k^{\,l+1}-y_k^{\,l+1}\|
+	&\le
+	h\sum_{j=1}^{k} L(\theta_j^{\,l+1})\,
+	\max_{0\le i\le j-1}\|\bar{y}_i^{\,l+1}-y_i^{\,l+1}\|\\
+	&\quad
+	+h\left(\sum_{j=1}^{k} L(\theta_j^{\,l+1})\right)
+	\left(
+	c_{l+1}h^{\alpha\left(1-\frac{1}{p}\right)}
+	+\max_{0\le i\le N}\|\phi_l(t_i^{0})-y_i^{\,l}\|^{\alpha}
+	\right).
+\end{align*}
+
+由于 $\|\bar{y}_0^{\,l+1}-y_0^{\,l+1}\|=0$，并且随机变量
+$\left(\sum_{j=1}^{k}L(\theta_j^{\,l+1})\right)$ 与
+$\max_{0\le i\le N}\|\phi_l(t_i^{0})-y_i^{\,l}\|^{\alpha}$ 相互独立，于是得到
+\begin{align*}
+	\mathbb{E}\!\left(
+	\max_{0\le i\le k}\|\bar{y}_i^{\,l+1}-y_i^{\,l+1}\|^{p}
+	\right)
+	&\le
+	c_p\,h^{p}\,
+	\mathbb{E}\!\left[
+	\sum_{j=1}^{k}L(\theta_j^{\,l+1})\cdot
+	\max_{0\le i\le j-1}\|\bar{y}_i^{\,l+1}-y_i^{\,l+1}\|^{p}
+	\right]\\
+	&\quad
+	+\tilde{c}_p\,
+	\mathbb{E}\!\left[
+	h\sum_{j=1}^{k}L(\theta_j^{\,l+1})
+	\right]^{p}
+	\left(
+	\tilde{c}_{l+1}h^{\alpha(p-1)}
+	+\mathbb{E}\max_{0\le i\le N}\|\phi_l(t_i^{0})-y_i^{\,l}\|^{\alpha p}
+	\right).
+\end{align*}
+
+由 Jensen 不等式与 \eqref{tag4_10} 可得
+\begin{equation}\label{tag4_17}
+	\mathbb{E}\!\left[
+	\max_{0\le i\le N}\|\phi_l(t_i^{0})-y_i^{\,l}\|^{\alpha p}
+	\right]
+	\le
+	\left(
+	\mathbb{E}\max_{0\le i\le N}\|\phi_l(t_i^{0})-y_i^{\,l}\|^{p}
+	\right)^{\alpha}
+	\le
+	C_l^{p}\,h^{\frac{p}{2}\alpha^{l}}.
+\end{equation}
+由于随机变量 $L(\theta_j^{\,l+1})$ 与 $\max_{0\le i\le j-1}\|\bar{y}_i^{\,l+1}-y_i^{\,l+1}\|$ 相互独立，并且
+\[
+\theta_j^{\,l+1}\sim U\bigl(t_{j-1}^{\,l+1},\,t_j^{\,l+1}\bigr),
+\]
+由 H\"older 不等式可得
+\begin{align*}
+	h^{p}\,
+	\mathbb{E}\!\left[
+	\sum_{j=1}^{k} L(\theta_j^{\,l+1})\cdot
+	\max_{0\le i\le j-1}\|\bar{y}_i^{\,l+1}-y_i^{\,l+1}\|^{p}
+	\right]
+	&\le
+	\tau^{p-1}\sum_{j=1}^{k}
+	\int_{t_{j-1}^{\,l+1}}^{t_j^{\,l+1}} (L(t))^{p}\,\mathrm{d}t\;
+	\mathbb{E}\!\left[
+	\max_{0\le i\le j-1}\|\bar{y}_i^{\,l+1}-y_i^{\,l+1}\|^{p}
+	\right],
+\end{align*}
+以及
+\begin{equation}\label{tag4_19}
+	h^{p}\cdot \mathbb{E}\!\left(\sum_{j=1}^{k} L(\theta_j^{\,l+1})\right)^{p}
+	\le
+	\tau^{p-1}\int_{(l+1)\tau}^{(l+2)\tau} (L(t))^{p}\,\mathrm{d}t
+	<+\infty.
+\end{equation}
+结合 \eqref{tag4_17}、(4.18)、\eqref{tag4_19}，并再次利用 $\bar{y}_0^{\,l+1}=y_0^{\,l+1}$，可得对任意
+$k\in\{1,2,\ldots,N\}$，
+\begin{align*}
+	\mathbb{E}\!\left(
+	\max_{0\le i\le k}\|\bar{y}_i^{\,l+1}-y_i^{\,l+1}\|^{p}
+	\right)
+	&\le
+	\tilde{C}_{2,l+1}\,h^{\frac{p}{2}\alpha^{\,l+1}}
+	+\tilde{C}_{1,l+1}\sum_{j=1}^{k-1}
+	\int_{t_{j}^{\,l+1}}^{t_{j+1}^{\,l+1}} (L(t))^{p}\,\mathrm{d}t\;
+	\mathbb{E}\!\left(
+	\max_{0\le i\le j}\|\bar{y}_i^{\,l+1}-y_i^{\,l+1}\|^{p}
+	\right).
+\end{align*}
+通过应用加权 Gronwall 引理（例如见[14]中的引理 2.1），得到
+\[
+\mathbb{E}\!\left[
+\max_{0\le i\le N}\|\bar{y}_i^{\,l+1}-y_i^{\,l+1}\|^{p}
+\right]
+\le
+\tilde{C}_{3,l+1}\,\|L\|_{L^{p}([(l+1)\tau,(l+2)\tau])}^{p}\,
+\exp\!\Bigl(\tilde{C}_{4,l+1}\,\|L\|_{L^{p}([(l+1)\tau,(l+2)\tau])}^{p}\Bigr)\,
+h^{\frac{p}{2}\alpha^{\,l+1}},
+\]
+从而
+\begin{equation}\label{tag4_20}
+	\left\|
+	\max_{0\le i\le N}\|\bar{y}_i^{\,l+1}-y_i^{\,l+1}\|
+	\right\|_{L^{p}(\Omega)}
+	\le \tilde{C}_{5,l+1}\,h^{\frac{1}{2}\alpha^{\,l+1}}.
+\end{equation}
+
+下面我们建立
+\[
+\left\|
+\max_{0\le i\le N}\|\phi_{l+1}(t_i^{0})-\bar{y}_i^{\,l+1}\|
+\right\|_{L^{p}(\Omega)}
+\]
+的上界。对任意 $k\in\{1,2,\ldots,N\}$，有
+\begin{align*}
+	\phi_{l+1}(t_k^{0})-\bar{y}_k^{\,l+1}
+	&=
+	\phi_{l+1}(0)-\bar{y}_0^{\,l+1}
+	+\bigl(\phi_{l+1}(t_k^{0})-\phi_{l+1}(t_0^{0})\bigr)
+	+\bigl(\bar{y}_k^{\,l+1}-\bar{y}_0^{\,l+1}\bigr)\\
+	&=
+	\bigl(\phi_l(t_N^{0})-y_N^{\,l}\bigr)
+	+\sum_{j=1}^{k}\bigl(\phi_{l+1}(t_j^{0})-\phi_{l+1}(t_{j-1}^{0})\bigr)
+	-\sum_{j=1}^{k}\bigl(\bar{y}_j^{\,l+1}-\bar{y}_{j-1}^{\,l+1}\bigr)\\
+	&=
+	\bigl(\phi_l(t_N^{0})-y_N^{\,l}\bigr)
+	+\sum_{j=1}^{k}\left(
+	\int_{t_{j-1}^{0}}^{t_j^{0}} g_{l+1}\bigl(s,\phi_{l+1}(s)\bigr)\,\mathrm{d}s
+	-h\,g_{l+1}\bigl(\delta_{j}^{\,l+1},\bar{y}_{j-1}^{\,l+1}\bigr)
+	\right)\\
+	&= \bigl(\phi_l(t_N^{0})-y_N^{\,l}\bigr)
+	+S_{1,l+1}^{k}+S_{2,l+1}^{k}+S_{3,l+1}^{k},
+\end{align*}
+即
+\begin{equation}\label{tag4_21}
+	\phi_{l+1}(t_k^{0})-\bar{y}_k^{\,l+1}
+	=
+	\bigl(\phi_l(t_N^{0})-y_N^{\,l}\bigr)
+	+S_{1,l+1}^{k}+S_{2,l+1}^{k}+S_{3,l+1}^{k}.
+\end{equation}
+由于函数 $[0,\tau]\ni t\mapsto g_{l+1}\bigl(t,\phi_{l+1}(t)\bigr)$ 是 Borel 可测的，并且由上面的定理 3.1 可得
+\begin{equation}\label{tag4_22}
+	\bigl\|g_{l+1}(\cdot,\phi_{l+1}(\cdot))\bigr\|_{L^{p}([0,\tau])}
+	\le (1+K_l)(1+K_{l+1})\,\|K\|_{L^{p}([(l+1)\tau,(l+2)\tau])}
+	<+\infty,
+\end{equation}
+于是由文献[14]中的定理 3.1 可得到
+\begin{equation}\label{tag4_23}
+	\left\|
+	\max_{1\le k\le N}\,|S_{1,l+1}^{k}|
+	\right\|_{L^{p}(\Omega)}
+	\le
+	2C_p\,\tau^{\frac{p-2}{2p}}\,(1+K_l)(1+K_{l+1})\,
+	\|K\|_{L^{p}([(l+1)\tau,(l+2)\tau])}\,h^{1/2}.
+\end{equation}
+由定理 3.1 可得
+\begin{align*}
+	\|S_{2,l+1}^{k}\|
+	&\le
+	h\sum_{j=1}^{k} L(\theta_j^{\,l+1})\,
+	\|\phi_{l+1}(\delta_j^{\,l+1})-\phi_{l+1}(t_{j-1}^{0})\|\\
+	&\le
+	h^{2-\frac{1}{p}}\,(1+K_l)(1+K_{l+1})\,
+	\|K\|_{L^{p}([(l+1)\tau,(l+2)\tau])}\,
+	\sum_{j=1}^{N} L(\theta_j^{\,l+1}),
+\end{align*}
+并且由 H\"older 不等式
+\begin{align}
+	\left\|
+	\max_{1\le k\le N}\,|S_{2,l+1}^{k}|
+	\right\|_{L^{p}(\Omega)}
+	&\le
+	h^{1-\frac{1}{p}}\tau^{1-\frac{1}{p}}\,(1+K_l)(1+K_{l+1})\,
+	\|K\|_{L^{p}([(l+1)\tau,(l+2)\tau])}\nonumber\\
+	&\quad\times
+	\mathbb{E}\!\left[
+	h\sum_{j=1}^{N}\bigl(L(\theta_j^{\,l+1})\bigr)^{p}
+	\right]^{1/p}\nonumber\\
+	&\le
+	h^{1-\frac{1}{p}}\tau^{1-\frac{1}{p}}\,(1+K_l)(1+K_{l+1})\,
+	\|K\|_{L^{p}([(l+1)\tau,(l+2)\tau])}\,
+	\|L\|_{L^{p}([(l+1)\tau,(l+2)\tau])}.
+	\tag{4.24}\label{tag4_24}
+\end{align}
+
+此外，
+\begin{align}
+	\|S_{3,l+1}^{k}\|
+	&\le
+	h\sum_{j=1}^{k} L(\theta_j^{\,l+1})\,
+	\|\phi_{l+1}(t_{j-1}^{0})-\bar{y}_{j-1}^{\,l+1}\|\nonumber\\
+	&\le
+	h\,L(\theta_{1}^{\,l+1})\,\|\phi_l(t_N^{0})-y_N^{\,l}\|
+	+h\sum_{j=2}^{k} L(\theta_j^{\,l+1})\,
+	\max_{0\le i\le j-1}\|\phi_{l+1}(t_i^{0})-\bar{y}_i^{\,l+1}\|.
+	\tag{4.25}\label{tag4_25}
+\end{align}
+
+因此，由 \eqref{tag4_21} 与 \eqref{tag4_25} 可知：对任意 $k\in\{1,2,\ldots,N\}$，
+\begin{align*}
+	\max_{0\le i\le k}\|\phi_{l+1}(t_i^{0})-\bar{y}_i^{\,l+1}\|
+	&\le
+	\bigl(1+hL(\theta_{1}^{\,l+1})\bigr)\,\|\phi_l(t_N^{0})-y_N^{\,l}\|
+	+\max_{1\le k\le N}|S_{1,l+1}^{k}|\\
+	&\quad
+	+\max_{1\le k\le N}|S_{2,l+1}^{k}|
+	+h\sum_{j=2}^{k} L(\theta_j^{\,l+1})\,
+	\max_{0\le i\le j-1}\|\phi_{l+1}(t_i^{0})-\bar{y}_i^{\,l+1}\|.
+\end{align*}
+由于随机变量 $L(\theta_1^{\,l+1})$ 与 $\|\phi_l(t_N^{0})-y_N^{\,l}\|$ 相互独立，可得
+\begin{align*}
+	\mathbb{E}\!\left[
+	\max_{0\le i\le k}\|\phi_{l+1}(t_i^{0})-\bar{y}_i^{\,l+1}\|^{p}
+	\right]
+	&\le
+	c_p\,\mathbb{E}\!\left(1+hL(\theta_1^{\,l+1})\right)^{p}\cdot
+	\mathbb{E}\|\phi_l(t_N^{0})-y_N^{\,l}\|^{p}\\
+	&\quad
+	+c_p\left(
+	\mathbb{E}\!\left[\max_{1\le k\le N}|S_{1,l+1}^{k}|^{p}\right]
+	+\mathbb{E}\!\left[\max_{1\le k\le N}|S_{2,l+1}^{k}|^{p}\right]
+	\right)\\
+	&\quad
+	+c_p\,\mathbb{E}\!\left[
+	h\sum_{j=2}^{k} L(\theta_j^{\,l+1})\cdot
+	\max_{0\le i\le j-1}\|\phi_{l+1}(t_i^{0})-\bar{y}_i^{\,l+1}\|^{p}
+	\right].
+\end{align*}
+
+此外，
+\begin{equation}\label{tag4_26}
+	\mathbb{E}\!\left[1+hL(\theta_1^{\,l+1})\right]^{p}
+	\le
+	c_p\left(1+(b-a)^{p-1}\cdot \|L\|_{L^{p}([(l+1)\tau,(l+2)\tau])}^{p}\right)
+	<+\infty.
+\end{equation}
+并且由 H\"older 不等式以及随机变量 $L(\theta_j^{\,l+1})$ 与
+$\max_{0\le i\le j-1}\|\phi_{l+1}(t_i^{0})-\bar{y}_i^{\,l+1}\|$ 相互独立，可得
+\begin{align*}
+	\mathbb{E}\!\left[
+	h\sum_{j=2}^{k} L(\theta_j^{\,l+1})\cdot
+	\max_{0\le i\le j-1}\|\phi_{l+1}(t_i^{0})-\bar{y}_i^{\,l+1}\|^{p}
+	\right]
+	&\le
+	h^{p}\,N^{p-1}\sum_{j=2}^{k}
+	\mathbb{E}\bigl(L(\theta_j^{\,l+1})\bigr)^{p}\cdot
+	\mathbb{E}\!\left[
+	\max_{0\le i\le j-1}\|\phi_{l+1}(t_i^{0})-\bar{y}_i^{\,l+1}\|^{p}
+	\right]\\
+	&\le
+	\tau^{p-1}\sum_{j=1}^{k-1}
+	\int_{t_{j}^{\,l+1}}^{t_{j+1}^{\,l+1}} (L(t))^{p}\,\mathrm{d}t\;
+	\mathbb{E}\!\left[
+	\max_{0\le i\le j}\|\phi_{l+1}(t_i^{0})-\bar{y}_i^{\,l+1}\|^{p}
+	\right].
+\end{align*}
+
+因此，对所有 $k\in\{1,2,\ldots,N\}$ 有
+\begin{align*}
+	\mathbb{E}\!\left[
+	\max_{0\le i\le k}\|\phi_{l+1}(t_i^{0})-\bar{y}_i^{\,l+1}\|^{p}
+	\right]
+	&\le
+	\tilde{c}_p\Bigl(
+	\mathbb{E}\|\phi_l(t_N^{0})-y_N^{\,l}\|^{p}
+	+\mathbb{E}\!\left[\max_{1\le k\le N}|S_{1,l+1}^{k}|^{p}\right]
+	+\mathbb{E}\!\left[\max_{1\le k\le N}|S_{2,l+1}^{k}|^{p}\right]
+	\Bigr)\\
+	&\quad
+	+c_p\,\tau^{p-1}\sum_{j=1}^{k-1}
+	\int_{t_{j}^{\,l+1}}^{t_{j+1}^{\,l+1}} (L(t))^{p}\,\mathrm{d}t\;
+	\mathbb{E}\!\left[
+	\max_{0\le i\le j}\|\phi_{l+1}(t_i^{0})-\bar{y}_i^{\,l+1}\|^{p}
+	\right].
+\end{align*}
+利用 Gr\"onwall 引理（见例如[14]中的引理 2.1），并结合 \eqref{tag4_10}、\eqref{tag4_23} 与 \eqref{tag4_24}，可得对所有
+$k\in\{1,2,\ldots,N\}$，
+\begin{align*}
+	\mathbb{E}\!\left[
+	\max_{0\le i\le k}\|\phi_{l+1}(t_i^{0})-\bar{y}_i^{\,l+1}\|^{p}
+	\right]
+	&\le
+	\tilde{c}_p\Bigl(
+	\mathbb{E}\|\phi_l(t_N^{0})-y_N^{\,l}\|^{p}
+	+\mathbb{E}\!\left[\max_{1\le k\le N}|S_{1,l+1}^{k}|^{p}\right]
+	+\mathbb{E}\!\left[\max_{1\le k\le N}|S_{2,l+1}^{k}|^{p}\right]
+	\Bigr)\\
+	&\quad\times
+	\exp\!\left(
+	c_p\tau^{p-1}\sum_{j=1}^{k-1}\int_{t_{j}^{\,l+1}}^{t_{j+1}^{\,l+1}}(L(t))^{p}\,\mathrm{d}t
+	\right)\\
+	&\le
+	C_{l+1}\,
+	\exp\!\left(c_p\tau^{p-1}\|L\|_{L^{p}([(l+1)\tau,(l+2)\tau])}^{p}\right)\,
+	h^{\frac{p}{2}\alpha^{\,l}},
+\end{align*}
+从而得到
+\begin{equation}\label{tag4_26}
+	\left\|
+	\max_{0\le i\le N}\|\phi_{l+1}(t_i^{0})-\bar{y}_i^{\,l+1}\|
+	\right\|_{L^{p}(\Omega)}
+	\le C_{l+1}\,h^{\frac{1}{2}\alpha^{\,l}}.
+\end{equation}
+
+结合 \eqref{tag4_16}、\eqref{tag4_20} 与 \eqref{tag4_26}，最终得到
+\begin{equation}\label{tag4_27}
+	\left\|
+	\max_{0\le i\le N}\|\phi_{l+1}(t_i^{0})-y_i^{\,l+1}\|
+	\right\|_{L^{p}(\Omega)}
+	\le C_{l+1}\,h^{\frac{1}{2}\alpha^{\,l+1}},
+\end{equation}
+从而结束了证明中的归纳步骤。
+最后，由 $\phi_{l+1}(t_i^{0})=\phi_{l+1}(ih)=x\bigl(ih+(l+1)\tau\bigr)=x(t_i^{\,l+1})$，
+可知式 \eqref{tag4_5} 得证。\hfill$\Box$
+
+由定理 4.2 可见：当时间区间参数 $n$ 固定且 $\alpha=1$ 时，随机化 Euler 格式恢复了经典的最优收敛阶。对于 Monte--Carlo 方法而言，上述结论给出了一个收敛阶：其误差为 $O(N^{-1/2})$，
+在整个时间区间 $[0,(n+1)\tau]$ 上只需计算 $O(N)$ 次 $f$ 的函数值（见[16]）。
+当 $\alpha\in(0,1)$ 时，可以看到误差上界会随区间逐段累积而增大，并在最终时刻 $(n+1)\tau$
+达到 $O\!\left(N^{-\frac{1}{2}\alpha^{n}}\right)$。这种误差行为似乎是 DDE 在缺乏关于 $z$ 的全局
+Lipschitz 条件时所特有的（例如见[5]）。
+
+当 $\max\{\|L\|_{L^{\infty}([0,(n+1)\tau])},\ \|K\|_{L^{\infty}([0,(n+1)\tau])}\}<+\infty$
+且 $\alpha=1$ 时，我们还能证明随机化 Euler 格式以概率 1 收敛。
+
+\begin{proposition}
+	\textbf{命题 4.3.}\;
+	设 $n\in\mathbb{N}\cup\{0\}$、$\tau\in(0,+\infty)$、$x_0\in\mathbb{R}^{d}$，
+	并且当 $p=+\infty$、$\alpha=1$ 时，$f$ 满足假设 (A1)、(A2)、(A3$^\prime$)。
+	则对任意 $\varepsilon\in(0,1/2)$，存在随机变量
+	\[
+	\tilde{\eta}_{\varepsilon,n}\in \bigcap_{q\in[2,+\infty)} L^{q}(\Omega),
+	\]
+	使得对所有 $N\ge \lceil\tau\rceil$，
+	\begin{equation}\label{tag4_28}
+		\max_{0\le j\le n}\ \max_{0\le i\le N}\ \|x(t_i^{j})-y_i^{j}\|
+		\le
+		\tilde{\eta}_{\varepsilon,n}\,N^{-\frac{1}{2}+\varepsilon},
+		\qquad \text{几乎必然成立}.
+	\end{equation}
+\end{proposition}
+
+\noindent\textbf{证明.}
+注意：若在 $p=+\infty$、$\alpha=1$ 下，$f$ 满足假设 (A1)、(A2)、(A3$^\prime$)，
+则由定理 4.2 的证明可知：对任意 $q\in[2,+\infty)$，存在常数
+$C_0(q),C_1(q),\ldots,C_n(q)\in(0,+\infty)$，使得对所有 $N\ge \lceil\tau\rceil$
+以及 $j=0,1,\ldots,n$ 有
+\begin{equation}\label{tag4_29}
+	\left\|
+	\max_{0\le i\le N}\|x(t_i^{j})-y_i^{j}\|
+	\right\|_{L^{q}(\Omega)}
+	\le
+	C_j(q)\,h^{1/2}.
+\end{equation}
+因此，由文献[13]中的引理 2.1 可知：对任意 $\varepsilon\in(0,1/2)$，
+存在非负随机变量 $\eta_{\varepsilon,0},\eta_{\varepsilon,1},\ldots,\eta_{\varepsilon,n}$，
+使得对所有 $j=0,1,\ldots,n$ 及所有 $N\ge \lceil\tau\rceil$，
+\begin{equation}\label{tag4_30}
+	\max_{0\le i\le N}\|x(t_i^{j})-y_i^{j}\|
+	\le
+	\eta_{\varepsilon,j}\,N^{-\frac{1}{2}+\varepsilon},
+	\qquad \text{几乎必然成立}.
+\end{equation}
+从而取 $\tilde{\eta}_{\varepsilon,n}=\max_{0\le j\le n}\eta_{\varepsilon,j}$ 即得命题结论。\hfill$\Box$
+\chapter{数值实验}
+
+为说明我们的理论结果，我们进行了若干数值实验。我们选取如下两个示例右端函数。
+第一个满足假设 (A1)、(A2)、(A3$^\prime$)：
+\begin{equation}\label{tag5_1}
+	f_1(t,x,z)
+	=
+	k(t)\Bigl(x+0.01|z|^{\alpha}+\sin(Mx)\cdot\cos(P|z|^{\alpha})\Bigr),
+\end{equation}
+第二个则不在全局意义下满足假设 (A3$^\prime$)：
+\begin{equation}\label{tag5_2}
+	f_2(t,x,z)
+	=
+	k(t)\cdot \sin(10x)\cdot \frac{P|z|^{\alpha}}{M},
+\end{equation}
+其中 $k$ 为如下周期函数：
+\begin{equation}\label{tag5_3}
+	k(t)
+	=
+	\sum_{j=0}^{n}\bigl((j+1)\tau-t\bigr)^{-1/\gamma}\cdot \mathbf{1}_{[j\tau,(j+1)\tau]}(t),
+\end{equation}
+并且当 $\gamma>p$ 时有 $k\in L^{p}\bigl([0,(n+1)\tau]\bigr)$。
+注意：由于函数 $k$ 的存在，当我们接近渐近区间时问题可能呈现刚性；事实上，是否刚性还可能随导数符号而变化（呈现“刚--非刚”的差异）。
+\begin{figure}
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{reuler_gamma2_1_alpha0_1_f.png}
+		\caption{$\alpha=0.1$.}
+		\label{fig:M10,K100,alpha0.1,gamma2.1,f6}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{reuler_gamma2_1_alpha0_5_f.png}
+		\caption{$\alpha=0.5$.}
+		\label{fig:M10,K100,alpha0.5,gamma2.1,f6}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{reuler_gamma2_1_alpha1_f.png}
+		\caption{$\alpha=1$.}
+		\label{fig:M10,K100,alpha1,gamma2.1,f6}
+	\end{subfigure}
+	\caption{Mean square errors slope for $\gamma=2.1$ and values of $\alpha=0.1,0.5,1$ in \eqref{eq:f6}, using $M=10, P=100$.}
+	\label{fig:mse_f6_gamma2.1}
+\end{figure}
+\begin{figure}
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{reuler_gamma5_alpha0_1_f.png}
+		\caption{$\alpha=0.1$.}
+		\label{fig:M10,K100,alpha0.1,gamma5,f6}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{reuler_gamma5_alpha0_5_f.png}
+		\caption{$\alpha=0.5$.}
+		\label{fig:M10,K100,alpha0.5,gamma5,f6}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{reuler_gamma5_alpha1_f.png}
+		\caption{$\alpha=1$.}
+		\label{fig:M10,K100,alpha1,gamma5,f6}
+	\end{subfigure}
+	\caption{Mean square errors slope for $\gamma=5$ and values of $\alpha=0.1,0.5,1$ in \eqref{eq:f6}, using $M=10, P=100$.}
+	\label{fig:mse_f6_gamma5}
+\end{figure}
+下文我们将给出定理 4.2 的数值验证。具体而言，我们使用 Python 语言实现随机化 Euler 格式
+\eqref{tag2_4}--\eqref{tag2_5}。
+此外，由于对右端函数 \eqref{tag5_1}、\eqref{tag5_2} 我们并不知道精确解 $x=x(t)$，
+因此用如下方式近似均方误差 \eqref{tag2_7}：
+\begin{equation}\label{tag5_4}
+	\max_{0\le j\le n}
+	\left\|
+	\max_{0\le i\le N}\,|\tilde{y}_i^{\,j}-y_i^{\,j}|
+	\right\|_{L^{2}(\Omega)}
+	\approx
+	\max_{0\le j\le n}
+	\left(
+	\frac{1}{K}\sum_{k=1}^{K}
+	\max_{0\le i\le N}\bigl|\tilde{y}_i^{\,j}(\omega_k)-y_i^{\,j}(\omega_k)\bigr|^{2}
+	\right)^{1/2},
+\end{equation}
+其中 $K\in\mathbb{N}$；$y_i^{\,j}$ 表示随机化 Euler 格式在初始网格
+\[
+t_i^{\,j}:=j\tau+ih,\qquad h:=\frac{\tau}{N},\qquad i=0,\ldots,N-1,
+\]
+上的输出；而 $\tilde{y}_i^{\,j}$ 表示参考解，它同样由随机化 Euler 格式得到，但使用加密网格
+\[
+\tilde{t}_i^{\,j}:=j\tau+i\tilde{h},\qquad
+\tilde{h}:=\frac{h}{m}=\frac{\tau}{mN},\qquad i=0,\ldots,mN-1.
+\]
+\begin{example}
+	在下面的数值测试中，我们使用 \eqref{tag5_1}，并取参数 $M=10$、$P=100$。
+	我们固定每个 $N=10^{l}$（$l=1,\ldots,5$）对应的实验次数为 $K=1000$，参考解采用步长 $10^{-7}$ 计算；同时取时间区间参数 $n=5$。
+	当 $\gamma=2.1$ 时，我们得到如下结果：
+	\begin{itemize}
+		\item 取 $\alpha=0.1$，均方误差在双对数图上的负斜率分别为 $0.46,\,0.40,\,0.41,\,0.37$（见图 1a）；
+		\item 取 $\alpha=0.5$，负斜率分别为 $0.44,\,0.44,\,0.39,\,0.33$（见图 1b）；
+		\item 取 $\alpha=1$，负斜率分别为 $0.43,\,0.39,\,0.40,\,0.37$（见图 1c）。
+	\end{itemize}
+	而当 $\gamma=5$ 时：
+	\begin{itemize}
+		\item 取 $\alpha=0.1$，负斜率分别为 $0.78,\,0.75,\,0.71,\,0.69$（见图 2a）；
+		\item 取 $\alpha=0.5$，负斜率分别为 $0.78,\,0.74,\,0.71,\,0.69$（见图 2b）；
+		\item 取 $\alpha=1$，负斜率分别为 $0.78,\,0.75,\,0.73,\,0.72$（见图 2c）。
+	\end{itemize}
+\end{example}
+\begin{figure}
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{reuler_gamma2_1_alpha0_1_f2.png}
+		\caption{$\alpha=0.1$.}
+		\label{fig:M10,K100,alpha0.1,gamma2.1,f2}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{reuler_gamma2_1_alpha0_5_f2.png}
+		\caption{$\alpha=0.5$.}
+		\label{fig:M10,K100,alpha0.5,gamma2.1,f2}
+	\end{subfigure}
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{reuler_gamma2_1_alpha1_f2.png}
+		\caption{$\alpha=1$.}
+		\label{fig:M10,K100,alpha1,gamma2.1,f2}
+	\end{subfigure}
+	\caption{Mean square errors slope for $\gamma=2.1$ and values of $\alpha=0.1,0.5,1$ in \eqref{eq:f1}, using $M=10, P=100$.}
+	\label{fig:mse_f1_gamma2.1}
+\end{figure}
+
+\begin{figure}
+	\centering
+	\begin{subfigure}{0.3\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{reuler_gamma5_alpha0_1_f2.png}
+		\caption{$\alpha=0.1$.}
+		\label{fig:M10,K100,alpha0.1,gamma5,f1}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.3\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{reuler_gamma5_alpha0_5_f2.png}
+		\caption{$\alpha=0.5$.}
+		\label{fig:M10,K100,alpha0.5,gamma5,f1}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.3\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{reuler_gamma5_alpha1_f2.png}
+		\caption{$\alpha=1$.}
+		\label{fig:M10,K100,alpha1,gamma5,f1}
+	\end{subfigure}
+	\caption{Mean square errors slope for $\gamma=5$ and values of $\alpha=0.1,0.5,1$ in \eqref{eq:f1}, using $M=10, P=100$.}
+	\label{fig:mse_f1_gamma5}
+\end{figure}
+\begin{example}
+	在下面的数值测试中，我们使用 \eqref{tag5_2}，并取参数 $M=10$、$P=100$。
+	我们固定每个 $N=2^{l}$（$l=3,\ldots,8$）对应的实验次数为 $K=1000$，参考解取 $m=1000$ 计算；同时取时间区间参数 $n=5$。
+	
+	当 $\gamma=2.1$ 时，我们得到如下结果：
+	\begin{itemize}
+		\item 取 $\alpha=0.1$，均方误差在双对数图上的负斜率分别为 $0.79,\,0.77,\,0.77,\,0.78$（见图 3a）；
+		\item 取 $\alpha=0.5$，负斜率分别为 $0.79,\,0.78,\,0.77,\,0.76$（见图 3b）；
+		\item 取 $\alpha=1$，负斜率分别为 $0.80,\,0.79,\,0.78,\,0.77$（见图 3c）。
+	\end{itemize}
+	而当 $\gamma=5$ 时：
+	\begin{itemize}
+		\item 取 $\alpha=0.1$，负斜率分别为 $0.80,\,0.78,\,0.77,\,0.76$（见图 4a）；
+		\item 取 $\alpha=0.5$，负斜率分别为 $0.79,\,0.79,\,0.78,\,0.77$（见图 4b）；
+		\item 取 $\alpha=1$，负斜率分别为 $0.80,\,0.80,\,0.79,\,0.78$（见图 4c）。
+	\end{itemize}
+\end{example}
+\begin{example}
+	\textbf{例 5.3.}\;
+	参照文献[12]，我们考虑如下 DDE：
+	\begin{equation}\label{tag5_4}
+		\left\{
+		\begin{aligned}
+			x'(t) &= 3x(t-\tau)\sin(\lambda t), && t\ge 0,\\
+			x(t) &= x_0, && t\le 0,
+		\end{aligned}
+		\right.
+	\end{equation}
+	其中 $\tau=1$、$\lambda=2^{\nu}$ 且 $1\le \nu\le 16$。
+	因此，在我们的记号体系下，需要考虑函数
+	\[
+	f(t,x,z):=3z\sin(\lambda t),
+	\]
+	它满足假设 (A1)、(A2)、(A3$^\prime$)。
+	在该情形下，精确解可以用闭式形式给出。具体地，利用对 $j\ge 0$ 且 $t\in[j\tau,(j+1)\tau]$ 有
+	\begin{equation}\label{tag5_5}
+		\phi_j(t)=\phi_{j-1}(j\tau)+3\int_{j\tau}^{t}\phi_{j-1}(u-\tau)\sin(\lambda u)\,\mathrm{d}u,
+	\end{equation}
+	可得相应表达式。
+	
+	在本实验中，我们取 $t\in[0,2\tau]$，因此区间 $[0,\tau]$ 与 $[\tau,2\tau]$ 上的真解分别为：
+	\begin{itemize}
+		\item 当 $t\in[0,\tau]$ 时，
+		\begin{equation}\label{tag5_6}
+			\phi_{0}(t)=x_0+3x_0\,\frac{1-\cos(\lambda t)}{\lambda},
+		\end{equation}
+		\item 当 $t\in[\tau,2\tau]$ 时，
+		\begin{equation}\label{tag5_7}
+			\begin{aligned}
+				\phi_{1}(t)
+				&=\phi_{0}(\tau)
+				-\left(\frac{9x_0}{\lambda^{2}}+\frac{3x_0}{\lambda}\right)\bigl(\cos(\lambda t)-\cos(\lambda\tau)\bigr)
+				+\frac{9x_0}{2\lambda}(t-\tau)\sin(-\lambda\tau)\\
+				&\quad
+				+\frac{9x_0}{4\lambda^{2}}\bigl(\cos(2\lambda t-\lambda\tau)-\cos(\lambda\tau)\bigr).
+			\end{aligned}
+		\end{equation}
+	\end{itemize}
+	
+	当 $\lambda=2^{\nu}$、$\nu=1,\ldots,9$ 时的精确解如图 5 所示。
+	我们固定每个 $N=2^{l}$（$l=5,\ldots,10$）对应的实验次数为 $K=1000$，并取 $x_0=1$。
+	当 $\nu=8$ 时，随机化 Euler 格式与 Euler 格式的误差如图 6 所示：在区间 $[0,\tau]$ 上两者的斜率均超过 $1.00$，
+	而在区间 $[\tau,2\tau]$ 上，Euler 方法的收敛速度更慢。
+\end{example}
+\begin{figure}
+	\centering
+	\includegraphics[width=0.6\textwidth]{kainhoferSolution.png}
+	\caption{Solutions to problem \eqref{eq:kainhofer}.}
+	\label{fig:kainhoferSol}
+\end{figure}
+\begin{figure}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{reuler_nu8_initial1_eg3.png}
+		\caption{Randomized Euler method}
+		\label{fig:kainhofer_nu1_IC1}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{euler_nu8_initial1_eg3.png}
+		\caption{Euler method}
+		\label{fig:kainhofer_nu1_ICm1}
+	\end{subfigure}
+	\caption{Error comparison between randomized Euler method and
+		Euler method for Example \ref{ex:kainhofer} with $\nu=8$ over $[0, \tau]$ and $[ \tau, 2\tau]$.}
+	\label{fig:kainhofer_nu1}
+\end{figure}
+
+\begin{example}
+	\textbf{例 5.4.}\;
+	参照文献[15]第 7 节中的例子，我们考虑如下 DDE：
+	\begin{equation}\label{tag5_8}
+		\left\{
+		\begin{aligned}
+			x'(t) &= \sin(\lambda_1 t)+x(t)+|x(t-1)|^{\alpha}, && t\ge 0,\\
+			x(t) &= 1, && t\le 0.
+		\end{aligned}
+		\right.
+	\end{equation}
+\end{example}
+	因此，在我们的记号体系下，需要考虑函数
+	\[
+	f(t,x,z):=\sin(\lambda_1 t)+x+|z|^{\alpha},
+	\]
+	它满足假设 (A1)、(A2)、(A3$^\prime$)。
+	
+	在该实验中，我们取 $\lambda_1=2^{9}\pi$ 且 $\alpha=0.2$。
+	我们分别在区间 $[j\tau,(j+1)\tau]$（$j\in\{0,1,2\}$）上，用随机化 Euler 格式 \eqref{tag2_4}--\eqref{tag2_5} 及其经典对应方法来比较 \eqref{tag5_8} 的数值解，其中本例中 $\tau=1$。
+	我们通过含 $1000$ 个相互独立样本的 Monte--Carlo 模拟来近似误差。
+	由此，参考解由随机化 Euler 格式在更细的步长 $h_{\mathrm{ref}}=2^{-16}$ 下计算得到。
+	
+	在图 7 中，我们绘制了误差随基本步长变化的曲线。具体而言，横轴上的数 $i$ 表示相应模拟采用的步长为
+	$h=2^{-i}$。此处最细的步长为 $2^{-10}$。两组误差数据分别通过线性回归拟合为线性函数，其中斜率表示平均收敛阶。
+	需要注意的是，经典 Euler 格式直到 $i=9$ 才开始收敛。其原因在于：当任意更粗的等距步长大于 $2^{-9}$ 时，
+	经典 Euler 格式无法将项 $|\sin(\lambda_1 t)|$ 与零函数区分开来。
+	相比之下，随机化 Euler 方法在更粗的步长下就已经表现出更好的效果。
+	此外可以看到：随机化 Euler 的实验收敛阶会随着 $j$ 的增大而降低，这与理论预期一致（参见定理 4.2 中 $\alpha<1$ 的情形）。
+
+\begin{figure}
+	\begin{subfigure}{0.475\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{reuler_alpha0_2_g.png}
+		\caption{Randomized Euler method}
+		\label{fig:comparison_nu1_IC1}
+	\end{subfigure}
+	\begin{subfigure}{0.475\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{euler_alpha0_2_g.png}
+		\caption{Euler method}
+		\label{fig:comparison_nu1_ICm1}
+	\end{subfigure}
+	\caption{Error comparison between randomized Euler method and Euler method for Example \ref{ex:comparison} over $[0,\tau]$, $[\tau,2\tau]$ and $[2\tau,3\tau]$.}
+	\label{fig:comparison_nu1}
+\end{figure}
+\begin{example}
+		\textbf{例 5.5.}\;
+		最后，我们考虑式 \eqref{tag1_2} 在区间 $[0,2\tau]$ 上的一个启发性例子：取 $U_0=1$，
+		其中 $Z(t)$ 给定为 Wiener 过程的一条样本路径，并令 $a(x,z):=x+z$。
+		因此，在我们的记号体系下，需要考虑函数
+		\[
+		f(t,x,z):=a\bigl(x+Z(t),\,z+Z(t-\tau)\bigr)=x+Z(t)+z+Z(t-\tau),
+		\]
+		它显然满足假设 (A1)、(A2)、(A3$^\prime$)。
+		
+		在该实验中，我们分别在区间 $[j\tau,(j+1)\tau]$（$j\in\{0,1\}$）上，
+		比较对 \eqref{tag5_8} 的随机化 Euler 格式 \eqref{tag2_4}--\eqref{tag2_5} 与其经典对应方法所得数值解，
+		其中本例取 $\tau=2$。我们通过含 $1000$ 个相互独立样本的 Monte--Carlo 模拟来近似误差。
+		参考解由 Euler 格式在更细步长 $h_{\mathrm{ref}}=2^{-16}$ 下计算得到。
+		注意：Wiener 过程的一条样本路径是在区间 $[0,3\tau]$ 上按步长 $h_{\mathrm{ref}}$ 的时间网格生成的，
+		并且对 $t<0$ 取 $Z(t)=0$。区间 $[-\tau,3\tau]$ 上的整条路径函数 $Z(t)$ 的取值通过分段线性插值得到。
+		
+		在图 8 中，我们同样绘制了误差随基本步长变化的曲线，即横轴上的数 $i$ 表示相应模拟采用的步长为
+		$h=2^{-i}$。
+		
+此处最细的步长为 $2^{-8}$。两组误差数据分别通过线性回归拟合为线性函数，其中斜率表示平均收敛阶。
+需要指出的是，经典 Euler 格式在区间 $[2\tau,3\tau]$ 上的表现更差。
+并且，两种方法得到的实验收敛阶都高于定理 4.2 所给出的理论结果。
+\end{example}
+
+\section{结论}
+
+我们研究了 Carath\'eodory 型 DDE 解的存在性、唯一性以及数值近似。
+特别地，在全局 Lipschitz/H\"older 条件 (A3$^\prime$) 下，我们给出了随机化 Euler 格式的 $L^{p}(\Omega)$ 误差上界。
+我们进一步猜想：在更弱的局部 Lipschitz 假设下，该误差上界仍然成立。我们计划在未来工作中讨论这一问题。
+
+
+\Appendix
+
+我们将使用如下关于 Carath\'eodory 型常微分方程解的性质的结论。
+该结论可由文献[1]第 2.12 定理（第 252 页）推出（亦可与[14]中的命题 4.2 对照）。
+
+\begin{lemma}
+	考虑如下常微分方程
+	\begin{equation}\label{tag7_1}
+		z'(t)=g\bigl(t,z(t)\bigr),\qquad t\in[a,b],\qquad z(a)=\xi,
+	\end{equation}
+	其中 $-\infty<a<b<+\infty$，$\xi\in\mathbb{R}^{d}$，
+	并且 $g:[a,b]\times\mathbb{R}^{d}\to\mathbb{R}^{d}$ 满足下列条件：
+	\begin{itemize}
+		\item[(G1)] 对所有 $t\in[a,b]$，函数 $g(t,\cdot):\mathbb{R}^{d}\to\mathbb{R}^{d}$ 连续；
+		\item[(G2)] 对所有 $y\in\mathbb{R}^{d}$，函数 $g(\cdot,y):[a,b]\to\mathbb{R}^{d}$ 为 Borel 可测；
+		\item[(G3)] 存在 $K:[a,b]\to[0,+\infty)$，使得 $K\in L^{1}([a,b])$，并且对所有 $(t,y)\in[a,b]\times\mathbb{R}^{d}$，
+		\[
+		\|g(t,y)\|\le K(t)\bigl(1+\|y\|\bigr);
+		\]
+		\item[(G4)] 对任意紧集 $U\subset\mathbb{R}^{d}$，存在 $L_U:[a,b]\to\mathbb{R}^{d}$，
+		使得 $L_U\in L^{1}([a,b])$，并且对所有 $t\in[a,b]$、$x,y\in U$，
+		\begin{equation}\label{tag7_2}
+			\|g(t,x)-g(t,y)\|\le L_U(t)\|x-y\|.
+		\end{equation}
+	\end{itemize}
+\end{lemma}
+
+则 \eqref{tag7_1} 存在唯一的绝对连续解 $z:[a,b]\to\mathbb{R}^{d}$，并且
+\begin{equation}\label{tag7_3}
+	\sup_{t\in[a,b]}\|z(t)\|
+	\le \bigl(\|\xi\|+\|K\|_{L^{1}([a,b])}\bigr)\exp\!\bigl(\|K\|_{L^{1}([a,b])}\bigr).
+\end{equation}
+
+此外，若对某个 $p\in(1,+\infty)$ 有 $K\in L^{p}([a,b])$，则对所有 $t,s\in[a,b]$，
+\begin{equation}\label{tag7_4}
+	\|z(t)-z(s)\|
+	\le \bar{K}\,|t-s|^{1-\frac{1}{p}},
+\end{equation}
+其中
+\[
+\bar{K}
+=
+\|K\|_{L^{p}([a,b])}\Bigl(1+\bigl(\|\xi\|+\|K\|_{L^{1}([a,b])}\bigr)\exp\!\bigl(\|K\|_{L^{1}([a,b])}\bigr)\Bigr).
+\]
+
+\noindent\textbf{证明.}
+由 (G1)、(G2)、(G3) 并将文献[1]第 2.12 定理（第 252 页）应用于集合值映射
+$F(t,x)=\{g(t,x)\}$，可知 \eqref{tag7_1} 至少存在一个绝对连续解。
+此外，任意解 $z$ 都满足对所有 $t\in[a,b]$，
+\begin{equation}\label{tag7_5}
+	\|z(t)\|
+	\le
+	\|\xi\|+\int_{a}^{t}\|g(s,z(s))\|\,\mathrm{d}s
+	\le
+	\|\xi\|+\|K\|_{L^{1}([a,b])}+\int_{a}^{t}K(s)\|z(s)\|\,\mathrm{d}s,
+\end{equation}
+应用 Gr\"onwall 引理（见[18]第 22 页）即可得到估计 \eqref{tag7_3}。
+
+考虑集合
+\begin{equation}\label{tag7_6}
+	B_0=
+	\left\{
+	y\in\mathbb{R}^{d}:\ 
+	\|y\|\le \bigl(\|\xi\|+\|K\|_{L^{1}([a,b])}\bigr)\exp\!\bigl(\|K\|_{L^{1}([a,b])}\bigr)
+	\right\},
+\end{equation}
+它是 $\mathbb{R}^{d}$ 的一个紧子集。设 $z$ 与 $\tilde{z}$ 是 \eqref{tag7_1} 的两个解。
+由上述讨论可知对所有 $t\in[a,b]$，都有 $z(t),\tilde{z}(t)\in B_0$。
+因此，将 (G4) 应用于 $U:=B_0$，可知存在非负函数 $L_U\in L^{1}([a,b])$，使得对所有 $t\in[a,b]$，
+\begin{equation}\label{tag7_7}
+	\|z(t)-\tilde{z}(t)\|
+	\le \int_{a}^{t}\|g(s,z(s))-g(s,\tilde{z}(s))\|\,\mathrm{d}s
+	\le \int_{a}^{t}L_U(s)\,\|z(s)-\tilde{z}(s)\|\,\mathrm{d}s.
+\end{equation}
+由此并再次应用 Gr\"onwall 引理（见[18]第 22 页），得到对所有 $t\in[a,b]$ 有 $z(t)=\tilde{z}(t)$，从而唯一性成立。
+
+最后，对任意 $s,t\in[a,b]$，由 H\"older 不等式得到
+\begin{equation}\label{tag7_8}
+	\|z(t)-z(s)\|
+	\le
+	\left(1+\sup_{a\le r\le b}\|z(r)\|\right)
+	\int_{\min\{t,s\}}^{\max\{t,s\}} K(u)\,\mathrm{d}u,
+\end{equation}
+并且
+\begin{equation}\label{tag7_9}
+	\|z(t)-z(s)\|
+	\le
+	\left(1+\sup_{a\le r\le b}\|z(r)\|\right)\|K\|_{L^{p}([a,b])}\,|t-s|^{1-\frac{1}{p}}.
+\end{equation}
+由 \eqref{tag7_9} 与 \eqref{tag7_3} 即得 \eqref{tag7_4}。\hfill$\Box$
+
+\begin{remark}
+	\textbf{注 7.2}\;
+	对于熟悉随机微分方程的读者，我们指出：在假设 (G1)--(G4) 下，
+	\eqref{tag7_1} 解的存在性与唯一性也可由文献[17]中的命题 3.28（第 187 页）推出。
+\end{remark}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

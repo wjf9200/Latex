@@ -1,0 +1,1052 @@
+% !TEX TS-program = xelatex
+% !TEX encoding = UTF-8 Unicode
+
+% \documentclass[AutoFakeBold]{LZUThesis}
+\documentclass[AutoFakeBold]{LZUThesis}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{graphicx}
+%\usepackage{showframe} %生成边框
+%\usepackage{subfigure}
+\usepackage{subcaption} %插入子图
+
+
+
+\begin{document}
+
+
+%=====%
+%
+%封皮页填写内容
+%
+%=====%
+
+% 标题样式 使用 \title{{}}; 使用时必须保证至少两个外侧括号
+%  如： 短标题 \title{{第一行}},  
+% 	      长标题 \title{{第一行}{第二行}}
+%             超长标题\tiitle{{第一行}{...}{第N行}}
+
+\title{{随机龙格-库塔方法求解一类非定常时滞微分积分方程}}
+
+
+
+% 标题样式 使用 \entitle{{}}; 使用时必须保证至少两个外侧括号
+%  如： 短标题 \entitle{{First row}},  
+% 	      长标题 \entitle{{First row}{ Second row}}
+%             超长标题\entitle{{First row}{...}{ Next N row}}
+% 注意：  英文标题多行时 需要在开头加个空格 防止摘要标题处英语单词粘连。
+\entitle{{Studies in Analytic }}
+
+\author{吴建锋}
+\major{数学与应用数学（师范）}
+\advisor{蒋宜蓉}
+\college{数学科学学院}
+\grade{2022数学与应用数学（师范）01班}
+\studentnumber{202213141001818}
+\titleone{随机龙格-库塔方法求解一类非定常}
+\titletwo{时滞微分积分方程}
+\professionaltitle{副教授}
+
+\maketitle
+
+%==============================%
+% ↓ ↓ ↓ 诚信说明页 授权说明书
+%==============================%
+
+% 1. 可以调整签字的宽度，现在是40
+% 2. 去掉raisebox的相关注释(注意上下大括号对应)，可以改变-5那个数字调整签名和横线的上下位置
+
+% 你的签名，signature.pdf 改为你的签名文件名，
+\mysignature{
+	% \raisebox{-5pt}{
+		\includegraphics[width=60pt]{我的签名.jpg}
+		% }
+}
+%% 你手写的日期，signature.pdf 改为你的手写的日期文件名
+\mytime{
+	% \raisebox{-5pt}{
+		\includegraphics[width=90pt]{我的日期.jpg}
+		% }
+}
+% 老师的手写签名，signature.pdf 改为老师的手写签名文件名
+%\supervisorsignature{
+%	% \raisebox{-5pt}{
+%		\includegraphics[width=40pt]{signature.pdf}
+%		% }
+%}
+% 老师手写的时间，signature.pdf 改为老师的手写的日期文件名
+%\teachertime{
+%	% \raisebox{-5pSt}{
+%		\includegraphics[width=40pt]{signature.pdf}
+%		% }
+%}
+% 老师手写的成绩
+%\recommendedgrade{
+%	% \raisebox{-5pt}{
+%		\includegraphics[width=40pt]{signature.pdf}
+%		% }
+%}
+
+
+
+%==============================%
+% ↑ ↑ ↑ 诚信说明页 授权说明书
+%==============================%
+%\makestatement
+
+%=====%
+%论文（设计）成绩：注意2007的模板要求，成绩页在最后，2021要求成绩页在摘要前面
+%=====%
+
+% 下面这些注释掉可以去掉成绩、评语什么的
+%\supervisorcomment{导师评价你人很好}
+%
+%\committeecomment{优秀}
+%%
+%\finalgrade{100}
+%% 上面这些注释掉可以去掉成绩、评语什么的
+%
+%
+
+%\clearpage
+%\pagestyle{empty} % 强制目录页不显示页码
+\tableofcontents
+\thispagestyle{empty} % 额外保险
+
+%\tableofcontents
+
+
+\frontmatter
+%中文摘要
+\ZhAbstract{在本文中，我们研究了具有右侧函数 $f = f(t, x, z)$ 的延迟微分方程（DDEs）解的存在性、唯一性和近似性，这些函数对 $x$ 是利普希茨连续的，但对 $(t, z)$ 仅是霍尔德连续的。我们给出了延迟微分方程的随机二阶龙格-库塔方法的构造，并研究了其在 $L^p(\Omega)$-范数下的上误差界，其中 $p \in [2, +\infty)$。最后，我们报告了数值实验的结果。}{函数序列，一致收敛，Python编程}
+
+
+%英文摘要
+\EnAbstract{In this paper we investigate the existence, uniqueness and approximation of solutions of delay differential equations (DDEs) with the right-hand side functions $f=f(t,x,z)$ that are Lipschitz continuous with respect to $x$ but only H\"older continuous with respect to $(t,z)$. We give a construction of the  randomized two-stage Runge-Kutta scheme for DDEs and investigate its upper error bound in the $L^p(\Omega)$-norm for $p\in [2,+\infty)$. Finally, we report on results of numerical experiments.}
+{analytical philosophy; Chinese philosophers; philosophical analysis;
+    dialogue in philosophy.
+}
+
+%生成目录
+%\tableofcontents
+% 下面这个包含图表目录
+%\customcontent
+
+
+% % 部分同学需要专业术语注释表，* 表示不加入目录
+% \chapter*{专业术语注释表}
+% \begin{longtable}{lll}
+%   \caption*{缩略词说明}\\
+%   SS & Spread Spectrum & 扩展频谱 \\
+%   PAPR & Peak to Average Power Ratio & 峰均比\\
+%   DCSK & Differential Chaos Shift Keying &差分混移位键控\\
+%   dasd & fdhfudw eqwrqw fasfasfs fewev wqfwefew &\tabincell{l}{太长了\\换行一下}\\
+% \end{longtable}
+
+
+%文章主体
+\mainmatter
+
+\chapter{\texorpdfstring{引 \quad 言}{引言}}
+
+% ！学校要求的规范，绪论是单独的，不是第一章，但是老师们都是让作为第一章，这里我把它放在了论文里，如果你要让在外面，只需要把上面的 \mainmatter 这一句话放在“绪论内容后面，正文第一章前面”即可，也就是 \chapter{latex部分用法简介} 这一句话上面
+
+我们处理以下延迟微分方程（DDEs）解的近似问题。
+{
+	\begin{equation}
+		\label{eq:DiscDDE2}
+		\begin{cases}
+			x'(t)=f(t, x(t),x(t-\tau)), & t\in [0,(n+1)\tau], \\
+			x(t)=\varphi(t), & t\in[-\tau,0),
+		\end{cases}
+\end{equation}}
+
+我们处理具有常数时间滞后 $\tau \in (0, +\infty)$、固定时间区间 $n \in \mathbb{N}$、右侧函数 $f: [0, (n+1)\tau] \times \mathbb{R}^d \times \mathbb{R}^d \to \mathbb{R}^d$ 以及初值函数 $\varphi(t): [-\tau, 0) \to \mathbb{R}^d$ 的延迟微分方程（DDEs）。
+
+我们假设函数 $f = f(t, x, z)$ 关于 $t$ 可积，并且关于 $(x, z)$ 至少是连续的。
+% 因此，我们考虑对 $f$ 的 Carath\'eodory 类型条件。
+
+基于 \cite{difonzo2024existence} 中提出的概念，本文的目标是引入一种专门针对时间不规则延迟微分方程的随机龙格-库塔方法。这种新方法与现有方法有所不同，包括文献中分析的那些方法。
+
+研究这些延迟微分方程（DDEs）的动机是多方面的。其中一个方面源自于建模具有记忆效应的开关系统的需求，正如 \cite{hale1977theory} 和 \cite{Hale1993IntroductionTF} 中所阐述的那样。另一个方面则根植于实际工程应用，例如 \cite{CZPMPP} 和 \cite{Eng_DDEs_1} 中的讨论。举例来说，在金属材料的相变过程中，由于对加工条件变化的响应存在时间延迟，DDE 就变得至关重要。
+
+此外，还从涉及粗路径的延迟微分方程中汲取灵感，其形式如：
+\begin{equation}\label{eq:DiscDDE21}
+	\begin{cases}
+		\mathrm{d} U(t)=a(U(t),U(t-\tau))+\mathrm{d} Z(t), & t\in [0,(n+1)\tau], \\
+		U(t)=U_{0}, & t\in[-\tau,0),
+	\end{cases}
+\end{equation}
+
+
+这里，$Z$ 表示一个可积的扰动，可能具有随机性质，其路径可能表现出不连续性。因此，如果 $x(t) = U(t) - Z(t)$，它满足（可能是随机的）延迟微分方程 \eqref{eq:DiscDDE2}，其中 $f(t, x, z) = a(x + Z(t), z + Z(t - \tau))$，并且假设 $Z(t) = 0$ 对于 $t \in [-\tau, 0]$，则 $x(t) = U_0$。在这种情况下，函数 $f$ 从 $Z$ 继承了其关于变量 $t$ 的低光滑性。值得注意的是，方程 \eqref{eq:DiscDDE21} 是讨论粗路径的常微分方程（ODE）的一种广义形式，如 \cite{RKYW2017} 中所述。
+
+当对右侧函数施加经典假设，例如 $f = f(t, x, z)$ 对所有变量 $t, x, z$ 都是 $C^r$-正则时，确定性算法的误差已在 \cite{bellen1} 中有所记载。此外，在 \cite{CZPMPP} 中，已探讨了在非标准假设下（如单边利普希茨条件和局部霍尔德连续性）对某些非线性延迟微分方程的欧拉法误差。然而，关于具有较低正则性的 Carath\'eodory 类型右侧函数的延迟微分方程解的近似研究，知识仍然有限。
+
+对于 Carath\'eodory 类型的常微分方程（ODE），确定性算法遇到收敛性问题，因此需要使用随机算法。在这种背景下，我们提出了一种针对形式为 \eqref{eq:DiscDDE2} 的延迟微分方程的随机龙格-库塔方法版本。
+
+在现有文献中，有几项相关的贡献值得注意。 \cite{Eulalia2001} 提供了关于延迟微分方程的多步龙格-库塔方法的分析，而 \cite{Kuehn2004} 提供了关于延迟微分方程数值方法的全面见解。 \cite{Brunner2012} 引入了一种通用的隐式-显式龙格-库塔积分器用于延迟微分方程，\cite{Song2015} 提出了一个新的显式二阶龙格-库塔方法用于具有常数延迟的延迟微分方程。上述工作为延迟微分方程数值方法的理解提供了宝贵的视角。
+
+尽管文献中已广泛探讨了常微分方程的随机算法（参见 \cite{bochacik2}，\cite{BGMP2021}，\cite{daun1}，\cite{hein_milla1}，\cite{jen_neuen1}，\cite{BK2006}，\cite{RKYW2017} 等），但据我们所知，本文在为 Carath\'eodory 类型的延迟微分方程定义随机龙格-库塔方法并严格研究其误差方面，做出了开创性的努力。
+
+本文的结构如下：第二部分介绍了基本概念、定义，并提供了随机二阶龙格-库塔方法的详细构造和输出。第三部分专门讨论了在第二部分假设下 CDDE 解的性质。第四部分包含了对 CDDEs 随机 R-K 方法的详细误差分析。最后，第五部分报告了 Python 实现的细节以及广泛的数值实验结果。
+
+
+\chapter{预备知识}
+我们用 $|\cdot|$ 表示 $\mathbb{R}^d$ 中的欧几里得范数。我们考虑一个完整的概率空间 $(\Omega, \Sigma, \mathbb{P})$。对于随机变量 $X: \Omega \to \mathbb{R}$，我们记 $\|X\|_p = (\mathbb{E}|X|^p)^{1/p}$，其中 $p \in [2, +\infty)$。
+
+我们固定 {\it 时间区间参数} $n \in \mathbb{N}$。对于右侧函数 $f$ 和初值函数 $\varphi(t)$，我们施加以下假设：
+\begin{enumerate}[label=\textbf{(A\arabic*)},ref=(A\arabic*)]
+	\item\label{ass:A1} 对于所有 $ t \in [0, (n+1)\tau] $，有 $ f(t,\cdot,\cdot) \in C(\mathbb{R}^d \times \mathbb{R}^d; \mathbb{R}^d) $，并且对于 $ t \in [-\tau, 0] $，有 $ \varphi \in C([-\tau, 0); \mathbb{R}^d) $。
+	\item\label{ass:A2} 对于所有 $ (x, z) \in \mathbb{R}^d \times \mathbb{R}^d $，$ f(\cdot, x, z) $ 是 Borel 可测的。
+	\item\label{ass:A3} 存在 $ K \in (0, \infty) $，使得对于所有 $ t \in [0, (n+1)\tau] $，$ x, z \in \mathbb{R}^d $，都有
+	\begin{equation}
+		\label{assumpt_a3}
+		|f(t,x,z)| \leq K (1 + |x|)(1 + |z|),
+	\end{equation}
+	\item\label{ass:A4} 存在 $ L \in (0, \infty) $，使得对于所有 $ t \in [0, (n+1)\tau] $，$ x_1, x_2, z \in \mathbb{R}^d $，都有
+	\begin{equation}
+		\label{assumpt_a4}
+		|f(t, x_1, z) - f(t, x_2, z)| \leq L (1 + |z|) |x_1 - x_2|.
+	\end{equation}
+\end{enumerate}
+在第3节中，在假设 \ref{ass:A1}-\ref{ass:A4} 下，我们研究了方程 \eqref{eq:DiscDDE2} 解的存在性和唯一性。接下来，在第4节中，我们研究了在稍微强一些的假设下，{\it 随机二阶龙格-库塔方法} 的误差。具体来说，我们对函数 $ f = (t, x, z) $ 施加了关于 $(t, z)$ 的霍尔德连续性假设。
+
+{随机二阶龙格-库塔方法的定义如下。} 记 $(\gamma_k^j)_{j \in \mathbb{N}_0, k \in \mathbb{N}}$ 为来自 $\mathcal{U}(0,1)$ 的独立同分布随机变量，$ N \in \mathbb{N} $，步长 $ h = \tau / N $，时间点 $ t_k^j = j \tau + k h $，以及 $ \theta_{k+1}^j = t_k^j + h \gamma_{k+1}^j $，对于 $ k = 0, 1, \ldots, N $，$ j = -1, 0, 1, \ldots, n $。此外，令 $ h_{k+1}^j := h \gamma_{k+1}^j $，并定义 $ y_k^{-1} = \varphi(t_k^{-1}) $。
+
+对于 $ j = 0 $，定义如下：
+\begin{align}\label{eqn:rrk_0}
+	\begin{split}
+		&y_0^0 = y_N^{-1}, \\
+		&\tilde y_{k+1}^{-1,0} = \varphi(t_k^{-1} + h_{k+1}^0), \\
+		&\tilde y_{k+1}^0 = y_k^0 + h_{k+1}^0 \cdot f(t_k^0, y_k^0, y_k^{-1}), \\
+		&y_{k+1}^0 = y_k^0 + h \cdot f(\theta_{k+1}^0, \tilde y_{k+1}^0, \tilde y_{k+1}^{-1,0}).
+	\end{split}
+\end{align}
+
+对于 $ j \geq 1 $，定义如下：
+\begin{align}\label{eqn:rrk_j}
+	\begin{split}
+		&y_0^j = y_N^{j-1}, \\
+		&\tilde y_{k+1}^{j-1,j} = y_k^{j-1} + h_{k+1}^j \cdot f(t_k^{j-1}, y_k^{j-1}, y_k^{j-2}), \\
+		&\tilde y_{k+1}^j = y_k^j + h_{k+1}^j \cdot f(t_k^j, y_k^j, y_k^{j-1}), \\
+		&y_{k+1}^j = y_k^j + h \cdot f(\theta_{k+1}^j, \tilde y_{k+1}^j, \tilde y_{k+1}^{j-1,j}).
+	\end{split}
+\end{align}
+
+注意，对于 $ j = 1 $，第二行的延迟项 $ y^{j-2}_k $ 在 \eqref{eqn:rrk_j} 中恰好是初始条件 $ \varphi(t^{-1}_k) $ 的评估。
+我们将 $ \tilde y_{k+1}^{j-1,j} $ 和 $ \tilde y_{k+1}^{j} $ 分别称为 \textit{中间延迟项} 和 \textit{中间项}。这里的一个关键部分是中间延迟项 $ \tilde y_{k+1}^{j-1,j} $：我们不会回收从前一个 $ \tau $-区间 $ [(j-1)\tau, j\tau] $ 计算得出的中间项 $ \tilde y_{k+1}^{j-1} $，来替代 $ \tilde y_{k+1}^{j-1,j} $ 以简化计算，因为 $ \tilde y_{k+1}^{j-1} $ 是基于 $ \gamma^{j-1}_{k+1} $ 生成的，这是一个与 $ \gamma^{j}_{k+1} $ 不同的随机资源。
+
+{很容易看出，每个随机向量 $ y_k^j $，其中 $ j=0,1,\ldots,n $，$ k=0,1,\ldots,N $，是关于由以下一系列独立随机变量生成的 $ \sigma $-场可测的：
+	\begin{equation}
+		\label{sig_field1}
+		\Bigl\{\theta_1^0, \ldots, \theta_N^0, \ldots, \theta_1^{j-1}, \ldots, \theta_N^{j-1}, \theta_1^j, \ldots, \theta_k^j\Bigr\}.
+	\end{equation}
+	
+	由于时间区间参数 $ n $ 是固定的，随机二阶龙格-库塔方法使用 $ O(N) $ 次对 $ f $ 的评估（在 $ O $ 符号中，常数只依赖于 $ n $，而不依赖于 $ N $）。}
+
+{为了帮助读者更好地理解随机 RK 方法，我们展示了图 \ref{fig:RRKj0} 和图 \ref{fig:RRKj1}。图 \ref{fig:RRKj0} 描述了当 $ j = 0 $ 时的情形，而图 \ref{fig:RRKj1} 展示了 $ j \geq 1 $ 的情况，具体以 $ j = 1 $ 为例。在这些图中，使用不同的标记来表示不同的含义：虚线表示赋值；黑色实线和实心圆表示计算方法；彩色实心圆表示在时间 $ t $ 时不同项的值；黑色点表示时间 $ t $ 的值。为了清晰起见，文本的颜色与它们所代表的项的颜色相匹配。结构上，图表垂直分为两个主要部分，上部分包含所有计算，排除生成 $ y_{i+1}^j $ 的过程；下部分专门说明生成 $ y_{i+1}^j $ 所涉及的操作。
+	
+	在这两张图中，对于任何 $ i \in [0, 1, \ldots, N-1] $，我们希望计算在时间点 $ t_{i+1}^j $ 时的 $ y_{i+1}^j $ 的值。我们假设在 $ t_{i+1}^j $ 之前的所有时间点的 $ y_i^j $ 值已经知道。利用这些已知值，我们可以使用公式 \eqref{eqn:rrk_0}（如果 $ j = 0 $）或公式 \eqref{eqn:rrk_j}（如果 $ j \geq 1 $）来计算在时间点 $ t_{i+1}^j $ 时 $ y_{i+1}^j $ 的值。}
+
+\begin{figure}[h]
+	\centering
+	\begin{subfigure}{0.95\textwidth}
+		\includegraphics[width=\textwidth]{RRKj0.png} 
+		\caption{Scenario for $j=0$}
+		\label{fig:RRKj0}
+	\end{subfigure}
+	
+	\vspace{1cm}
+	
+	\begin{subfigure}{0.95\textwidth}
+		\includegraphics[width=\textwidth]{RRKj1.png} 
+		\caption{Scenario for $j>0$ with $j=1$ exemplified}
+		\label{fig:RRKj1}
+	\end{subfigure}
+	
+	\caption{Visual representation of Randomized RK method for different $j$.}
+	\label{fig:combined}
+\end{figure}
+
+
+
+
+\section{Carathéodory型延迟微分方程解的性质}
+
+在这一节中，我们研究了在假设 \ref{ass:A1}-\ref{ass:A4} 下，方程 \eqref{eq:DiscDDE2} 解的存在性和唯一性。
+
+接下来，我们使用以下等效表示来表示方程 \eqref{eq:DiscDDE2} 的解，这在证明其性质和估计随机RK算法的误差时非常方便。对于 $ j=0,1,\ldots,n $ 和 $ t \in [0,\tau] $，有：
+\begin{equation}
+	x'(t+j\tau) = f(t+j\tau, x(t+j\tau), x(t+(j-1)\tau)).
+\end{equation}
+
+因此，我们取 {$\phi_{-1}(t):=\varphi(t-\tau)$}，$\phi_j(t):= x(t+j\tau)$，对于 $ j=0,1,\ldots,n $，我们考虑以下初值问题的序列：
+\begin{equation}
+	\label{eqODE_j0}
+	\begin{cases}
+		\phi_j'(t) = g_j(t, \phi_j(t)), & t \in [0, \tau], \\
+		\phi_j(0) = \phi_{j-1}(\tau), 
+	\end{cases}
+\end{equation}
+其中 $ g_j(t, x) = f(t+j\tau, x, \phi_{j-1}(t)) $，对于 $ (t, x) \in [0, \tau] \times \mathbb{R}^d $。那么，方程 \eqref{eq:DiscDDE2} 的解可以写为：
+\begin{equation}
+	x(t) = \sum_{j=-1}^n \phi_j(t-j\tau) \cdot \mathbf{1}_{[j\tau, (j+1)\tau]}(t), \quad t \in [-\tau, (n+1)\tau].
+\end{equation}
+我们证明了以下关于延迟微分方程 \eqref{eq:DiscDDE2} 解的存在性、唯一性和霍尔德连续性的结果。我们将在下一节中使用此定理来证明随机RK算法的误差估计。
+
+\begin{theorem}
+	\label{sol_dde_prop_1}
+	设 $ n \in \mathbb{N} \cup \{0\} $，$ \tau \in (0, +\infty) $，$ x_0 \in \mathbb{R}^d $，且 $ f $，{$\varphi$} 满足假设 \ref{ass:A1}-\ref{ass:A4}。则存在唯一的绝对连续解 $ x = x(x_0, f) $，满足对于 $ j = 0, 1, \ldots, n $，有：
+	\begin{equation}
+		\label{upper_est_Kj}
+		\sup_{0 \leq t \leq \tau} |\phi_j(t)| \leq K_j
+	\end{equation}
+	
+	其中 {$K_{-1}:= \max_{t \in [-\tau, 0]} |\varphi(t)|$}，并且
+	\begin{equation}
+		\label{def_K_j}
+		K_j = (1 + K_{j-1})(1 + K\tau) \cdot \exp\left((1 + K_{j-1}) K\tau \right).
+	\end{equation}
+	
+	那么，对于所有 $ j = 0, 1, \ldots, n $，$ t, s \in [0, \tau] $，有：
+	\begin{equation}
+		\label{phi_j_Lipschitz}
+		|\phi_j(t) - \phi_j(s)| \leq (1 + K_{j-1})(1 + K_j) K |t - s|.
+	\end{equation}
+\end{theorem}
+
+{此定理的证明遵循了 \cite{difonzo2024existence} 中的定理 3.1。然而，由于初始条件和假设的不同，证明和结论中存在一些微妙的变化。具体来说，区别如下：}
+
+\begin{enumerate}
+	\item \cite{difonzo2024existence} 考虑了常数初始条件的情况，即 $ \varphi(t) = x_0 $ 对于 $ t \in [-\tau, 0] $，而在我们的延迟微分方程中，采用了一个一般的初始条件 $ \varphi(t) $，允许初始条件随时间变化。
+	
+	\item 与 \cite[假设 A3 和 A4]{difonzo2024existence} 相比，我们对 $ f $ 施加了更强的假设 \ref{ass:A3} 和 \ref{ass:A4}，使得线性增长系数和 Lipschitz 条件是时间不变的。
+\end{enumerate}
+
+\begin{remark}
+	上述（2）中提到的变化导致了辅助常微分方程 \eqref{eqODE_j0} 的更强正则性：\cite[引理 7.1]{difonzo2024existence} 声明真解是霍尔德连续的，而在我们的假设下，精确解是 Lipschitz 连续的，如 \eqref{phi_j_Lipschitz} 所示。
+\end{remark}
+
+\begin{proof}
+	按照 \cite{difonzo2024existence} 中定理 3.1 的证明方法，我们通过归纳法来进行证明。首先考虑 $ j=0 $ 的情况，并考虑以下初值问题：
+	
+	\begin{equation}
+		\label{eqODE_0}
+		\begin{cases}
+			\phi_0'(t) = g_0(t, \phi_0(t)), & t \in [0, \tau], \\
+			\phi_0(0) = \varphi(0),
+		\end{cases}
+	\end{equation}
+	
+	其中 $ g_0(t, x) = f(t, x, \phi_{-1}(t)) = f(t, x, x_0) $。显然，对于所有 $ t \in [0, \tau] $，函数 $ g_0(t, \cdot) $ 是连续的，并且对于所有 $ x \in \mathbb{R}^d $，函数 $ g_0(\cdot, x) $ 是 Borell 可测的。 {此外，由于 \eqref{assumpt_a3}，我们有 
+		$${|g_0(t,x)| \leq K(1+|\varphi(t-\tau)|)(1+|x|) \leq K(1+K_{-1})(1+|x|)}$$
+		对于所有 $ (t,x) \in [0, \tau] \times \mathbb{R}^d $，并且根据 \eqref{assumpt_a4}，存在 $ L \in (0, \infty) $，使得对于所有 $ t \in [0, \tau] $，$ x, y \in \mathbb{R}^d $，我们有：}
+	\begin{equation}
+		{|g_0(t,x)-g_0(t,y)| \leq L (1+|\varphi(t-\tau)|) |x-y| \leq L(1+K_{-1})|x-y|.}
+	\end{equation}
+	因此，根据引理 \ref{lem_ode_1}，我们知道方程 \eqref{eqODE_0}存在唯一的绝对连续解 $\phi_0: [0, \tau] \to \mathbb{R}^d$，并且满足 \eqref{upper_est_Kj}，其中 $ j=0 $。 {此外，依据引理 \ref{lem_ode_1}，我们得到 $\phi_0$ 满足 \eqref{phi_j_Lipschitz}，其中 $ j=0 $。}
+	
+	对于从 $ j $ 到 $ j+1 $ 的归纳步骤，我们可以直接遵循 \cite{difonzo2024existence} 中提供的方法，因为我们的假设 \ref{ass:A3} 和 \ref{ass:A4} 比 \cite[假设 A3 和 A4]{difonzo2024existence} 更强。需要特别注意的是，\cite[方程 (3.14)]{difonzo2024existence} 将被修改为：
+	\[
+	|\phi_{j+1}(t) - \phi_{j+1}(s)| \leq (1 + K_j)(1 + K_{j+1}) K |t - s|,
+	\]
+	这是由于我们的引理 \ref{lem_ode_1} 和 \cite[Lemma 7.1]{difonzo2024existence} 之间的差异。归纳证明到此结束。
+\end{proof}
+
+\chapter{随机龙格–库塔（RK）方法的误差分析}
+在本节中，我们将对随机RK方法进行详细的误差分析。正如在第1节中所提到的，为了进行误差分析，我们对函数 $f = f(t,x,z)$ 施加了更强的条件：要求其关于 $x$ 满足全局Lipschitz条件，并且关于 $z$ 满足全局Hölder连续性条件。也就是说，我们用以下假设替代之前的 \ref{ass:A3} 和 \ref{ass:A4}。
+
+\begin{enumerate}[label=\textbf{(A3')},ref=(A3')]
+	\item\label{ass:A3'}
+	存在常数 $\bar K \in [0,+\infty)$，使得对所有 $t\in [0,(n+1)\tau]$，都有
+	\[
+	|f(t,0,0)|\leq \bar K.
+	\]
+	同时，存在常数 $L \in [0,+\infty)$，以及指数 $\alpha,\gamma\in (0,1]$，使得：
+	
+	\begin{enumerate}
+		\item 对所有 $t\in [0,(n+1)\tau]$，$x_1,x_2,z_1,z_2\in \mathbb{R}^d$，有
+		\begin{equation}\label{eqn:f_assum_xz}
+			|f(t,x_1,z_1)-f(t,x_2,z_2)|\leq L\Bigl(|x_1-x_2| + |z_1-z_2|^{\alpha}\Bigr),
+		\end{equation}
+		
+		\item 对所有 $t_1,t_2\in [0,(n+1)\tau]$，$x,z\in \mathbb{R}^d$，有
+		\begin{equation}
+			|f(t_1,x,z)-f(t_2,x,z)|\leq L(1+|x|+|z|)|t_1-t_2|^\gamma,
+		\end{equation}
+		
+		\item 对所有 $s,t\in [-\tau,0]$，初始函数 $\varphi$ 满足
+		\begin{equation}
+			|\varphi(t)-\varphi(s)|\leq L|t-s|, \quad s,t\in [-\tau,0].
+		\end{equation}
+	\end{enumerate}
+\end{enumerate}
+
+\begin{remark}
+	\label{rem_str_assum}
+	注意，假设 \ref{ass:A1}、\ref{ass:A2}、\ref{ass:A3'} 比假设 \ref{ass:A1}-\ref{ass:A4} 更强。  
+	为说明这一点，注意到如果 $f$ 满足 \ref{ass:A1}、\ref{ass:A2}、\ref{ass:A3'}，  
+	那么对所有 $t\in [0,(n+1)\tau]$ 以及 $x,x_1,x_2,z\in\mathbb{R}^d$，有：
+	{
+		\begin{equation}
+			|f(t,x,z)|\leq (\bar  K+L)(1+|x|)(1+|z|),
+		\end{equation}
+		\begin{equation}
+			|f(t,x_1,z)-f(t,x_2,z)|\leq L|x_1-x_2|,
+		\end{equation}
+		
+		并且
+		\begin{equation}\label{eqn:f_fulldiff}
+			|f(t_1,x_1,z_1)-f(t_2,x_2,z_2)|\leq L\big( (1+|x|+|z|)|t_1-t_2|^\gamma+|x_1-x_2|+|z_1-z_2|^{\alpha}\big),
+	\end{equation}}
+	因为对任意 $x,z\in\mathbb{R}^d$，都有 $1+|x|+|z|\leq (1+|x|)(1+|z|)$ 且 $|z|^{\alpha}\leq 1+|z|$。  
+	因此，假设 \ref{ass:A1}-\ref{ass:A4} 在 $K=\bar K+L < \infty$ 时得到满足，  
+	并且在假设 \ref{ass:A1}、\ref{ass:A2}、\ref{ass:A3'} 下，定理 \ref{sol_dde_prop_1} 的结论成立。
+	{\color{cyan}
+	}
+\end{remark}
+
+\begin{lemma}\label{lem:gjholder}
+	函数 $[0,\tau]\ni t\mapsto g_{j}(t,\phi_{j}(t))$ 在每个 $j\in \mathbb{N}\setminus\{0\}$ 下的 $L^p([0,\tau])$ 范数是有界的，  
+	并且具有 $\min\{\gamma,\alpha\}$-Hölder 连续性。
+	
+	特别地，如果初始条件 $\varphi(t)=x_0$ 对所有 $t\in [-\tau,0]$ 成立，  
+	则 $g_0(\cdot, \phi_0(\cdot))$ 是 $\gamma$-Hölder 连续的。
+\end{lemma}
+
+\begin{proof}
+	由于函数 $[0,\tau]\ni t\mapsto g_{j}(t,\phi_{j}(t))$ 是 Borel 可测的，  
+	根据定理 \ref{sol_dde_prop_1}、式 \eqref{eqn:f_fulldiff}、\eqref{upper_est_Kj} 和 \eqref{phi_j_Lipschitz}，可得
+	\begin{equation}
+		\label{equ:supg}
+		\|g_{j}(\cdot,\phi_{j}(\cdot))\|_{L^p([0,\tau])}\leq (1+K_{j-1})(1+K_{j})K<+\infty,
+	\end{equation}
+	并且
+	\begin{align} \label{euq:diffgsandt}
+		&\left|g_j(s,\phi_j(s))-g_j(t,\phi_j(t))\right|\\
+		&\leq  L((1+|\phi_j(s)|+|\phi_{j-1}(s)|)|s-t|^\gamma+|\phi_{j}(s)-\phi_{j}(t)|+|\phi_{j-1}(s)-\phi_{j-1}(t)|^\alpha)\notag\\
+		&\leq  L((1+|K_j|+|K_{j-1}|)|s-t|^\gamma+|(1+K_{j-1})(1+K_{j}) K||t-s|\notag\\
+		&+|(1+K_{j-2})(1+K_{j-1}) K||t-s|^\alpha)\notag\\
+		&\leq {C_{g,j}}|s-t|^{\min\{\gamma,\alpha\}},
+	\end{align}
+	其中，{$C_{g,j}$} 为任意 $j\in \mathbb{N}$ 时的通用常数，对所有 $s,t\in [0,\tau]$ 均成立。
+\end{proof}
+
+本节的主要结果如下所示。
+
+\begin{theorem} 
+	\label{rate_of_conv_expl_Eul} 
+	设 $n\in \mathbb{N}\cup\{0\}$，$\tau\in (0,+\infty)$，$x_0\in \mathbb{R}^d$，并且假设函数 $f$、$\varphi$ 满足假设 \ref{ass:A1}, \ref{ass:A2}, \ref{ass:A3'}，其中 $p\in [2,+\infty)$ 且 $\alpha,\gamma\in (0,1]$。则存在常数
+	\(
+	C_{p,0},C_{p,1},\ldots,C_{p,n}\in (0,+\infty)
+	\)
+	使得对所有 $N\geq \lceil \tau\rceil$，均有：
+	
+	对 $j=0,1,\ldots,n$，
+	\begin{equation}
+		\label{error_main_rk_thm}
+		\Bigl\|\max\limits_{0\leq i\leq N}|x(t_i^j)-y_i^j|\Bigl\|_{p}\leq  C_{p,j}\, h^{\alpha^j \rho},
+	\end{equation}
+	其中
+	\(
+	\rho:=\frac{1}{2}+\min\{\gamma,\alpha\}.
+	\)
+\end{theorem}
+
+\begin{proof}
+	在证明中，我们使用如下辅助记号：令 $\delta_{k+1}^j=h(k+\gamma_{k+1}^j)$，$h_{k+1}^j=h\cdot \gamma_{k+1}^j$。则 $\delta_{k+1}^j$ 在区间 $(t_k^0,t_{k+1}^0)$ 上服从均匀分布，而 $\theta_{k+1}^j=\delta_{k+1}^j+j\tau$ 在区间 $(t_k^j,t_{k+1}^j)$ 上服从均匀分布。同时，$h_{k+1}^j$ 是一个在 $[0,h]$ 上均匀分布的随机步长。
+	
+	我们从 $j=0$ 开始，考虑初值问题 \eqref{eqODE_0}。定义如下辅助随机 Runge--Kutta（ARRK）格式：
+	\begin{align}\label{aux_rk_1}
+		\begin{split}
+			&\bar y_0^0= y^0_0=y^{-1}_N=\varphi(0),\\
+			&\bar y_{k+1}^0=\bar y_k^0+h\cdot g_0\bigl(\theta_{k+1}^0,\bar y_k^0+h_{k+1}^0\cdot g_0(t_k^0,y_k^0)\bigr), \quad k=0,1,\ldots, N-1,
+		\end{split}
+	\end{align}
+	其中 $g_0(t,x)=f(t,x,\varphi(t-\tau))$。因此，对所有 $k=0,\ldots,N$ 均有 $\bar y_k^0=y_k^0$。也就是说，ARRK 格式在 $j=0$ 时与 RRK 格式完全一致。
+	
+	由引理 \ref{lem:gjholder} 可知，$g_0$ 关于时间是 $\min\{\gamma,\alpha\}$-H\"older 连续的。此外，由假设 \ref{ass:A1}, \ref{ass:A2} 和 \ref{ass:A3'} 可得 $g_0$ 是 Borel 可测的，并且对所有 $t\in [0,\tau]$、$x,y\in\mathbb{R}^d$ 有：
+	\begin{align}
+		\begin{split}
+			|g_0(t,x)-g_0(t,y)|\leq L|x-y|.
+		\end{split}
+	\end{align}
+	
+	因此，由定理 \ref{sol_dde_prop_1}，并采用与文献 \cite{RKYW2017} 中定理 5.2 的证明类似的论证方法，可得到估计式 \eqref{error_main_rk_thm}，其中常数 $C_{p,0}$ 与 $N$ 无关。
+\end{proof}
+
+
+现在假设存在某个 $l\in\{0,1,\ldots,n-1\}$，使得存在常数 {$C_{p,l} \in (0,+\infty)$}，并且对所有 $N\geq \lceil \tau\rceil$ 都有
+\begin{equation}
+	\label{ind_assumpt_1}
+	\Bigl\|\max\limits_{0\leq i\leq N}\bigl|\phi_l(t_i^0)-y_i^l\bigr|\Bigl\|_{p}
+	\leq  C_{p,l}\, h^{\alpha^{l}\rho}.
+\end{equation}
+
+我们考虑如下初值问题：
+\begin{equation}
+	\label{eqODE_l_1}
+	\begin{cases}
+		\phi_{l+1}'(t)=g_{l+1}(t,\phi_{l+1}(t)), & t\in [0,\tau],\\[3pt]
+		\phi_{l+1}(0)=\phi_l(\tau),
+	\end{cases}
+\end{equation}
+其中 $g_{l+1}(t,x)=f\bigl(t+(l+1)\tau,\,x,\,\phi_l(t)\bigr)$。
+
+由引理 \ref{lem:gjholder} 可知，$g_{l+1}(\cdot,\phi_{l+1}(\cdot))$ 关于时间是 $\min\{\gamma,\alpha\}$-Hölder 连续的。
+
+我们将辅助随机龙格–库塔（ARRK）格式定义如下：
+\begin{align} \label{eqn:aux_arrk_l+1}
+	\begin{split}             
+		&\bar y_0^{l+1}= y^{l+1}_0=y^{l}_N,\\
+		%\label{aux_euler_11}	
+		&\bar y_{k+1}^{l+1}=\bar y_k^{l+1}+
+		h\cdot g_{l+1}\big(\delta_{k+1}^{l+1},\bar y_k^{l+1}+
+		h_{k+1}^{l+1} \cdot g_{l+1}(t^{0}_k,\bar y_k^{l+1})\big), \ k=0,1,\ldots, N-1.  
+	\end{split}
+\end{align}
+
+由定义可知，$\bar y_k^j$（其中 $j=0,1,\ldots,n$，$k=0,1,\ldots,N$）关于由
+\eqref{sig_field1} 所生成的 {$\sigma$-代数} 是可测的，$y_k^j$ 亦然。
+此外，$\bar y^{l+1}_i$ 在时间点 $t_i^0$ 处近似 $\phi_{l+1}$，尽管序列 $\{\bar y_i^{l+1}\}_{i=0,1,\ldots,N}$ 在实际计算中是不可实现的。
+我们仅使用 $\bar y^{l+1}_i$ 来估计 $y^{l+1}_i$ 的误差 \eqref{error_main_rk_thm}，因为有如下关系成立。
+
+\begin{equation}\label{error_decomp}
+	\begin{aligned}
+		\Bigl\|\max\limits_{0\leq i\leq N}|\phi_{l+1}(t_i^0)-y_i^{l+1}|\Bigl\|_{p} &\leq \Bigl\|\max\limits_{0\leq i\leq N}|\phi_{l+1}(t_i^0)-\bar y_i^{l+1}|\Bigl\|_{p} \\
+		&\quad+\Bigl\|\max\limits_{0\leq i\leq N}|\bar y_i^{l+1}-y_i^{l+1}|\Bigl\|_{p}.
+	\end{aligned}
+\end{equation}
+
+首先，我们估计项 $\displaystyle{\Bigl\|\max\limits_{0\leq i\leq N}|\bar y_i^{l+1}-y_i^{l+1}|\Bigl\|_{p}}$。
+对于 $k\in\{1,\ldots,N\}$，我们有
+\begin{align*}
+	&\bar y^{l+1}_k-y^{l+1}_k \\
+	&= \sum\limits_{j=1}^k(\bar y^{l+1}_j-\bar y^{l+1}_{j-1})-\sum\limits_{j=1}^k(y^{l+1}_j-y^{l+1}_{j-1})\\
+	&=h\sum\limits_{j=1}^k\Bigl(f\big(\theta_j^{l+1},{\bar y_{j-1}^{l+1}+h_{j}^{l+1}  f(t^{l+1}_{j-1},\bar y_{j-1}^{l+1},\phi_{l}(t^{0}_{j-1}))},\phi_{l}(\delta_{j-1}^{l+1})\big)\\
+	&\quad -f\big(\theta_j^{l+1},{y_{j-1}^{l+1}+h_{j}^{l+1}  f(t^{l+1}_{j-1}, y_{j-1}^{l+1},y_{j-1}^{l}),y_{j-1}^{l}+h_{j}^{l+1}  f(t^{l}_{j-1}, y_{j-1}^{l},y_{j-1}^{l-1})}\big)\Bigr),
+\end{align*}
+由此，并通过两次使用公式 \eqref{eqn:f_assum_xz}，可得
+\begin{align*}
+	&|\bar y^{l+1}_k-y^{l+1}_k |\\
+	&\leq h L \sum\limits_{j=1}^k \big( (1+hL)|\bar y^{l+1}_{j-1}-y^{l+1}_{j-1} |+hL|\phi_{l}(t^0_{j-1})-y_{j-1}^{l}|^\alpha\big)\\
+	&\quad +h L \sum\limits_{j=1}^k   |\phi_{l}(\delta_{j-1}^{l+1})-y^{l}_{j-1}-h_{j}^{l+1}  f(t^{l}_{j-1}, y_{j-1}^{l},y_{j-1}^{l-1}) |^{\alpha}\\
+	&\leq  h L(1+L) \sum\limits_{j=1}^k |\bar y^{l+1}_{j-1}-y^{l+1}_{j-1} |+h^2L^2\sum\limits_{j=1}^k|\phi_{l}(t_{j-1}^0)-y_{j-1}^{l}|^\alpha\\
+	&\quad +h L \sum\limits_{j=1}^k   \Big|\phi_{l}(t^0_{j-1})-y^{l}_{j-1}\\
+	&\qquad\qquad+\int_{t_{j-1}^l}^{t_{j-1}^l+h_{j}^{l+1}}\big(f(s,\phi_{l}(s-l\tau),\phi_{l-1}(s-l\tau) )-f(t^{l}_{j-1}, y_{j-1}^{l},y_{j-1}^{l-1})\big)\mathrm{d}s \Big|^{\alpha},
+\end{align*}
+其中，最后一项我们使用了初值问题 \eqref{eqODE_l_1} 的表达式。注意，对于 $\alpha \in (0,1]$，有不等式 $|a+b|^\alpha \leq |a|^\alpha + |b|^\alpha$。现在利用 \eqref{eqn:f_assum_xz}、$f$ 关于时间的正则性条件以及定理 \ref{sol_dde_prop_1}$\,$对最后一项进行估计，可以得到
+\begin{equation}\label{eqn:estimate_forj+1}
+	\begin{split}
+		&\Big|\phi_{l}(t^0_{j-1})-y^{l}_{j-1}+\int_{t_{j-1}^l}^{t_{j-1}^l+h_{j}^{l+1}}\big(f(s,\phi_{l}(s-l\tau),\phi_{l-1}(s-l\tau) )-f(t^{l}_{j-1}, y_{j-1}^{l},y_{j-1}^{l-1})\big)\mathrm{d}s \Big|^{\alpha}\\
+		&\leq |\phi_{l}(t^0_{j-1})-y^{l}_{j-1}|^\alpha+h^\alpha \big|f(t^{l}_{j-1}, \phi_{l}(t^0_{j-1}),\phi_{l-1}(t^0_{j-1}))-f(t^{l}_{j-1}, y_{j-1}^{l},y_{j-1}^{l-1})\big|^\alpha \\
+		&\quad+\Big|\int_{t_{j-1}^l}^{t_{j-1}^l+h_{j}^{l+1}}\big(f(s,\phi_{l}(s-l\tau),\phi_{l-1}(s-l\tau) )-f(t^{l}_{j-1}, \phi_{l}(t^0_{j-1}),\phi_{l-1}(t^0_{j-1})\big)\mathrm{d}s \Big|^{\alpha}\\
+		&\leq |\phi_{l}(t^0_{j-1})-y^{l}_{j-1}|^\alpha+L^\alpha h^\alpha \big( | \phi_{l}(t^0_{j-1})-y_{j-1}^{l}|^\alpha+|\phi_{l-1}(t^0_{j-1})-y_{j-1}^{l-1}|^{\alpha^2}\big)\\
+		&\quad +L^\alpha h^\alpha \big((1+K_l+K_{l-1})^\alpha h^{\gamma \alpha}+K^\alpha (1+K_{l})^\alpha(1+K_{l-1})^\alpha h^{\alpha}\\
+		&\qquad \qquad \qquad+K^{\alpha^2} (1+K_{l-1})^{\alpha^2}(1+K_{l-2})^{\alpha^2} h^{\alpha^2}\big).
+	\end{split}
+\end{equation}
+
+因此，综合以上结果，
+\begin{align*}
+	&|\bar y^{l+1}_k-y^{l+1}_k |\\
+	&\leq h L(1+L) \sum\limits_{j=1}^k |\bar y^{l+1}_{j-1}-y^{l+1}_{j-1} |+Lh(1+L^\alpha h^\alpha+Lh)\sum\limits_{j=1}^k|\phi_{l}(t^0_{j-1})-y_{j-1}^{l}|^\alpha\\
+	&\quad +L^{1+\alpha} h^{1+\alpha} \sum\limits_{j=1}^k  |\phi_{l-1}(t^0_{j-1})-y_{j-1}^{l-1}|^{\alpha^2}\\
+	&\quad+L^{1+\alpha }h^{1+\alpha}(1+K)^\alpha \Big(\prod_{m=l-2}^l (1+K_{m})^\alpha\Big)\sum\limits_{j=1}^k \big(h^{\gamma \alpha}+h^{\alpha}+h^{\alpha^2})\\
+	&\leq h L(1+L) \sum\limits_{j=1}^k \max\limits_{0\leq i\leq j-1} |\bar y^{l+1}_i-y^{l+1}_i| + L\tau (1+2L)\max\limits_{0\leq i\leq N}|\phi_{l}(t_i^0)-y_i^l|^{\alpha}\\
+	&\quad + L^{1+\alpha} \tau h^\alpha \max\limits_{0\leq i\leq N}|\phi_{l-1}(t_i^0)-y_i^{l-1}|^{\alpha^2}\\
+	&\quad+3L^{1+\alpha }\tau (1+K)^\alpha \Big(\prod_{m=l-2}^l (1+K_{m})^\alpha\Big){h^{\alpha (\min\{\gamma, \alpha\} +1)}}. 
+\end{align*}
+
+在等式两边取 $L_p$ 范数，可得
+\begin{align}\label{eqn:error2lp}
+	\begin{split}
+		&\mathbb{E}\Bigl(\max\limits_{0\leq i\leq k}|\bar y^{l+1}_i-y^{l+1}_i|^p\Bigr)\leq c_p h^p L^p\mathbb{E}\Bigl(\sum\limits_{j=1}^k \max\limits_{0\leq i\leq j-1} |\bar y^{l+1}_i-y^{l+1}_i|\Bigr)^p \\
+		&\qquad +c_p  L^p\tau^p (1+2L)^p\mathbb{E}\Bigl[\max\limits_{0\leq i\leq N}|\phi_{l}(t_i^0)-y_i^l|^{\alpha p}\Bigr] \\
+		&\qquad +c_p   L^{(1+\alpha)p} \tau^p h^{\alpha p}\mathbb{E}\Bigl[\max\limits_{0\leq i\leq N}|\phi_{l-1}(t_i^0)-y_i^{l-1}|^{\alpha^2 p}\Bigr] \\ 
+		&\qquad +c_p { 3^p} L^{(1+\alpha)p }\tau^p (1+K)^{\alpha p} \Big(\prod_{m=l-2}^l (1+K_{m})^\alpha\Big)^p {h^{\alpha (\min\{\gamma, \alpha\} +1)p}}.
+	\end{split}
+\end{align}
+由 Jensen 不等式和式 \eqref{ind_assumpt_1} 可得
+\begin{equation*}
+	\mathbb{E}\Bigl[\max\limits_{0\leq i\leq N}|\phi_{l}(t_i^0)-y_i^l|^{\alpha p}\Bigr]
+	\leq\Biggl( \mathbb{E}\Bigl[\max\limits_{0\leq i\leq N}|\phi_{l}(t_i^0)-y_i^l|^{p}\Bigr]\Biggr)^{\alpha}
+	\leq  {C_{p,l}^{\alpha p}} h^{\alpha^{l+1}\rho p},
+\end{equation*}
+并且
+\begin{equation*}
+	\mathbb{E}\Bigl[\max\limits_{0\leq i\leq N}|\phi_{l-1}(t_i^0)-y_i^{l-1}|^{\alpha^2 p}\Bigr]
+	\leq {C_{p, l-1}^{\alpha^2 p}} h^{\alpha^{l+1}\rho p}.
+\end{equation*}
+注意到通过 H\"older 不等式，对于 $k=1,2,\ldots,N$ 以及任意一组正数 $a_1,a_2,\ldots,a_k$，我们有
+\begin{equation}
+	\label{h_ineq_app}
+	h^p\Bigl (\sum\limits_{j=1}^k a_k\Bigr)^p\leq\tau^{p-1} h \sum\limits_{j=1}^k a_j^p,
+\end{equation}
+因此，有
+\begin{equation}\label{est_2}
+	h^p\mathbb{E}\Bigl[\sum\limits_{j=1}^k \max\limits_{0\leq i\leq j-1} |\bar y^{l+1}_i-y^{l+1}_i|\Bigr]^p 
+	\leq\tau^{p-1} h  \sum\limits_{j=1}^k\mathbb{E}\Bigl[ \max\limits_{0\leq i \leq j-1}|\bar y_i^{l+1}-y_i^{l+1}|^p \Bigr].
+\end{equation}
+最后，将以上所有估计代入式 \eqref{eqn:error2lp}，可得
+\begin{align}\label{eqn:error2_final2}
+	\begin{split}
+		&\mathbb{E}\Bigl(\max\limits_{0\leq i\leq k}|\bar y^{l+1}_i-y^{l+1}_i|^p\Bigr)\\
+		&\leq c_p \tau^{p-1} L^p h\sum\limits_{j=1}^k\mathbb{E}\Bigl[ \max\limits_{0\leq i \leq j-1}|\bar y_i^{l+1}-y_i^{l+1}|^p \Bigr] +{\bar C_{1,p,l+1}} h^{\alpha^{l+1}\rho p} .
+	\end{split}
+\end{align}
+其中，$\bar C_{1,p,l+1}$ 是一个通用常数，对于任意 $l\in\{0,1,\ldots,n-1\}$ 和 $p\in [2,\infty)$ 成立。\\
+
+现在，对式 \eqref{eqn:error2_final2} 应用 Gronwall 不等式，可得
+\begin{equation}
+	\mathbb{E}\Bigl(\max\limits_{0\leq i\leq k}|\bar y^{l+1}_i-y^{l+1}_i|^p\Bigr)\leq   {C_{1,p,l+1}} h^{\alpha^{l+1}\rho p}.
+	\label{est_diff_ytoybar_l+1}
+\end{equation}
+
+接下来我们建立项 $\displaystyle{\Bigl\|\max\limits_{0\leq i\leq N}|\phi_{l+1}(t_i^0)-\bar y_i^{l+1}|\Bigl\|_{p}}$ 的上界。
+对于 $k\in\{1,2,\ldots,N\}$，我们有
+\begin{align}
+	\begin{split}
+		&\phi_{l+1}(t_k^0)-\bar y^{l+1}_k\\
+		=&\phi_{l+1}(0)-\bar y_0^{l+1}+(\phi_{l+1}(t_k^0)-\phi_{l+1}(t_0^0))-(\bar y^{l+1}_k-\bar y^{l+1}_0)\\
+		=&(\phi_l(t_N^0)-y_N^l)+\sum\limits_{j=1}^k(\phi_{l+1}(t_j^0)-\phi_{l+1}(t_{j-1}^0))-\sum\limits_{j=1}^k(\bar y^{l+1}_j-\bar y^{l+1}_{j-1})\\
+		=&(\phi_l(t_N^0)-y_N^l)+\sum\limits_{j=1}^k\Bigl(\int\limits_{t_{j-1}^0}^{t_{j}^0}g_{l+1}(s,\phi_{l+1}(s))\mathrm{d} s \\
+		&~~~~~~~~~~~~~~~~~~~~~~~
+		-h\cdot g_{l+1}\big(\delta_{j}^{l+1},\bar y_{j-1}^{l+1}+
+		h_{j}^{l+1} \cdot g_{l+1}(t^{0}_{j-1},\bar y_{j-1}^{l+1})\big)\Bigr)\\
+		=&(\phi_l(t_N^0)-y_N^l)+S^k_{1,l+1}+S^k_{2,l+1}+S^k_{3,l+1},
+	\end{split}
+\end{align}
+其中
+\begin{align*}
+	S^k_{1,l+1} 
+	&:= \sum\limits_{j=1}^k \left(\int\limits_{t_{j-1}^0}^{t_{j}^0}g_{l+1}(s,\phi_{l+1}(s))\mathrm{d} s-h\cdot  g_{l+1}(\delta_j^{l+1},\phi_{l+1}(\delta_j^{l+1}))\right), \\
+	S^k_{2,l+1} 
+	&:= h\sum\limits_{j=1}^k\Bigl(g_{l+1}(\delta_j^{l+1},\phi_{l+1}(\delta_j^{l+1}))\\
+	&~~~~~~~~~~
+	-g_{l+1}(\delta_j^{l+1}, \phi_{l+1}(t^0_{j-1})+h_{j}^{l+1} g_{l+1}(t^0_{j-1},\phi_{l+1}(t^0_{j-1})))\Bigr), \\
+	S^k_{3,l+1}
+	&:= h\sum\limits_{j=1}^k\Bigl(
+	g_{l+1}(\delta_j^{l+1}, \phi_{l+1}(t^0_{j-1})+h_{j}^{l+1} g_{l+1}(t^0_{j-1},\phi_{l+1}(t^0_{j-1}))) \\
+	&~~~~~~~~~~
+	-g_{l+1}(\delta_j^{l+1},\bar y_{j-1}^{l+1}+h_{j}^{l+1} g_{l+1}(t_{j-1}^{0},\bar y_{j-1}^{l+1}))\Bigr).
+\end{align*}
+由于根据引理 \ref{lem:gjholder}，函数 $g_{l+1}(\cdot,\phi_{l+1}(\cdot))$ 是 $\min\{\gamma,\alpha\}$-H\"older 连续的，并且由 \eqref{equ:supg} 和 \eqref{euq:diffgsandt} 可得
+\begin{equation}
+	\label{est_S1}
+	\Bigl\|\max\limits_{1\leq k\leq N}|S^k_{1,l+1}|\Bigl\|_{p} \leq c_{p}\sqrt{\tau}\|g_{l+1}(\cdot,\phi_1(\cdot))\|_{C^{\min\{\gamma,\alpha\}}([0,\tau])} {h^\rho}=:
+	{C_{S_1,l+1}}
+	{h^\rho}.
+\end{equation}
+然后，利用上述不等式以及定理 \ref{sol_dde_prop_1}，我们得到
+\begin{align}
+	|S^k_{2,l+1}|&\leq Lh\sum\limits_{j=1}^k \Bigl|\phi_{l+1}(\delta_j^{l+1})-\phi_{l+1}(t_{j-1}^0) - h_{j}^{l+1} g_{l+1}(t^0_{j-1},\phi_{l+1}(t^0_{j-1}))\Bigr| \notag\\
+	&\leq Lh\sum\limits_{j=1}^k \int^{t^0_{j-1}+h_{j}^{l+1}}_{t^0_{j-1}}\Bigl|g_{l+1}(s,\phi_{l+1}(s)) - g_{l+1}(t^0_{j-1},\phi_{l+1}(t^0_{j-1}))\Bigr| \mathrm{d} s \notag\\
+	& \leq Lh\sum\limits_{j=1}^k \int^{t^0_{j-1}+h_{j}^{l+1}}_{t^0_{j-1}}\Bigl|C_{g(\cdot),{l+1}}|s-t^0_{j-1}|^{\min\{\gamma,\alpha\}}\Bigr| \mathrm{d} s \notag\\
+	& \leq C_{g(\cdot),{l+1}} Lh\sum\limits_{j=1}^k {\min\{\gamma,\alpha\}}^{-1}\cdot (h_{j}^{l+1})^{\min\{\gamma,\alpha\} + 1}\notag \\
+	& \leq C_{g(\cdot),{l+1}} {\min\{\gamma,\alpha\}}^{-1} LhN h^{\min\{\gamma,\alpha\} + 1}\notag \\
+	& {=: C_{S_{2}, l+1}} h^{\min\{\gamma,\alpha\} + 1}. 
+	\label{est_S2}
+\end{align}
+此外，对于最后一项 $S^k_{3,l+1}$，通过使用 \eqref{eqn:f_fulldiff}，我们得到
+\begin{equation}
+	\label{est_S3}
+	\begin{aligned}
+		S^k_{3,l+1} 
+		&\leq hL\sum\limits_{j=1}^k\Bigl(
+		\phi_{l+1}(t^0_{j-1})+h_{j}^{l+1} g_{l+1}(t^0_{j-1},\phi_{l+1}(t^0_{j-1}))-
+		\bar y_{j-1}^{l+1}-h_{j}^{l+1} g_{l+1}(t_{j-1}^{0},\bar y_{j-1}^{l+1})\Bigr)\\
+		&\leq h L \sum\limits_{j=1}^k\Bigl(
+		\phi_{l+1}(t^0_{j-1})-
+		\bar y_{j-1}^{l+1} + h_{j}^{l+1} L (\phi_{l+1}(t^0_{j-1}) - \bar y_{j-1}^{l+1})\Bigr)\\
+		&\leq h L \sum\limits_{j=1}^k\Bigl(
+		(h_{j}^{l+1} L +1)(\phi_{l+1}(t^0_{j-1}) - \bar y_{j-1}^{l+1})\Bigr)\\
+		%  &\leq h L  (hL +1)\cdot\sum\limits_{j=1}^k\Bigl(
+		% (\phi_{l+1}(t^0_{j-1}) - \bar y_{j-1}^{l+1})\Bigr)\notag\\
+		&\leq h L  (L +1)\sum\limits_{j=1}^k\Bigl(
+		(\phi_{l+1}(t^0_{j-1}) - \bar y_{j-1}^{l+1})\Bigr) %\text{(due to $h\in (0,1)$) }.
+	\end{aligned}
+\end{equation}
+因此，对于所有 $k\in\{1,2,\ldots,N\}$，下列不等式成立
+\begin{align}
+	\mathbb{E}\Bigl[\max\limits_{0\leq i\leq k}|\phi_{l+1}(t_i^0)-\bar y^{l+1}_i|^p\Bigr] & \leq \mathbb{E}\Bigl[
+	\max\limits_{0\leq i\leq k}|
+	(\phi_l(t_N^0)-y_N^l)+S^k_{1,l+1}+S^k_{2,l+1}+S^k_{3,l+1}
+	|^p
+	]\notag\\
+	&\leq {c_p}\Bigl(\mathbb{E}|\phi_l(t_N^0)-y_N^l|^p + \mathbb{E}\Bigl[\max\limits_{1\leq k\leq N}|S^k_{1,l+1}|^p\Bigr]+\mathbb{E}\Bigl[\max\limits_{1\leq k\leq N}|S^k_{2,l+1}|^p\Bigr]\Bigr) \notag \notag\\
+	&+c_p \mathbb{E}\Bigl[\max\limits_{1\leq k\leq N}|S^k_{3,l+1}|^p\Bigr] \notag
+	\\&\leq {c_p}\Bigl({C_{p,l}^p} h^{\alpha^l \rho p} + {C_{S_1,l+1}^{p} h^{p\rho}}+ { C_{S_2,l+1}^{p} h^{p(\min\{\gamma,\alpha\} + 1)}} \Bigr)\notag\\
+	&+{c_p} \mathbb{E}\Bigl[ (h L (L+1) \sum\limits_{j=1}^k |\phi_{l+1}(t_{j-1}^0)-\bar y^{l+1}_{j-1}|)^p \Bigr] \label{equ:S3step2label1}
+	\\&\leq {\bar C_{2,p,l+1}} h^{\alpha^l \rho p} +
+	c_p^{l+1} L^p (L+1)^p \tau^{p-1} h  \sum\limits_{j=1}^k \mathbb{E}\Bigl[|\phi_{l+1}(t_{j-1}^0)-\bar y^{l+1}_{j-1}|^p \Bigr]. \label{equ:S3step2label2},
+\end{align}
+其中，$\bar C_{2,p,l+1}$ 是一个通用常数，对于任意 $l\in\{0,1,\ldots,n-1\}$ 和 $p\in [2,\infty)$ 成立。\\
+在不等式 \eqref{equ:S3step2label1} 中，我们使用了 \eqref{ind_assumpt_1}、\eqref{est_S1}、\eqref{est_S2} 和 \eqref{est_S3}。随后，在不等式 \eqref{equ:S3step2label2} 中，通过调用 \eqref{h_ineq_app} 得到结果。\\
+
+利用 Gronwall 引理，对于所有 $k\in\{1,2,\ldots,N\}$，我们有
+\begin{align*}
+	\mathbb{E}\Bigl[\max\limits_{0\leq i\leq k}|\phi_{l+1}(t_i^0)-\bar y^{l+1}_i|^p\Bigr] 
+	& \leq {\bar C_{2,p,l+1}} h^{\alpha^l \rho p}\exp(c_p L^p (L+1)^p \tau^{p-1} h N)\\
+	& \leq {\bar C_{2,p,l+1}} h^{\alpha^l \rho p}\exp(c_p L^p (L+1)^p \tau^{p}),
+\end{align*}
+
+因此可得
+\begin{equation}
+	\label{error_phi_byk2}
+	\Bigl\|\max\limits_{0\leq i\leq N}|\phi_{l+1}(t_i^0)-\bar y_i^{l+1}|\Bigl\|_{p}\leq { C_{2,p,l+1}} h^{\alpha^l \rho}.
+\end{equation}
+
+结合 \eqref{error_decomp}、\eqref{est_diff_ytoybar_l+1} 和 \eqref{error_phi_byk2}，我们最终得到
+\begin{equation}
+	\Bigl\|\max\limits_{0\leq i\leq N}|\phi_{l+1}(t_i^0)- y_i^{l+1}|\Bigl\|_{p}\leq { C_{p,l+1}} h^{\alpha^{l+1} \rho},
+\end{equation}
+
+这完成了归纳证明的部分。最后，由于 $\phi_{l+1}(t_i^0)=\phi_{l+1}(ih)=x(ih+(l+1)\tau)=x(t_i^{l+1})$，式 \eqref{error_main_rk_thm} 的证明完成。
+
+
+
+
+\chapter{数值实验}
+\section{实现方法}
+随机化 Runge-Kutta 方法的实现并不直接。在区间 $[j\tau,(j+1)\tau]$ 内，对于 $j\geq 1$，要在时间点 $t^j_i=ih+j\tau$ 计算数值解，需要四个步骤：
+
+\textbf{步骤 (j1):} 首先模拟 $\gamma \sim \mathcal{U}(0,1)$，设定随机步长 $\gamma h\in [0,h]$，对应的随机时间点为 $t^j_{i-1}+ \gamma h \in [t^j_{i-1},t^j_i]$。
+
+\textbf{步骤 (j2):} 根据 \eqref{eqn:rrk_j} 的第二行，利用随机步长、时间网格点及前一 $\tau$ 区间的数值评估，计算中间延迟项 $\tilde y_{i}^{j-1,j}$。具体地，使用区间 $[(j-1)\tau,j\tau]$ 上的 $t^{j-1}_{i-1}$ 和 $y_{i-1}^{j-1}$，以及区间 $[(j-2)\tau,(j-1)\tau]$ 上的 $y_{i-1}^{j-2}$。
+
+\textbf{步骤 (j3):} 根据 \eqref{eqn:rrk_j} 的第三行，利用随机步长、时间网格点以及前一或当前 $\tau$ 区间的数值评估，计算中间项 $\tilde y_{i}^{j}$。具体地，使用区间 $[j\tau,(j+1)\tau]$ 上的 $t^{j}_{i-1}$ 和 $y_{i-1}^{j}$，以及区间 $[(j-1)\tau,j\tau]$ 上的 $y_{i-1}^{j-1}$。
+
+\textbf{步骤 (j4):} 根据 \eqref{eqn:rrk_j} 的最后一行，利用随机时间点、前一评估 $y_{i-1}^{j}$、中间项 $\tilde y_{i}^{j}$ 以及中间延迟项 $\tilde y_{i}^{j-1,j}$（来自步骤 (j1)–(j3)）计算 $y_{i}^{j}$。
+
+\begin{lstlisting}[caption={A sample implementation of \eqref{eqn:rrk_0} and \eqref{eqn:rrk_j} in
+		\textsc{Python}}, label=py:RandEM]
+import numpy as np
+	
+def f(t,x,z):
+	return [...]
+	
+def randEM_full(tau, initial_func, h, f,n_taus):
+	# input:    delay lag tau, the initial function over [-tau, 0],  
+	#            stepsize h, drift function f,
+	#            number of intervals of length tau n_taus
+	# output:   
+	#  one trajectory of the randomized Runge-Kutta method
+	
+	###to get numerical evaluation:
+	
+	#number of steps within one interval with length tau
+	N=int(tau/h) 
+	
+	#Initiate the solution 'matrix', where the first column 
+	#corresponds to the delay conditions over [-tau, 0] 
+	sol = np.zeros((N+ 1,n_taus+1))
+	
+	#setting the initial conditions on grid point over [-tau, 0] 
+	grid_delay = - tau + h *np.arange(0, N) 
+	sol[:,0] = np.array([initial_func(grid_delay[i])\
+	for i in range(len(grid_delay))])
+	
+	#for each interval [(j-1)*tau, j*tau]     
+	for j in range(1, n_taus+1):   
+	
+		# collect the grid points over 	[(j-1)*tau, j*tau]  
+		grid = (j-1)* tau + h *np.arange(0, N)  
+	
+			sol[0,j] = sol[-1,j-1]
+	
+			if j-1==0:
+			for i in range(1,N+1):
+	
+		# step (j1):
+		gamma=np.random.rand() 
+		rand_time=grid[i-1]+gamma*h
+		rand_h=gamma*h
+	
+	# step (j2):
+	sol_delay_inter=initial_func(rand_time-tau)
+	
+	# step (j3):
+	drift_inter=rand_h*f(grid[i-1], sol[i-1,j],\
+	initial_func(grid[i-1]-tau))
+	sol_inter = sol[i-1,j]+drift_inter 
+	
+	# step (j4):
+	drift=h*f(rand_time, sol_inter, sol_delay_inter)
+		sol[i,j] = sol[i-1,j]+drift               
+	else:         
+		for i in range(1,N+1):
+	
+		# step (j1):
+		gamma=np.random.rand() 
+		rand_time=grid[i-1]+gamma*h
+		rand_h=gamma*h
+	
+		# step (j2):
+		drift_delay=rand_h*f(grid[i-1]-tau, sol[i-1,j-1],\
+		sol[i-1,j-2])
+		sol_delay_inter = sol[i-1,j-1]+drift_delay
+	
+		# step (j3):
+		drift_inter=rand_h*f(grid[i-1], sol[i-1,j],\
+		sol[i-1,j-1])
+		sol_inter = sol[i-1,j]+drift_inter 
+	
+		# step (j4):
+		drift=h*f(rand_time, sol_inter, sol_delay_inter)
+		sol[i,j] = sol[i-1,j]+drift 
+	return sol
+\end{lstlisting}
+
+\section{示例 1} 
+我们将 \cite[Example 6.2]{kruse2017randomized} 修改如下：
+
+\begin{align}
+	\label{eqn:DDEexample1}
+	\begin{split}
+		\begin{cases}
+			\dot{u}(t) &= g(t)\cdot\big(u(t)+(1+|u(t-\tau)|)^\alpha\big), \quad t \in [0,3\tau],\\
+			u(t) &= 1, \quad t \in [-\tau, 0],
+		\end{cases}
+	\end{split}
+\end{align}
+
+其中 
+\[
+g(t):=\left[- \frac{1}{10} \,\text{sgn}\Big(\frac{1}{4} T-t\Big) - \frac{1}{5} \,\text{sgn}\Big(\frac{1}{2} T-t\Big) - \frac{7}{10} \,\text{sgn}\Big(\frac{3}{4} T-t\Big)\right],
+\] 
+且
+\begin{align}
+	\text{sgn}(t):=
+	\begin{cases}
+		-1,& \text{若 } t<0,\\
+		0,& \text{若 } t=0,\\      
+		1,& \text{若 } t>0.
+	\end{cases}
+\end{align}
+在这里，我们在 $t=\frac{1}{4} T$, $t=\frac{1}{2} T$ 和 $t=\frac{3}{4}T$ 有三个跳跃点。注意，当 $\alpha=0$ 时，我们提出的方法能够恢复 \cite[Example 6.2]{kruse2017randomized} 中展示的性能，其收敛阶大约为 $1.5$。
+
+在本例中，我们选择 $\alpha=0.5$，并考察所提出的随机化 Runge-Kutta 方法在求解此类时间不规则 DDE 时的性能。该性能进一步与 \cite{difonzo2024existence} 中提出的随机化欧拉方法进行比较，该方法已知能有效处理 Carath\'eodory 型 DDE，从收敛率、精度以及计算效率三个方面进行评价。参考解通过随机化 Runge-Kutta 方法在步长 $h_{\text{ref}}=2^{-15}$ 下计算得到。
+我们通过每个 $h=2^l$，$l=2,\ldots,7$ 进行 $1000$ 次实验，并分别记录两种方法的均方误差（MSE）以及 MSE 对应的耗时，如图 \ref{fig:f62} 所示。
+
+从图 \ref{fig:alpha0.5,f62,rrk} 和图 \ref{fig:alpha0.5,f62,re} 可以观察到，随机化 Runge-Kutta 方法在所有区间上的精度和收敛阶均表现优异。显然，由于 \eqref{eqn:rrk_j} 中额外计算了 $\tilde y_{k+1}^j$ 和 $\tilde y_{k+1}^{j-1,j}$，随机化 Runge-Kutta 方法在相同步长下的计算开销大约是随机化欧拉方法的三倍。但由于其更高的精度，对于步长小于 $2^{-3}$ 的情况，随机化 Runge-Kutta 方法表现更优。
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{rrk_alpha0.5_f62_v2.png}
+		\caption{随机化 Runge-Kutta 方法的均方误差（MSE）。}
+		\label{fig:alpha0.5,f62,rrk}
+	\end{subfigure}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{re_alpha0.5_f62_v2.png}
+		\caption{随机化 Euler 方法的均方误差（MSE）。}
+		\label{fig:alpha0.5,f62,re}
+	\end{subfigure}\\
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{time_error_alpha0.5_interval1_f62.png}
+		\caption{区间 $[\tau, 2\tau]$ 上时间成本与 MSE 的关系。}
+		\label{fig:alpha0.5,f62,time,interval1}
+	\end{subfigure} 
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{time_error_alpha0.5_interval2_f62.png}
+		\caption{区间 $[2\tau, 3\tau]$ 上时间成本与 MSE 的关系。}
+		\label{fig:alpha0.5,f62,time,interval2}
+	\end{subfigure}
+	\caption{通过随机化 Runge-Kutta 方法和随机化 Euler 方法求解 DDE \eqref{eqn:DDEexample1} 的性能比较。}
+	\label{fig:f62}
+\end{figure}
+
+
+\section{示例 2} 为了验证定理 \ref{rate_of_conv_expl_Eul} 中公式 \eqref{error_main_rk_thm}，我们测试随机化 Runge-Kutta 方法在以下 DDE 中对参数 $\alpha, \gamma\in (0,1]$ 的敏感性：
+\begin{align}
+	\label{eqn:DDEexample2}
+	\begin{split}
+		\begin{cases}
+			\dot{u}(t) &= u(t)-|u(t-\tau)|^\alpha+|t|^\gamma, \quad t \in [0,3\tau],\\
+			u(t) &= t+\tau, \quad t \in [-\tau, 0].
+		\end{cases}
+	\end{split}
+\end{align}
+
+显然，DDE \eqref{eqn:DDEexample2} 满足定理 \ref{rate_of_conv_expl_Eul} 的所有假设。我们选择以下组合：
+$$(\alpha,\gamma)\in \{(0.1,0.1), (0.1,0.5), (0.5,0.1), (0.5,0.5), (0.5,1), (1,0.5)\}.$$
+
+对于每一对参数，参考解通过随机化 Runge-Kutta 方法在步长 $h_{\text{ref}}=2^{-16}$ 下计算得到。我们通过每个 $h=2^l$, $l=5,\ldots,10$ 进行 $1000$ 次实验，并分别记录均方误差（MSE）及其负斜率，如图 \ref{fig:newexample} 和表 \ref{tab:DDEexample2} 所示。由表 \ref{tab:DDEexample2} 可见，对于每一对 $(\alpha, \gamma)$，在区间 $[j\tau, (j+1)\tau]$ 上的收敛阶始终高于理论收敛阶（$j=0,1,2$），理论收敛阶为公式 \eqref{error_main_rk_thm} 中的 $\Big(\frac{1}{2}+(\gamma \wedge \alpha)\Big)\alpha^j$。特别地，从图 \ref{fig:alpha0.1,c0.1,new}、图 \ref{fig:alpha0.5,c0.1,new} 和图 \ref{fig:alpha0.1,c0.5,new} 可以看出，尽管在区间 $[0,\tau]$ 上三个案例的收敛阶相似，但图 \ref{fig:alpha0.5,c0.1,new} 在 $[\tau,2\tau]$ 和 $[2\tau,3\tau]$ 上的收敛阶略高于另外两种情况，这是由于 $\alpha$ 较大所致。该结果与定理 \ref{rate_of_conv_expl_Eul} 相一致。
+\begin{figure}[htbp]
+	\centering
+	\begin{subfigure}{0.32\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{rrk_new_example_alpha0.1_c0.1.png}
+		\caption{$(\alpha,\gamma)=(0.1,0.1)$}
+		\label{fig:alpha0.1,c0.1,new}
+	\end{subfigure}
+	\begin{subfigure}{0.31\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{rrk_new_example_alpha0.5_c0.1.png}
+		\caption{$(\alpha,\gamma)=(0.5,0.1)$}
+		\label{fig:alpha0.5,c0.1,new}
+	\end{subfigure}
+	\begin{subfigure}{0.31\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{rrk_new_example_alpha0.1_c0.5.png}
+		\caption{$(\alpha,\gamma)=(0.1,0.5)$}
+		\label{fig:alpha0.1,c0.5,new}
+	\end{subfigure}\\
+	\begin{subfigure}{0.31\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{rrk_new_example_alpha0.5_c0.5.png}
+		\caption{$(\alpha,\gamma)=(0.5,0.5)$}
+		\label{fig:alpha0.5,c0.5,new}
+	\end{subfigure}
+	\begin{subfigure}{0.31\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{rrk_new_example_alpha0.5_c1.png}
+		\caption{$(\alpha,\gamma)=(0.5,1)$}
+		\label{fig:alpha0.5,c1,new}
+	\end{subfigure}
+	\begin{subfigure}{0.31\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{rrk_new_example_alpha1_c0.5.png}
+		\caption{$(\alpha,\gamma)=(1,0.5)$}
+		\label{fig:alpha1,c0.5,new}
+	\end{subfigure}
+	\caption{通过随机化 Runge-Kutta 方法求解 DDE \eqref{eqn:DDEexample2} 的性能表现。}
+	\label{fig:newexample}
+\end{figure}
+\begin{table}[htbp]
+	\centering
+	\caption{使用随机化 Runge-Kutta 方法求解 DDE \eqref{eqn:DDEexample2} 的性能表现：不同 $\alpha$ 和 $\gamma$ 下的负均方误差（MSE）斜率。}
+	\label{tab:DDEexample2}
+	\begin{tabular}{cccccc}
+		\toprule
+		$\alpha$ & $\gamma$ & $[0,\tau]$ & $[\tau,2\tau]$ & $[2\tau,3\tau]$ & 对应图 \\ 
+		\midrule
+		0.1 & 0.1 & 0.86 & 0.83 & 0.84 & Figure \ref{fig:alpha0.1,c0.1,new} \\
+		0.5 & 0.1 & 0.87 & 0.93 & 0.95 & Figure \ref{fig:alpha0.5,c0.1,new} \\
+		0.1 & 0.5 & 0.85 & 0.82 & 0.82 & Figure \ref{fig:alpha0.1,c0.5,new} \\
+		0.5 & 0.5 & 1.16 & 0.97 & 1.01 & Figure \ref{fig:alpha0.5,c0.5,new} \\
+		0.5 & 1 & 1.34 & 1.01 & 1.30 & Figure \ref{fig:alpha0.5,c1,new} \\
+		1 & 0.5 & 1.36 & 1.15 & 1.03 & Figure \ref{fig:alpha1,c0.5,new} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+
+
+% \input{test.tex}
+
+%论文后部
+\backmatter
+
+
+%=======%
+%引入参考文献文件
+%=======%
+%\printbib
+%\bibliographystyle{unsrt}
+\nocite{barroso2021meta,JAXK20251022002,JGSS201906003,KJFT202304032,XUSJ200703003,1014403362.nh,1998000026.nh,XUSJ200803010}
+\bibliographystyle{plain}
+\bibliography{reference}
+ %显示数据库中有的，但是正文没有引用的文献
+
+
+
+\Appendix  %%%附录
+
+
+以下是连续形式的 Gronwall 引理的证明参考 \cite[pag. 22]{PLBR}，也可参见 \cite[pag. 580]{PARRAS}。
+\begin{lemma}
+	\label{gron_cont}
+	设 $f:[t_0,T]\to [0,\infty)$ 可积，$\alpha,\beta:[t_0,T]\to\mathbb{R}$ 在 $[t_0,T]$ 上连续，且 $\beta$ 为非减函数。如果对所有 $t\in [t_0,T]$ 有
+	\begin{equation}
+		\alpha(t)\leq \beta(t)+\int\limits_{t_0}^t f(s)\alpha(s)\,ds,
+	\end{equation}
+	则有
+	\begin{equation}
+		\alpha(t)\leq \beta(t)\exp\Bigl(\int\limits_{t_0}^t f(s)\,ds\Bigr).
+	\end{equation}
+\end{lemma}
+
+我们还使用以下加权离散形式的 Gronwall 不等式，参见 \cite[Lemma 2.1]{RKYW2017}。
+\begin{lemma}\label{gron_disc}  
+	设两列非负数列 $(u_n)_{n\in\mathbb{N}}$ 和 $(w_n)_{n\in\mathbb{N}}$，对于某个 $a\in [0,\infty)$ 有
+	\begin{equation}
+		u_n\leq a+\sum\limits_{j=1}^{n-1} w_j u_j, \quad \text{对所有 } n\in\mathbb{N},
+	\end{equation}
+	则对所有 $n\in\mathbb{N}$ 也有
+	\begin{equation}
+		u_n\leq a\exp\Bigl(\sum\limits_{j=1}^{n-1} w_j\Bigr).
+	\end{equation}
+\end{lemma}
+
+以下引理涉及 Carath\'eodory 型 ODE 解的性质，参见 \cite[Theorem 2.12]{andresgorniewicz1}（也可参考 \cite[Proposition 4.2]{RKYW2017}）。
+\begin{lemma}
+	\label{lem_ode_1}
+	考虑 ODE
+	\begin{equation}
+		\label{ODE_1_Peano}
+		z'(t)=g(t,z(t)), \quad t\in [a,b], \quad z(a)=\xi,
+	\end{equation}
+	其中 $-\infty<a<b<+\infty$，$\xi\in\mathbb{R}^d$，$g:[a,b]\times \mathbb{R}^d\to \mathbb{R}^d$ 满足：
+	\begin{enumerate}[label=\textbf{(G\arabic*)},ref=(G\arabic*)]
+		\item\label{ass:G1} 对所有 $t\in [a,b]$，$g(t,\cdot):\mathbb{R}^d\to \mathbb{R}^d$ 连续，
+		\item\label{ass:G2} 对所有 $y\in \mathbb{R}^d$，$g(\cdot,y):[a,b]\to \mathbb{R}^d$ 可测，
+		\item\label{ass:G3} 存在 $K\in(0,\infty)$ 使得对所有 $t\in[a,b], y\in\mathbb{R}^d$ 有
+		\[
+		|g(t,y)|\leq K(1+|y|),
+		\]
+		\item\label{ass:G4} 存在 $L\in(0,\infty)$ 使得对所有 $t\in[a,b], x,y\in\mathbb{R}^d$ 有
+		\[
+		|g(t,x)-g(t,y)|\leq L|x-y|.
+		\]
+	\end{enumerate}
+	
+	则 \eqref{ODE_1_Peano} 存在唯一绝对连续解 $z:[a,b]\to\mathbb{R}^d$ 且满足
+	\begin{equation}
+		\label{est_sol_z}
+		\sup_{t\in[a,b]} |z(t)| \leq (|\xi| + K(b-a)) e^{K(b-a)}.
+	\end{equation}
+	此外，对所有 $t,s\in [a,b]$ 有
+	\begin{equation}
+		\label{lip_sol_z}
+		|z(t)-z(s)| \leq \bar K |t-s|, \quad 
+		\bar K = K\Bigl(1 + (|\xi| + K(b-a)) e^{K(b-a)}\Bigr).
+	\end{equation}
+\end{lemma}
+
+\begin{proof}
+	证明方法沿用 \cite[Lemma 7.1]{difonzo2024existence} 中的思路。由于我们的假设 (G3) 和 (G4) 强于 \cite[Assumptions (G3) and (G4)]{difonzo2024existence}，可行。特别地，原文中的 \cite[Eqn. (7.8) and (7.9)]{difonzo2024existence} 可修改为：
+	\begin{align}
+		\begin{split}
+			|z(t)-z(s)| &\leq K(1+\sup_{a\leq t\leq b}|z(t)|)|t-s|,
+		\end{split}
+	\end{align}
+	由此可得到改进后的结论。
+\end{proof}
+
+
+
+
+
+
+\Thanks
+
+在完成论文之际，满心感恩。
+
+我尤其要感谢我的导师。论文完成期间，每一步都离不开您的悉心指导。老师不仅在指导论文时面面俱到，还给我们的职业规划提供指导，在我们临近毕业正对找工作迷茫之际支起一盏明灯。也要感谢我成长路上遇到的每一位老师，正是对他们的感恩敬佩，让我坚定地迈上教育这条道路。感恩生命中的遇见，我会带着这份感恩继续前行。
+
+我还要谢谢我的父母，你们用无私的爱与辛勤付出，为我遮风挡雨，是我永远的温暖港湾与前进动力。还要谢谢我的朋友们，在我迷茫困惑、压力巨大时，给予陪伴、鼓励与支持，让我能一路坚持。
+
+%声明
+\newpage
+\makestatement
+
+%\Grade %这一句才是成绩页，上面是填写
+
+
+\end{document}

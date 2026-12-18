@@ -1,0 +1,236 @@
+\begin{thebibliography}{10}
+
+\bibitem{akhtariBabolianNeuenkirch}
+Bahareh Akhtari, Esmail Babolian, and Andreas Neuenkirch.
+\newblock {An Euler scheme for stochastic delay differential equations on
+  unbounded domains: Pathwise convergence}.
+\newblock {\em Discrete \& Continuous Dynamical Systems - B}, 20(1):23--38,
+  2015.
+
+\bibitem{andresgorniewicz1}
+J.~Andres and L.~G\'orniewicz.
+\newblock {\em Topological Fixed Point Principles for Boundary Value Problems,
+  vol. I}.
+\newblock Springer Science+Business Media Dordrecht, 2003.
+
+\bibitem{asaiKloeden}
+Y.~Asai and P.E. Kloeden.
+\newblock Numerical schemes for ordinary delay differential equations with
+  random noise.
+\newblock {\em Applied Mathematics and Computation}, 347:306--318, 2019.
+
+\bibitem{bellen1}
+A.~Bellen and M.~Zennaro.
+\newblock {\em Numerical methods for delay differential equations}.
+\newblock Oxford, New York, 2003.
+
+\bibitem{BGMP2021}
+T.~Bochacik, M.~Go\'cwin, P.~M. Morkisz, and P.~Przyby{\l}owicz.
+\newblock Randomized {R}unge-{K}utta method--{S}tability and convergence under
+  inexact information.
+\newblock {\em J. Complex.}, 65:101554, 2021.
+
+\bibitem{bochacik2}
+T.~Bochacik and P.~Przyby\l owicz.
+\newblock On the randomized {E}uler schemes for {ODEs} under inexact
+  information.
+\newblock {\em Numer. Algor.}, 91:1205--1229, 2022.
+
+\bibitem{Brunner2012}
+H.~Brunner and E.~Hairer.
+\newblock {A general-purpose implicit-explicit Runge-Kutta integrator for delay
+  differential equations}.
+\newblock {\em BIT Numerical Mathematics}, 52(2):293--314, 2012.
+
+\bibitem{Eng_DDEs_1}
+N.~Czy\.z{}ewska, P.~Morkisz, J.~Kusiak, P.~Oprocha, M.~Pietrzyk,
+  P.~Przyby{\l}owicz, {\L}.~Rauch, and D.~Szeliga.
+\newblock On mathematical aspects of evolution of dislocation density in
+  metallic materials.
+\newblock {\em IEEE Access}, 10:86793--86811, 2022.
+
+\bibitem{CZPMPP}
+N.~Czy\.z{}ewska, P.~M. Morkisz, and P.~Przyby{\l}owicz.
+\newblock Approximation of solutions of {DDEs} under nonstandard assumptions
+  via {Euler} scheme.
+\newblock {\em Numer. Algor.}, 91:1829--1854, 2022.
+
+\bibitem{dasilvaMartins2021}
+Guilherme~Tavares da~Silva and Ricardo~Miranda Martins.
+\newblock Dynamics and stability of non-smooth dynamical systems with two
+  switches, 2021.
+
+\bibitem{daun1}
+T.~Daun.
+\newblock On the randomized solution of initial value problems.
+\newblock {\em J. Complex.}, 27:300--311, 2011.
+
+\bibitem{DiDif2017}
+Luca Dieci and Fabio~V. Difonzo.
+\newblock On the inverse of some sign matrices and on the moments sliding
+  vector field on the intersection of several manifolds: Nodally attractive
+  case.
+\newblock {\em Journal of Dynamics and Differential Equations}, 29:1355--1381,
+  2017.
+
+\bibitem{difonzo2024existence}
+Fabio~V. Difonzo, Pawe{\l} Przyby{\l}owicz, and Yue Wu.
+\newblock {Existence, uniqueness and approximation of solutions to
+  Carath{\'e}odory delay differential equations}.
+\newblock {\em Journal of Computational and Applied Mathematics}, 436:115411,
+  2024.
+
+\bibitem{EfimovEtAl2015}
+Denis Efimov, Andrey Polyakov, Leonid Fridman, Wilfrid Perruquetti, and
+  Jean-Pierre Richard.
+\newblock Delayed sliding mode control.
+\newblock {\em Automatica}, 64:37--43, 2016.
+
+\bibitem{Eulalia2001}
+C.~A. Eulalia and C.~Lubich.
+\newblock {An analysis of multistep Runge-Kutta methods for delay differential
+  equations}.
+\newblock {\em Mathematical and Computer Modelling}, 34(10-11):1197--1213,
+  2001.
+
+\bibitem{finogenko2019}
+I.~Finogenko.
+\newblock Method of limiting differential inclusions for nonautonomous
+  discontinuous systems with delay.
+\newblock {\em Proceedings of the Steklov Institute of Mathematics},
+  305:S65--S74, 07 2019.
+
+\bibitem{FJORDHOLM2018916}
+Ulrik~Skre Fjordholm.
+\newblock Sharp uniqueness conditions for one-dimensional, autonomous ordinary
+  differential equations.
+\newblock {\em Comptes Rendus Mathematique}, 356(9):916--921, 2018.
+
+\bibitem{Hale1977}
+J.~K. Hale.
+\newblock {\em Ordinary differential equations}.
+\newblock Academic Press, 1977.
+
+\bibitem{hale1977theory}
+J.~K. Hale.
+\newblock {\em Theory of Functional Differential Equations}.
+\newblock Applied Mathematical Sciences. Springer New York, 1977.
+
+\bibitem{Hale1993IntroductionTF}
+J.~K. Hale and S.~M.~V. Lunel.
+\newblock {\em Introduction to Functional Differential Equations}.
+\newblock Springer-Verlag, New York, 1993.
+
+\bibitem{hein_milla1}
+S.~Heinrich and B.~Milla.
+\newblock The randomized complexity of initial value problems.
+\newblock {\em J. Complex.}, 24:77--88, 2008.
+
+\bibitem{herdamBurns1979}
+T.~L. Herdman and J.~A. Burns.
+\newblock Functional differential equations with discontinuous right hand side.
+\newblock In Stig-Olof Londen and Olof~J. Staffans, editors, {\em Volterra
+  Equations}, pages 99--106, Berlin, Heidelberg, 1979. Springer Berlin
+  Heidelberg.
+
+\bibitem{JeffreyColombo2009}
+{Mike R} Jeffrey and A~Colombo.
+\newblock The two-fold singularity of discontinuous vector fields.
+\newblock {\em SIAM Journal on Applied Dynamical Systems}, 8(2):624--640, 2009.
+
+\bibitem{jen_neuen1}
+A.~Jentzen and A.~Neuenkirch.
+\newblock A random {E}uler scheme for {C}arath\'eodory differential equations.
+\newblock {\em J. Comp. Appl. Math.}, 224:346--359, 2009.
+
+\bibitem{JentzenNeuenkirch}
+Arnulf Jentzen and Andreas Neuenkirch.
+\newblock {A random Euler scheme for Carath{\'e}odory differential equations}.
+\newblock {\em Journal of Computational and Applied Mathematics}, 224:346--359,
+  2009.
+
+\bibitem{BK2006}
+B.~Kacewicz.
+\newblock Almost optimal solution of initial-value problems by randomized and
+  quantum algorithms.
+\newblock {\em J. Complex.}, 22:676--690, 2006.
+
+\bibitem{kainhofer}
+R.~Kainhofer.
+\newblock {QMC} methods for the solution of delay differential equations.
+\newblock {\em Journal of Computational and Applied Mathematics},
+  155(2):239--252, jun 2003.
+
+\bibitem{KloNeu2007}
+P.~E. Kloeden and A.~Neuenkirch.
+\newblock The pathwise convergence of approximation schemes for stochastic
+  differential equations.
+\newblock {\em LMS J. Comput. Math.}, 10:235--253, 2007.
+
+\bibitem{RKYW2017}
+R.~Kruse and Y.~Wu.
+\newblock Error analysis of randomized {R}unge--{K}utta methods for
+  differential equations with time-irregular coefficients.
+\newblock {\em Comput. Methods Appl. Math.}, 17:479--498, 2017.
+
+\bibitem{kruse2017randomized}
+Raphael Kruse and Yue Wu.
+\newblock A randomized milstein method for stochastic differential equations
+  with non-differentiable drift coefficients.
+\newblock {\em arXiv preprint arXiv:1706.09964}, 2017.
+
+\bibitem{Kuehn2004}
+J.~Kuehn.
+\newblock {\em Numerical methods for delay differential equations}.
+\newblock World Scientific Publishing Company, 2004.
+
+\bibitem{novak1}
+E.~Novak.
+\newblock {\em Deterministic and Stochastic Error Bounds in Numerical
+  Analysis}.
+\newblock Lecture Notes in Mathematics, vol. 1349, New York, Springer-Verlag,
+  1988.
+
+\bibitem{PARRAS}
+E.~Pardoux and A.~Rascanu.
+\newblock {\em Stochastic Differential Equations, Backward SDEs, Partial
+  Differential Equations}.
+\newblock Stochastic Modelling and Applied Probability. Springer International
+  Publishing Switzerland, 2014.
+
+\bibitem{PLBR}
+E.~Platen and N.~Bruti-Liberati.
+\newblock {\em Numerical Solution of Stochastic Differential Equations with
+  Jumps in Finance}.
+\newblock Stochastic Modelling and Applied Probability. Springer--Verlag Berlin
+  Heidelberg, 2010.
+
+\bibitem{Song2015}
+Y.~Song and X.~Yang.
+\newblock {A novel explicit two-stage Runge-Kutta method for delay differential
+  equations with constant delay}.
+\newblock {\em Applied Mathematics and Computation}, 272:317--322, 2015.
+
+\bibitem{surkov2008}
+A.~V. Surkov.
+\newblock {On functional-differential equations with discontinuous right-hand
+  side}.
+\newblock {\em Differential Equations}, 44(2):278--281, 2008.
+
+\bibitem{Teixeira1990}
+Marco~Antonio Teixeira.
+\newblock Stability conditions for discontinuous vector fields.
+\newblock {\em Journal of Differential Equations}, 88:15--29, 1990.
+
+\bibitem{Teixeira1993}
+Marco~Antonio Teixeira.
+\newblock Generic bifurcation of sliding vector fields.
+\newblock {\em Journal of Mathematical Analysis and Applications},
+  176:436--457, 1993.
+
+\bibitem{Walther2012}
+H.-O. Walther.
+\newblock {\em Delay differential equations with applications}.
+\newblock Springer Science & Business Media, 2012.
+
+\end{thebibliography}

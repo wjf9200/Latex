@@ -1,0 +1,75 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{brunner1989numerical}
+H.~Brunner, The numerical treatment of volterra integro-differential equations
+  with unbounded delay, Journal of computational and applied mathematics 28
+  (1989) 5--23.
+
+\bibitem{tuncc2016new}
+C.~Tun{\c{c}}, New stability and boundedness results to volterra
+  integro-differential equations with delay, Journal of the Egyptian
+  Mathematical Society 24~(2) (2016) 210--213.
+
+\bibitem{zhang2006general}
+C.~Zhang, S.~Vandewalle, General linear methods for volterra
+  integro-differential equations with memory, SIAM journal on scientific
+  computing 27~(6) (2006) 2010--2031.
+
+\bibitem{enright1997continuous}
+W.~Enright, M.~Hu, Continuous runge-kutta methods for neutral volterra
+  integro-differential equations with delay, Applied Numerical Mathematics
+  24~(2-3) (1997) 175--190.
+
+\bibitem{shakourifar2008numerical}
+M.~Shakourifar, M.~Dehghan, On the numerical solution of nonlinear systems of
+  volterra integro-differential equations with delay arguments, Computing
+  82~(4) (2008) 241.
+
+\bibitem{patade2015new}
+J.~Patade, S.~Bhalekar, A new numerical method based on daftardar-gejji and
+  jafari technique for solving differential equations, World J Modell Simul
+  11~(4) (2015) 256--271.
+
+\bibitem{patade2020novel}
+J.~Patade, S.~Bhalekar, A novel numerical method for solving volterra
+  integro-differential equations, International Journal of Applied and
+  Computational Mathematics 6~(1) (2020) 1--19.
+
+\bibitem{daftardar2006iterative}
+V.~Daftardar-Gejji, H.~Jafari, An iterative method for solving nonlinear
+  functional equations, Journal of Mathematical Analysis and Applications
+  316~(2) (2006) 753--763.
+
+\bibitem{linz1969method}
+P.~Linz, A method for solving nonlinear volterra integral equations of the
+  second kind, Mathematics of Computation 23~(107) (1969) 595--599.
+
+\bibitem{jhinga2018new}
+A.~Jhinga, V.~Daftardar-Gejji, A new finite-difference predictor-corrector
+  method for fractional differential equations, Applied Mathematics and
+  Computation 336 (2018) 418--432.
+
+\bibitem{jhinga2019new}
+A.~Jhinga, V.~Daftardar-Gejji, A new numerical method for solving fractional
+  delay differential equations, Computational and Applied Mathematics 38~(4)
+  (2019) 166.
+
+\bibitem{kumar2020new}
+M.~Kumar, A.~Jhinga, V.~Daftardar-Gejji, New algorithm for solving non-linear
+  functional equations, International Journal of Applied and Computational
+  Mathematics 6~(2) (2020) 26.
+
+\bibitem{jainnumerical}
+M.~Jain, S.~Iyengar, R.~Jain, Numerical methods for scientific and engineering
+  computation new age international, 2003, New Delhi.
+
+\bibitem{lakshmikantham1995theory}
+V.~Lakshmikantham, Theory of integro-differential equations, Vol.~1, CRC press,
+  1995.
+
+\end{thebibliography}

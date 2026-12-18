@@ -1,0 +1,344 @@
+
+\maketitle
+\begin{abstract}
+	本文旨在提出一种求解含时滞非线性 Volterra 型积分微分方程的新数值方法。本文对方程中涉及的积分项采用梯形公式进行近似，并利用 Daftardar–Gejji 和 Jafari 方法（DGJ 方法）求解所得的隐式方程。进一步地，推导了该类方程解的存在唯一性定理，并给出了所提方法的误差与收敛性分析。通过若干数值算例验证了所提方法的有效性。
+	
+	\keywords {函数序列，一致收敛，Python编程}
+	
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{引言}
+
+在过去的几十年中，Volterra 型积分微分方程（Volterra Integro-Differential Equations，VIDEs）被广泛用于各种物理与生物现象的数学建模中。本文研究的是具有记忆效应的 VIDEs，此类方程在遗传现象的数学建模中具有重要应用。含时滞的 Volterra 积分微分方程（Volterra Delay Integro-Differential Equations，VDIDEs）的研究已成为一个活跃的领域。研究发现，与标准的 VIDEs 相比，VDIDEs 在描述实际问题时具有更高的精确性和适用性。因此，学者们在 VDIDEs 的理论分析与数值计算方面进行了广泛的研究。
+
+例如，Brunner \cite{brunner1989numerical} 对 VDIDEs 数值处理的最新进展进行了综述；Cemil Tunc \cite{tuncc2016new} 讨论了其解的稳定性与有界性；Zhang 等人 \cite{zhang2006general} 研究了用于求解 VDIDEs 的一般线性方法；Enright 等人 \cite{enright1997continuous} 则提出了用于求解含时滞中性 Volterra 积分微分方程的显式与隐式 Runge-Kutta 方法。有关更多研究进展，可参考文献 \cite{shakourifar2008numerical,patade2015new,patade2020novel}。
+
+\par 在本文中，我们考虑如下形式的 VDIDE：
+\begin{equation}\label{vide}
+	u'(x) = g(x,u(x)) + \int_{x_0}^x K(x,t, u(t-\tau))\,dt, \quad u(x)=\phi(x), \quad x \in [-\tau,x_0].
+\end{equation}
+
+我们采用 Daftardar-Gejji 和 Jafari \cite{daftardar2006iterative} 提出的分解方法，构造了一种新的高精度、高效率的数值算法，用于求解非线性 VDIDEs。
+
+本文的结构安排如下：第 \ref{Pre} 节给出一些预备知识；第 \ref{nnm} 节介绍所提出的新数值方法；第 \ref{analy} 节给出该方法的理论分析；第 \ref{example} 节通过若干算例验证方法的有效性；最后，第 \ref{concl} 节给出全文的总结。
+\section{预备知识}\label{Pre}
+\subsection{基本定义与符号说明}
+
+本节将讨论一些基本的定义与相关结果。
+
+\begin{definition}\cite{linz1969method}\label{1.11}
+	设 $u_i$ 表示在步长为 $h$ 的情况下，通过某种数值方法对精确解 $u(x_i)$ 的近似。则有：
+	
+	\textbf{(i)} 若且唯若满足
+	\begin{equation}
+		\lim\limits_{h\rightarrow 0} |u(x_i)-u_i| \rightarrow 0, \quad i=1,2,\ldots,N,
+		\label{1.1}
+	\end{equation}
+	该方法称为\textbf{收敛的}。
+	
+	\textbf{(ii)} 若存在有限常数 $\textsc{C}$，使得
+	\begin{equation}
+		|u(x_i)-u_i| \leq \textsc{C}h^m, \quad i=1,2,\ldots,N,
+		\label{1.2}
+	\end{equation}
+	并且 $m$ 为满足此条件的最大整数，则称该方法为\textbf{$m$ 阶方法}。
+\end{definition}
+
+\subsection{Daftardar-Gejji 与 Jafari 方法}\label{djm}
+
+Daftardar-Gejji 与 Jafari（DGJ）在 2006 年提出了一种新的迭代方法，用于求解如下形式的非线性泛函方程 \cite{daftardar2006iterative}：
+\begin{equation}
+	u = g + L(u) + N(u), \label{2.1}
+\end{equation}
+其中 $g$ 为已知函数，$L$ 与 $N$ 分别表示线性算子与非线性算子。  
+DGJ 方法将方程 \eqref{2.1} 的解表示为一个级数形式：
+\begin{equation}
+	u = \sum_{i=0}^\infty u_i, \label{2.2}
+\end{equation}
+其中
+\begin{eqnarray}
+	u_0 &=& g, \nonumber\\
+	u_{m+1} &=& L(u_m) + G_m, \quad m=0,1,2,\ldots, \label{2.6}\\
+	\text{并且}\quad G_m &=& N\!\left(\sum_{j=0}^m u_j\right) - N\!\left(\sum_{j=0}^{m-1} u_j\right), \quad m \geq 1. \nonumber
+\end{eqnarray}
+
+经过 $k$ 次迭代后的近似解可表示为：
+\begin{eqnarray}
+	u = \sum_{i=0}^{k-1} u_i,
+\end{eqnarray}
+其中 $k$ 为合适的正整数。  
+
+DGJ 方法已被众多研究者用于发展新的数值算法，以求解各类微分方程 \cite{jhinga2018new,jhinga2019new,kumar2020new}。
+\section{数值方法}\label{nnm}
+
+在本节中，我们基于 DGJ 分解方法构造一种新的数值算法，用于求解如下形式的 Volterra 时滞积分微分方程（VDIDE）：
+\begin{align}
+	u'(x) &= g(x,u(x)) + \int_{x_0}^x K(x,t, u(t-\tau))dt, \quad u(x_0)=u_0, \label{vd} \\
+	u(x)& = \phi (x), \quad x \in [-\tau, x_0]. \label{vd2}
+\end{align}
+
+将区间 $[-\tau, X]$ 等分为若干小区间，得到网格点 
+$$x_j = jh: j=-M,-M+1,\dots,-1,0,1,\dots,N,$$
+其中 $M$ 与 $N$ 为整数，满足 $N = X/h$ 且 $M = \tau/h$。
+
+对方程 (\ref{vd}) 从 $x=x_j$ 到 $x=x_j+h$ 积分，可得：
+\begin{equation}
+	u({x_j+h}) = u(x_j) + \int_{x_j}^{x_j+h} g(x,u(x)) dx + \int_{x_j}^{x_j+h}  \int_{x_0}^x K(x,t, u(t-\tau))dt dx. \label{2}
+\end{equation}
+
+对式 (\ref{2}) 右侧的积分应用梯形法则 \cite{jainnumerical} 近似，得到：
+\begin{eqnarray}
+	u({x_j+h}) &=& u(x_j) + \frac{h}{2} g(x_j, u_j) + \frac{h^2}{4} \big( K(x_j, x_0, u(x_0-\tau)) + K(x_j, x_j, u(x_j-\tau))\nonumber\\
+	&& + K(x_{j+1}, x_0, u(x_0-\tau))\big) + \frac{h^2}{2}\bigg( \sum_{i=1}^{j-1} K(x_j, x_i, u(x_i-\tau)) \nonumber\\
+	&& +  \sum_{i=1}^j K(x_{j+1}, x_i, u(x_i-\tau))\bigg) + \frac{h}{2} g(x_{j+1}, u_{j+1}) + O(h^3)\nonumber\\
+	&&+ \frac{h^2}{4}  K(x_{j+1}, x_{j+1}, u(x_{j+1}-\tau)).\label{3}
+\end{eqnarray}
+
+若 $u_j$ 表示 $u(x_j)$ 的近似值，则在 $x=x_j$ 处的近似解为：
+\begin{eqnarray}
+	u_{j+1} &=& u_j + \frac{h}{2} g(x_j, u_j) + \frac{h^2}{4} \left( K(x_j, x_0, u(x_{-M})) + K(x_j, x_j, u(x_{j-M})) + K(x_{j+1}, x_0, u(x_{-M}))\right)\nonumber\\
+	&& + \frac{h^2}{2}\left( \sum_{i=1}^{j-1} K(x_j, x_i, u(x_{i-M})) +  \sum_{i=1}^j K(x_{j+1}, x_i, u(x_{i-M}))\right) + \frac{h}{2} g(x_{j+1}, u_{j+1}) \nonumber\\
+	&& + \frac{h^2}{4}  K(x_{j+1}, x_{j+1}, u(x_{j+1-M})).\label{4.1}
+\end{eqnarray}
+
+其中时滞项的近似表示为：
+\begin{eqnarray}
+	u(x_j-\tau) &=& u(jh-Mh)=u((j-M)h)=u(x_{j-M}), \quad j=0,1,\dots,N,\\
+	\text{并且 } u(x_j) &=& \phi(x_j), \quad j=-M,-M+1,\dots,0.
+\end{eqnarray}
+
+式 (\ref{4.1}) 可写为 (\ref{2.1}) 的形式，其中
+\begin{eqnarray*}
+	u &=& u_{j+1},\nonumber\\
+	g &=& u_j + \frac{h}{2} g(x_j, u_j) + \frac{h^2}{4} \left( K(x_j, x_0, u(x_{-M})) + K(x_j, x_j, u(x_{j-M})) + K(x_{j+1}, x_0, u(x_{-M}))\right)\nonumber\\
+	&& + \frac{h^2}{2}\left( \sum_{i=1}^{j-1} K(x_j, x_i, u(x_{i-M})) +  \sum_{i=1}^j K(x_{j+1}, x_i, u(x_{i-M}))\right)  \nonumber\\
+	&& + \frac{h^2}{4}  K(x_{j+1}, x_{j+1}, u(x_{j+1-M})),\\
+	N(u) &=& \frac{h}{2} g(x_{j+1}, u_{j+1}).
+\end{eqnarray*}
+
+应用 DGJ 方法，对式 (\ref{4.1}) 求三项近似解，可得：
+\begin{eqnarray}
+	u_{j+1} &=& u_j + \frac{h}{2} g(x_j, u_j) + \frac{h^2}{4} \bigg( K(x_j, x_0, u_{-M}) + K(x_j, x_j, u_{j-M}) + K(x_{j+1}, x_0, u_{-M})\bigg)\nonumber\\
+	&& + \frac{h^2}{2}\bigg( \sum_{i=1}^{j-1} K(x_j, x_i, u_{i-M}) +  \sum_{i=1}^j K(x_{j+1}, x_i, u_{i-M})\bigg)+ \frac{h^2}{4}  K(x_{j+1}, x_{j+1}, u(x_{j+1-M}))\nonumber\\
+	&& + \frac{h}{2}g\bigg(x_{j+1},  u_j + \frac{h}{2} g(x_j, u_j) + \frac{h^2}{4} \bigg( K(x_j, x_0, u_{-M}) + K(x_j, x_j, u_{j-M}) + K(x_{j+1}, x_0, u_{-M})\bigg)\nonumber\\
+	&& + \frac{h^2}{2}\bigg( \sum_{i=1}^{j-1} K(x_j, x_i, u_{i-M}) +  \sum_{i=1}^j K(x_{j+1}, x_i, u_{i-M})\bigg)+ \frac{h^2}{4}  K(x_{j+1}, x_{j+1}, u(x_{j+1-M}))\nonumber\\
+	&&+ \frac{h}{2}g\bigg(x_{j+1},  u_j + \frac{h}{2} g(x_j, u_j) + \frac{h^2}{4} \bigg( K(x_j, x_0, u_{-M}) + K(x_j, x_j, u_{j-M}) + K(x_{j+1}, x_0, u_{-M})\bigg)\nonumber\\
+	&& + \frac{h^2}{2}\bigg( \sum_{i=1}^{j-1} K(x_j, x_i, u_{i-M}) +  \sum_{i=1}^j K(x_{j+1}, x_i, u_{i-M})\bigg)+ \frac{h^2}{4}  K(x_{j+1}, x_{j+1}, u(x_{j+1-M}))\bigg)\bigg).\nonumber \label{5}
+\end{eqnarray}
+
+若定义：
+\begin{eqnarray}
+	M_1 &=& u_j + \frac{h}{2} g(x_j, u_j) + \frac{h^2}{4} \bigg( K(x_j, x_0, u_{-M}) + K(x_j, x_j, u_{j-M}) + K(x_{j+1}, x_0, u_{-M})\bigg)\nonumber\\
+	&& + \frac{h^2}{2}\bigg( \sum_{i=1}^{j-1} K(x_j, x_i, u_{i-M}) +  \sum_{i=1}^j K(x_{j+1}, x_i, u_{i-M})\bigg)+ \frac{h^2}{4}  K(x_{j+1}, x_{j+1}, u(x_{j+1-M})),\nonumber\\
+	M_2 &=& M_1 +  \frac{h}{2} g(x_{j+1}, M_1), \nonumber
+\end{eqnarray}
+则方程 (\ref{5}) 可化为：
+\begin{eqnarray}
+	u_{j+1}=M_1 + \frac{h}{2} g(x_{j+1}, M_2),\label{9}
+\end{eqnarray}
+这便是我们提出的用于求解 (\ref{vd})-(\ref{vd2}) 形式 VDIDE 的新数值方法（NNM）。
+\section{数值方法的分析}\label{analy}
+\subsection{存在性与唯一性定理}\label{existnce}
+
+以下结果是文献 \cite{patade2020novel} 中定理 (1) 的推广。
+
+\begin{theorem}\label{11}
+	考虑如下 Volterra 型积分微分方程：
+	\begin{eqnarray}
+		u'(x) &=& g(x,u(x)) + \int_{x_0}^x K(x, t,u(t-\tau)) dt,\label{1}\\
+		u(x) &=& \phi(x), \quad x \in [-\tau,x_0].\nonumber
+	\end{eqnarray}
+	假设函数 $g$ 和 $K$ 连续，并满足 Lipschitz 条件：
+	\begin{eqnarray}
+		\parallel g(x, u_1)-g(x, u_2)\parallel &\leq& L_1 \parallel u_1-u_2 \parallel, \\[6pt]
+		\parallel K(x, t, u_1(t-\tau))-K(x, t, u_2(t-\tau))\parallel &\leq& L_2 \parallel u_1(t-\tau)-u_2(t-\tau) \parallel,
+	\end{eqnarray}
+	其中对任意 $\mid x-x_0\mid \leq a, \mid t-x_0\mid \leq a, \parallel u_1 \parallel < \infty, \parallel u_2 \parallel < \infty$ 及 $a>0$，上述不等式均成立。
+	则初值问题 (\ref{1}) 存在唯一解。
+\end{theorem}
+
+\begin{proof}
+	对式 (\ref{1}) 两边积分并利用初始条件，得：
+	\begin{eqnarray*}
+		u(x) &=& u_0+\int_{x_0}^{x}g(z,u(z))dz+\int_{x_0}^{x}\int_{x_0}^{z}K(z,t,u(t-\tau))dt dz\\
+		&=& u_0+\int_{x_0}^{x}\left(g(z,u(z))+\int_{x_0}^{z}K(z,t,u(t-\tau))dt\right)dz\\
+		&=& u_0+\int_{x_0}^{x}G(z,u(z),u(z-\tau))dz,
+	\end{eqnarray*}
+	其中
+	\[
+	G(z,u(z),u(z-\tau)) = g(z,u(z)) + \int_{x_0}^{z}K(z,t,u(t-\tau))dt.
+	\]
+	有如下观察：
+	\begin{enumerate}
+		\item $u_0$ 是常数，因此连续；
+		\item 核函数 $G$ 在 $0 \leq x \leq a$ 上连续，因为 $g$ 和 $K$ 在相同区域内连续；
+		\item $G$ 满足 Lipschitz 条件：
+	\end{enumerate}
+	\begin{equation*}
+		\begin{split}
+			\parallel G(x,u_1(x),&u_1(x-\tau))-G(x,u_2(x),u_2(x-\tau))\parallel\\
+			&=\parallel g(x,u_1(x))+\int_{x_0}^{x}K(x,t,u_1(t-\tau))dt
+			-g(x,u_2(x))-\int_{x_0}^{x}K(x,t,u_2(t-\tau))dt\parallel\\
+			&\leq \parallel g(x,u_1(x))-g(x,u_2(x))\parallel
+			+\parallel\int_{x_0}^{x}\big(K(x,t,u_1(t-\tau))-K(x,t,u_2(t-\tau))\big)dt\parallel\\
+			&\leq L_1 \parallel u_1-u_2 \parallel + a L_2 \parallel u_1(x-\tau)- u_2(x-\tau) \parallel, 
+			\quad (\because \|x-x_0\|\leq a)
+		\end{split}
+	\end{equation*}
+	
+	因此，文献 \cite{patade2020novel} 中定理 (1) 的全部条件均被满足，故初值问题 (\ref{1}) 存在唯一解。
+\end{proof}
+
+\begin{theorem}\label{1.6}
+	假设 $g \in C[I \times \mathbb{R}^n, \mathbb{R}^n]$, $K \in C[I \times I \times \mathbb{R}^n, \mathbb{R}^n]$，并且对于 $x_0 \leq s \leq x \leq x_0 + a$，有
+	\[
+	\int_{s}^x |K(t,s,u(s))| dt \leq N, \quad u \in \Omega = \{\phi \in C[I,\mathbb{R}^n]: \phi(x_0) = x_0 \ \text{且} \ |\phi(x) - u_0| \leq b\}.
+	\]
+	则初值问题 (\ref{1}) 至少存在一个解。
+\end{theorem}
+
+\begin{proof}
+	可以按照文献 \cite{lakshmikantham1995theory} 中的方法证明此结果。
+\end{proof}
+
+\subsection{误差分析}
+\begin{theorem}\label{13}
+	设 $g$ 和 $K$ 在第二和第三个变量上满足 Lipschitz 条件，Lipschitz 常数分别为 $L_1$ 和 $L_2$，且 $g$ 有界，界为 $M > 0$。则数值方法 (\ref{9}) 为三阶方法。
+\end{theorem}
+
+\begin{proof}
+	设 $u_{j+1}$ 为 $u(x_{j+1})$ 的近似值。利用式 (\ref{3}) 和 (\ref{9})，得到
+	\begin{eqnarray*}
+		|u(x_{j+1})-u_{j+1}| &=& \Big|\frac{h}{2} g(x_{j+1}, u_{j+1})-\frac{h}{2} g(x_{j+1}, M_2)\Big| + O(h^3)\\
+		&\leq& \frac{h}{2} L_1 |u_{j+1}-M_2| + O(h^3).
+	\end{eqnarray*}
+	利用式 (\ref{7}) 和 (\ref{9})，可得
+	\begin{eqnarray*}
+		|u(x_{j+1})-u_{j+1}| &\leq& \frac{h}{2} L_1 \Big|\frac{h}{2} g(x_{j+1}, M_2) - \frac{h}{2} g(x_{j+1}, M_1)\Big| + O(h^3)\\
+		&\leq& \frac{h^2}{4} L_1 |g(x_{j+1}, M_2) - g(x_{j+1}, M_1)| + O(h^3)\\
+		&\leq& \frac{h^2}{4} L_1 |M_2 - M_1| + O(h^3)\\
+		&\leq& \frac{h^2}{4} L_1 \cdot \frac{h}{2} |g(x_{j+1}, M_1)| + O(h^3)\\
+		&\leq& h^3 \left(\frac{L_1}{8} |g(x_{j+1}, M_1)|\right) + O(h^3) \leq h^3 \left(\frac{L_1}{8} M\right) + O(h^3)\\
+		&\leq& C h^3,
+	\end{eqnarray*}
+	其中 $C$ 为某个常数。
+	因此，数值方法 (\ref{9}) 为三阶方法。
+\end{proof}
+
+\begin{corollary}\label{14}
+	数值方法 (\ref{9}) 是收敛的。
+\end{corollary}
+
+\begin{proof}
+	根据定理 (\ref{13}) 和定义 (\ref{1.11})，数值方法 (\ref{9}) 是收敛的。
+\end{proof}
+
+\section{示例}\label{example}
+
+\begin{example}\label{ex1}
+	考虑带时滞的线性 VIDE：
+	\begin{align*}
+		u'(x) &= e^{-1}(1-e^{x}) +  u(x) + \int_{0}^x u(t-1)dt,\quad u(0) = 1, \quad 0\le x\le 1,\\
+		u(x) &= e^{x}, \quad x<0.
+	\end{align*}
+\end{example}
+
+精确解为 $u(x) = e^{x}$。
+
+\begin{center}
+	\textbf{表 1} 不同步长 $h$ 下的绝对误差及 CPU 时间\\	
+	\begin{tabular}{cccc}
+		\hline
+		$x$ & $h=0.01$ 绝对误差 & $h=0.02$ 绝对误差 & $h=0.1$ 绝对误差\\
+		& CPU 时间 $0.0523884$ 秒 & CPU 时间 $0.0139188$ 秒 & CPU 时间 $0.0021009$ 秒\\
+		\hline
+		0.1 & $1.98103\times10^{-5}$ & $7.88502\times10^{-5}$ & $1.89658\times10^{-3}$ \\
+		0.2 & $2.15173\times10^{-5}$ & $8.5647\times10^{-5}$ & $2.06066\times10^{-3}$ \\
+		0.3 & $2.34488\times10^{-5}$ & $9.33384\times10^{-5}$ & $2.24651\times10^{-3}$ \\
+		0.4 & $2.5633\times10^{-5}$ & $1.02037\times10^{-4}$ & $2.45688\times10^{-3}$ \\
+		0.5 & $2.81019\times10^{-5}$ & $1.11871\times10^{-4}$ & $2.69489\times10^{-3}$ \\
+		0.6 & $3.08911\times10^{-5}$ & $1.22981\times10^{-4}$ & $2.96401\times10^{-3}$ \\
+		0.7 & $3.40406\times10^{-5}$ & $1.35527\times10^{-4}$ & $3.26816\times10^{-3}$ \\
+		0.8 & $3.75955\times10^{-5}$ & $1.4969\times10^{-4}$ & $3.61174\times10^{-3}$ \\
+		0.9 & $4.16061\times10^{-5}$ & $1.65669\times10^{-4}$ & $3.99966\times10^{-3}$ \\
+		1 & $4.6129\times10^{-5}$ & $1.83692\times10^{-4}$ & $4.43746\times10^{-3}$ \\
+		\hline
+	\end{tabular}
+\end{center}
+\begin{tabular}{ll}
+	\includegraphics[scale=0.55]{Ex101.pdf} & \includegraphics[scale=0.55]{Ex102.pdf}\\
+	图1：对比 $h=0.01$ 时 (\ref{ex1}) 的解 $u(x)$. & 图2：对比 $h=0.02$ 时 (\ref{ex1}) 的解 $u(x)$.\\
+\end{tabular}
+
+\begin{center}
+	\begin{tabular}{c}
+		\includegraphics[scale=0.55]{Ex11.pdf}\\
+		图3：对比 $h=0.1$ 时 (\ref{ex1}) 的解 $u(x)$.\\
+	\end{tabular}
+\end{center}
+
+我们在图1-图3中将数值解与精确解进行了对比，并在表1中给出了绝对误差和 CPU 时间。可以看出，NNM 方法的数值解与精确解非常接近，且该方法具有较高的时间效率。
+
+\begin{example}\label{ex2}
+	考虑带时滞的非线性 VIDE：
+	\begin{align*}
+		u'(x) &= -e^{x}\sinh x +  u(x) + \int_{0}^x u^2(t-1) dt, \quad u(0) = 1, \quad 0\le x\le 1,\\
+		u(x) &= e^{x+1}, \quad x<0.
+	\end{align*}
+\end{example}
+
+精确解为 $u(x) = e^{x+1}$。
+
+\begin{center}
+	\textbf{表2} 不同步长 $h$ 下的绝对误差及 CPU 时间\\	
+	\begin{tabular}{cccc}
+		\hline
+		$x$ & $h=0.01$ 绝对误差 & $h=0.02$ 绝对误差 & $h=0.1$ 绝对误差\\
+		& CPU 时间 $0.0551474$ 秒 & CPU 时间 $0.0158238$ 秒 & CPU 时间 $0.001088$ 秒\\
+		\hline
+		0.1 & $5.39924\times10^{-5}$ & $2.1491\times10^{-4}$ & $5.17093\times10^{-3}$ \\
+		0.2 & $5.91385\times10^{-5}$ & $2.35415\times10^{-4}$ & $5.66983\times10^{-3}$ \\
+		0.3 & $6.54017\times10^{-5}$ & $2.60385\times10^{-4}$ & $6.27996\times10^{-3}$ \\
+		0.4 & $7.30438\times10^{-5}$ & $2.90867\times10^{-4}$ & $7.02773\times10^{-3}$ \\
+		0.5 & $8.2388\times10^{-5}$ & $3.28155\times10^{-4}$ & $7.94573\times10^{-3}$ \\
+		0.6 & $9.38329\times10^{-5}$ & $3.73844\times10^{-4}$ & $9.07421\times10^{-3}$ \\
+		0.7 & $1.0787\times10^{-4}$ & $4.29901\times10^{-4}$ & $1.04628\times10^{-2}$ \\
+		0.8 & $1.25104\times10^{-4}$ & $4.98748\times10^{-4}$ & $1.21727\times10^{-2}$ \\
+		0.9 & $1.4628\times10^{-4}$ & $5.83369\times10^{-4}$ & $1.42792\times10^{-2}$ \\
+		1 & $1.72316\times10^{-4}$ & $6.87436\times10^{-4}$ & $1.68753\times10^{-2}$ \\
+		\hline
+	\end{tabular}
+\end{center}
+\begin{tabular}{ll}
+	\includegraphics[scale=0.55]{Ex201.pdf} & \includegraphics[scale=0.55]{Ex202.pdf}\\
+	Fig.4: Comparison of solutions $u(x)$ of (\ref{ex2}) for $h=0.01$. & Fig.5: Comparison of solutions $u(x)$ of (\ref{ex2}) for $h=0.02$.\\
+\end{tabular}
+
+
+\begin{center}
+	\begin{tabular}{c}
+		\includegraphics[scale=0.55]{Ex21.pdf}\\
+		Fig.6: Comparison of solutions $u(x)$ of (\ref{ex2}) for $h=0.1$.\\
+	\end{tabular}
+\end{center}
+我们在图4-图6中将数值解与精确解进行了对比，并在表2中给出了绝对误差和 CPU 时间。可以看出，NNM 方法的数值解与精确解非常接近，且该方法具有较高的时间效率。
+
+\section{结论}\label{concl}
+本文提出了一种用于求解非线性带时滞 Volterra 积分微分方程（VDIDEs）的新数值方法，其形式为：
+\begin{equation}
+	u'(x) = g(x,u(x)) + \int_{x_0}^x K(x,t, u(t-\tau))dt, \quad u(x)=\phi(x), \ x \in [-\tau,x_0].
+\end{equation}
+同时给出了 VDIDEs 解的存在性与唯一性定理，并对所提出方法进行了误差分析与收敛性分析。通过多个例子验证了该方法的有效性，结果表明数值解与精确解高度一致，且计算效率较高。
+
+\subsection*{致谢}
+Aman Jhinga 感谢印度科学与工业研究委员会（Council of Scientific and Industrial Research, India）提供高级研究奖学金支持。Jayvant Patade 感谢 Savitribai Phule Pune 大学（Pune, India）提供博士后奖学金 [SPPU-PDF/ST/MA/2019/0001]。
+
+\section*{References}
+\bibliography{references}
+\bibliographystyle{acm.bst}
+
+
+

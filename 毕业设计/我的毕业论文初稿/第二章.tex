@@ -1,0 +1,98 @@
+\chapter{预备知识}
+\section{理论的假设}
+本文用 $|\cdot|$ 表示 $\mathbb{R}^d$ 中的欧几里得范数，同时考虑一个完整的概率空间 $(\Omega, \Sigma, \mathbb{P})$，对于随机变量 $X: \Omega \to \mathbb{R}$，记 $\|X\|_p = (\mathbb{E}|X|^p)^{1/p}$，其中 $p \in [2, +\infty)$。
+
+固定时间区间参数 $n \in \mathbb{N}$，对于右侧函数 $f$ 和初值函数 $\varphi(t)$，本文做出以下假设：
+\begin{enumerate}[label=\textbf{(A\arabic*)},ref=(A\arabic*)]
+	\item\label{ass:A1} 对于所有 $ t \in [0, (n+1)\tau] $，有 $ f(t,\cdot,\cdot) \in C(\mathbb{R}^d \times \mathbb{R}^d; \mathbb{R}^d) $，并且对于 $ t \in [-\tau, 0] $，有 $ \varphi \in C([-\tau, 0); \mathbb{R}^d) $。
+	\item\label{ass:A2} 对于所有 $ (x, z) \in \mathbb{R}^d \times \mathbb{R}^d $，$ f(\cdot, x, z) $ 是 Borel 可测的。
+	\item\label{ass:A3} 存在 $ K \in (0, \infty) $，使得对于所有 $ t \in [0, (n+1)\tau] $，$ x, z \in \mathbb{R}^d $，都有
+	\begin{equation}
+		\label{assumpt_a3}
+		|f(t,x,z)| \leq K (1 + |x|)(1 + |z|),
+	\end{equation}
+	\item\label{ass:A4} 存在 $ L \in (0, \infty) $，使得对于所有 $ t \in [0, (n+1)\tau] $，$ x_1, x_2, z \in \mathbb{R}^d $，都有
+	\begin{equation}
+		\label{assumpt_a4}
+		|f(t, x_1, z) - f(t, x_2, z)| \leq L (1 + |z|) |x_1 - x_2|.
+	\end{equation}
+\end{enumerate}
+
+在第3章中，在假设 \ref{ass:A1}-\ref{ass:A4} 下，研究了方程 \eqref{eq:DIDE} 解的存在性和唯一性。接下来，在第4章中，研究了在稍微强一些的假设下，评估随机二阶龙格-库塔方法的误差。具体来说，我们对函数 $ f = (t, x, z) $ 施加了关于 $(t, z)$ 的Hölder连续性假设。
+\section{随机二阶龙格-库塔方法的建立}
+{随机二阶龙格-库塔方法的定义如下。} 记 $(\gamma_k^j)_{j \in \mathbb{N}_0, k \in \mathbb{N}}$ 为来自 $\mathcal{U}(0,1)$ 的独立同分布随机变量，$ N \in \mathbb{N} $，步长 $ h = \tau / N $，时间点 $ t_k^j = j \tau + k h $，以及 $ \theta_{k+1}^j = t_k^j + h \gamma_{k+1}^j $，对于 $ k = 0, 1, \ldots, N $，$ j = -1, 0, 1, \ldots, n $。此外，令 $ h_{k+1}^j := h \gamma_{k+1}^j $，并定义 $ y_k^{-1} = \varphi(t_k^{-1}) $。同时为了对积分项 $\displaystyle \int_{t-\tau}^t x(s)\,ds$进行离散化，本文采取了对在网格点 $t_k^j$ 上引入左矩形近似
+\begin{equation}
+	Z_k^j
+	:=h\sum_{m=0}^{N-1}\widehat y(t_k^j-\tau+mh)
+\end{equation}
+
+其中
+\begin{align}
+	\widehat y(t)=
+	\begin{cases}
+		\varphi(t), & t\in[-\tau,0),\\
+		y_k^j, & t=t_k^j\ge0.
+	\end{cases}
+\end{align}
+
+对于 $j=0$，定义如下：
+
+\begin{align}\label{eqn:rrk_0}
+	\begin{split}
+		&y_0^0 = y_N^{-1}, \\
+		& Z^{0}(\theta_{k+1}^{0})= Z_k^{0}
+		+ h_{k+1}^{0}\bigl(y_k^{0}-y_k^{-1}\bigr), \\
+		&\tilde y_{k+1}^{0}= y_k^{0}+
+		h_{k+1}^{0}f\!\left(t_k^{0},y_k^{0},Z_k^{0}\right), \\
+		&y_{k+1}^{0}= y_k^{0}+ hf\!\left(\theta_{k+1}^{0},
+		\tilde y_{k+1}^{0},
+		Z^{0}(\theta_{k+1}^{0})\right).
+	\end{split}
+\end{align}
+
+
+对于 $j\ge1$，定义如下：
+\begin{align}\label{eqn:rrk_j}
+	\begin{split}
+		&y_0^j = y_N^{j-1}, \\
+		&Z^{j}(\theta_{k+1}^{j})= Z_k^{j}+ h_{k+1}^{j}\bigl(y_k^{j}-y_k^{j-1}\bigr), \\
+		& \tilde y_{k+1}^{j}= y_k^{j}+ h_{k+1}^{j}
+		f\!\left(t_k^{j},y_k^{j},Z_k^{j}\right), \\
+		&y_{k+1}^{j}= y_k^{j}+ hf\!\left(\theta_{k+1}^{j},\tilde y_{k+1}^{j},
+		Z^{j}(\theta_{k+1}^{j})\right).
+	\end{split}
+\end{align}
+
+这里需要注意，对于 $j=1$，式中 $y_k^{j-1}$ 正好对应初始区间上的值$\varphi(t_k^{-1})$。这里的关键部分是积分项的中间近似$Z^{j}(\theta_{k+1}^{j})$，它通过左矩形公式从上一时刻的积分近似$Z_k^{j}$ 更新得到，从而避免回溯整个积分区间，简化了计算过程。将 $Z^{j}(\theta_{k+1}^{j})$ 和 $ \tilde y_{k+1}^{j} $ 分别称为中间延迟积分项和中间项。
+
+{很容易看出，每个随机向量 $ y_k^j $，其中 $ j=0,1,\ldots,n $，$ k=0,1,\ldots,N $，是关于由以下一系列独立随机变量生成的 $ \sigma $-场可测的：
+	\begin{equation}
+		\label{sig_field1}
+		\Bigl\{\theta_1^0, \ldots, \theta_N^0, \ldots, \theta_1^{j-1}, \ldots, \theta_N^{j-1}, \theta_1^j, \ldots, \theta_k^j\Bigr\}.
+	\end{equation}
+	
+	由于时间区间参数 $ n $ 是固定的，随机二阶龙格-库塔方法使用 $ O(N) $ 次对 $ f $ 的评估（在 $ O $ 符号中，常数只依赖于 $ n $，而不依赖于 $ N $）。}
+\section{随机二阶龙格-库塔方法的图示}
+{为了更好地理解随机 RK 的方法，这里展示了图 \ref{fig:RRKj0} 和图 \ref{fig:RRKj1}。图 \ref{fig:RRKj0} 描述了当 $ j = 0 $ 时的情形，而图 \ref{fig:RRKj1} 展示了 $ j \geq 1 $ 的情况，这里展示了$ j = 1 $的情况。在这些图中，使用不同的标记来表示不同的含义：虚线表示赋值；黑色实线和实心圆表示计算方法；彩色实心圆表示在时间 $ t $ 时不同项的值；黑色点表示时间 $ t $ 的值。为了清晰起见，文本的颜色与它们所代表的项的颜色相匹配。
+	
+	在这两张图中，对于任何 $ k \in [0, 1, \ldots, N-1] $，我们需要计算在时间点 $ t_{i+1}^j $ 时的 $ y_{i+1}^j $ 的值。我们假设在 $ t_{i+1}^j $ 之前的所有时间点的 $ y_i^j $ 值已经知道。利用这些已知值，我们可以使用公式 \eqref{eqn:rrk_0}（如果 $ j = 0 $）或公式 \eqref{eqn:rrk_j}（如果 $ j \geq 1 $）来计算在时间点 $ t_{i+1}^j $ 时 $ y_{i+1}^j $ 的值。}
+\clearpage
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}{0.95\textwidth}
+		\includegraphics[width=\textwidth]{龙格库塔示意图1.pdf} 
+		\caption{当$j=0$时}
+		\label{fig:RRKj0}
+	\end{subfigure}
+	
+	%	\vspace{1cm}
+	
+	\begin{subfigure}{0.95\textwidth}
+		\includegraphics[width=\textwidth]{龙格库塔示意图2.pdf} 
+		\caption{当 $j>0$ 和 $j=1$ 时}
+		\label{fig:RRKj1}
+	\end{subfigure}
+	
+	\caption{不同 $j$ 值下随机RK法的可视化展示.}
+	\label{fig:combined}
+\end{figure}

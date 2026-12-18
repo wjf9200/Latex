@@ -1,0 +1,143 @@
+
+
+对公式3.9的推导：
+于是由增长条件 (2.1)
+\begin{equation}
+	|f(t,x,z)| \leq K(1+|x|)(1+|z|).
+	\label{tag1}
+\end{equation}
+
+可得，对任意 $u \in [0,\tau]$，
+\begin{equation}
+	\begin{aligned}
+		|\phi_j'(u)|
+		&= |g_j(u,\phi_j(u))| \\
+		&= |f(u+j\tau,\phi_j(u),z(u+j\tau))| \\
+		&\leq K(1+|\phi_j(u)|)(1+|z(u+j\tau)|) \\
+		&\leq K(1+K_j)(1+K_z).
+	\end{aligned}
+	\label{tag2}
+\end{equation}
+
+这里用到的正是你第一章的假设 (2.1)。
+
+再由绝对连续函数的积分表示，
+\begin{equation}
+	\phi_j(t)-\phi_j(s)=\int_s^t \phi_j'(u)\,du,
+	\label{tag3}
+\end{equation}
+所以
+\begin{equation}
+	\begin{aligned}
+		|\phi_j(t)-\phi_j(s)|
+		&\leq \int_s^t |\phi_j'(u)|\,du \\
+		&\leq \int_s^t K(1+K_j)(1+K_z)\,du \\
+		&= K(1+K_j)(1+K_z)|t-s|.
+	\end{aligned}
+	\label{tag4}
+\end{equation}
+
+因此，更自然的结论应写成
+\begin{equation}
+	|\phi_j(t)-\phi_j(s)| \leq K(1+K_j)(1+K_z)|t-s|,
+	\quad t,s \in [0,\tau].
+	\label{tag5}
+\end{equation}
+
+
+
+
+
+
+
+
+
+
+\section{真实解与辅助解评估上界中部分计算过程}
+\textbf{$S^k_{1,l+1}$的推导：}
+为了简化记号，令$G(s) := g_{l+1}(s, \phi_{l+1}(s)), \quad s \in [0, \tau].$
+那么
+\begin{equation}
+	S_{1,l+1}^k = \sum_{j=1}^k \left( \int_{t_{j-1}^{0}}^{t_j^0} G(s) \, ds - h \, G(\delta_j) \right),
+\end{equation}
+\begin{equation}
+	\xi_j := \int_{t_{j-1}^{0}}^{t_j^0} G(s) \, ds - h \, G(\delta_j),
+\end{equation}
+
+则
+\begin{equation}
+	S_{1,l+1}^k = \sum_{j=1}^k \xi_j.
+\end{equation}
+用 Hölder 连续性估计每个 \(\xi_j\) 的大小,定义$ \beta := \min\{\gamma, \alpha\}. $
+
+
+由引理4.1\(g_{l+1}(\cdot, \phi_{l+1}(\cdot))\)是 \(\beta\)-Hölder 连续）可知：
+\begin{equation}
+	|G(s) - G(t)| \leq \|G\|_{C^{\beta}([0,\tau])} |s-t|^\beta, \quad \forall s, t \in [0, \tau].
+\end{equation}
+
+注意到$ \xi_j = \int_{t_{j-1}}^{t_j} (G(s) - G(\delta_j)) \, ds. $于是
+\begin{equation}
+	|\xi_j| \leq \int_{t_{j-1}}^{t_j} |G(s) - G(\delta_j)| \, ds \leq \|G\|_{C^{\beta}} \int_{t_{j-1}}^{t_j} |s - \delta_j|^\beta \, ds.
+\end{equation}
+
+
+而对任何 \(\delta_j \in [t_{j-1}, t_j]\)，都有粗略上界
+\begin{equation}
+	\int_{t_{j-1}}^{t_j} |s - \delta_j|^\beta \, ds \leq \int_0^h u^\beta \, du = \frac{h^{\beta+1}}{\beta+1}.
+\end{equation}
+
+因此得到一个确定性的估计：
+\begin{equation}
+	|\xi_j| \leq C \|G\|_{C^{\beta}([0, \tau])} h^{\beta+1},
+\end{equation}
+
+其中 \( C = \frac{1}{\beta+1} \)。
+我们要估计的是
+
+\begin{equation}
+	\left\| \max_{1 \leq k \leq N} |S_{1,l+1}^k| \right\|_p = \left\| \max_{1 \leq k \leq N} \left| \sum_{j=1}^k \xi_j \right| \right\|_p.
+\end{equation}
+
+因为 \(\sum_{j=1}^k \xi_j\) 是鞅，应用 Burkholder–Davis–Gundy (BDG) 或 Doob+Burkholder 型不等式：
+\begin{equation}\label{eq:burkholder_inequality}
+	\left\| \max_{1 \leq k \leq N} \left| \sum_{j=1}^k \xi_j \right| \right\|_p \leq c_p \left\| \left( \sum_{j=1}^N \mathbb{E} \left[ \xi_j^2 \mid \mathcal{F}_{j-1} \right] \right)^{1/2} \right\|_p. 
+\end{equation}
+接着用以上式子估计来控制二次项：
+\begin{equation}
+	\xi_j^2 \leq C^2 \| G \|_{C^\beta}^2 h^{2\beta+2}.
+\end{equation}
+于是
+\begin{equation}
+	\sum_{j=1}^N \xi_j^2 \leq N \cdot C^2 \|G\|_{C^\beta}^2 h^{2\beta+2}.
+\end{equation}
+取平方根：
+\begin{equation}
+	\left( \sum_{j=1}^N \xi_j^2 \right)^{1/2} \leq C \|G\|_{C^\beta} \sqrt{N} \, h^{\beta+1}.
+\end{equation}
+代回\eqref{eq:burkholder_inequality}并注意 \( N = \tau / h \)：
+\begin{equation}
+	\sqrt{N} \, h^{\beta+1} = \sqrt{\tau / h} \, h^{\beta+1} = \sqrt{\tau} \, h^{\beta+1/2}.
+\end{equation}
+于是
+\begin{equation}
+	\left\| \max_{1 \leq k \leq N} |S_{1,l+1}^k| \right\|_p \leq c_p \sqrt{\tau} \|G\|_{C^\beta([0,\tau])} h^{\beta+1/2}.
+\end{equation}
+
+
+\textbf{$S^k_{2,l+1}$的推导：}
+
+第四行公式中计算幂函数积分，得到 \((h_j^{l+1})^{\beta+1}\)
+\[
+\leq C_{g(\cdot), l+1} L h \sum_{j=1}^k \beta^{-1} (h_j^{l+1})^{\beta+1}.
+\]
+
+这里 \(\beta = \min\{\gamma, \alpha\}\)。
+\begin{equation}
+	\int_{t_{j-1}^{0}}^{t_{j-1}^{0}+h_j^{l+1}} |s - t_{j-1}^{0}|^\beta \, ds = \int_0^{h_j^{l+1}} u^\beta \, du = \frac{(h_j^{l+1})^{\beta+1}}{\beta+1}.
+\end{equation}
+论文里经常把 \(\frac{1}{\beta+1}\) 粗略写成 \(\beta^{-1}\)，因为都是“吸收到常数里”的做法，严格点写 \((\beta+1)^{-1}\) 更准确，所以就得到这一行。
+
+\begin{equation}
+	\leq C_{g(\cdot), l+1} \beta^{-1} L h N h^{\beta+1}.
+\end{equation}

@@ -1,0 +1,169 @@
+\begin{thebibliography}{10}
+
+\bibitem{andresgorniewicz1}
+J.~Andres and L.~G\'orniewicz.
+\newblock {\em Topological Fixed Point Principles for Boundary Value Problems,
+  vol. I}.
+\newblock Springer Science+Business Media Dordrecht, 2003.
+
+\bibitem{barroso2021meta}
+Connie Barroso, Colleen~M Ganley, Amanda~L McGraw, Elyssa~A Geer, Sara~A Hart,
+  and Mia~C Daucourt.
+\newblock A meta-analysis of the relation between math anxiety and math
+  achievement.
+\newblock {\em Psychological bulletin}, 147(2):134, 2021.
+
+\bibitem{bellen1}
+A.~Bellen and M.~Zennaro.
+\newblock {\em Numerical methods for delay differential equations}.
+\newblock Oxford, New York, 2003.
+
+\bibitem{BGMP2021}
+T.~Bochacik, M.~Go\'cwin, P.~M. Morkisz, and P.~Przyby{\l}owicz.
+\newblock Randomized {R}unge-{K}utta method--{S}tability and convergence under
+  inexact information.
+\newblock {\em J. Complex.}, 65:101554, 2021.
+
+\bibitem{bochacik2}
+T.~Bochacik and P.~Przyby\l owicz.
+\newblock On the randomized {E}uler schemes for {ODEs} under inexact
+  information.
+\newblock {\em Numer. Algor.}, 91:1205--1229, 2022.
+
+\bibitem{Brunner2012}
+H.~Brunner and E.~Hairer.
+\newblock {A general-purpose implicit-explicit Runge-Kutta integrator for delay
+  differential equations}.
+\newblock {\em BIT Numerical Mathematics}, 52(2):293--314, 2012.
+
+\bibitem{Eng_DDEs_1}
+N.~Czy\.z{}ewska, P.~Morkisz, J.~Kusiak, P.~Oprocha, M.~Pietrzyk,
+  P.~Przyby{\l}owicz, {\L}.~Rauch, and D.~Szeliga.
+\newblock On mathematical aspects of evolution of dislocation density in
+  metallic materials.
+\newblock {\em IEEE Access}, 10:86793--86811, 2022.
+
+\bibitem{CZPMPP}
+N.~Czy\.z{}ewska, P.~M. Morkisz, and P.~Przyby{\l}owicz.
+\newblock Approximation of solutions of {DDEs} under nonstandard assumptions
+  via {Euler} scheme.
+\newblock {\em Numer. Algor.}, 91:1829--1854, 2022.
+
+\bibitem{daun1}
+T.~Daun.
+\newblock On the randomized solution of initial value problems.
+\newblock {\em J. Complex.}, 27:300--311, 2011.
+
+\bibitem{difonzo2024existence}
+Fabio~V. Difonzo, Pawe{\l} Przyby{\l}owicz, and Yue Wu.
+\newblock {Existence, uniqueness and approximation of solutions to
+  Carath{\'e}odory delay differential equations}.
+\newblock {\em Journal of Computational and Applied Mathematics}, 436:115411,
+  2024.
+
+\bibitem{Eulalia2001}
+C.~A. Eulalia and C.~Lubich.
+\newblock {An analysis of multistep Runge-Kutta methods for delay differential
+  equations}.
+\newblock {\em Mathematical and Computer Modelling}, 34(10-11):1197--1213,
+  2001.
+
+\bibitem{hale1977theory}
+J.~K. Hale.
+\newblock {\em Theory of Functional Differential Equations}.
+\newblock Applied Mathematical Sciences. Springer New York, 1977.
+
+\bibitem{Hale1993IntroductionTF}
+J.~K. Hale and S.~M.~V. Lunel.
+\newblock {\em Introduction to Functional Differential Equations}.
+\newblock Springer-Verlag, New York, 1993.
+
+\bibitem{hein_milla1}
+S.~Heinrich and B.~Milla.
+\newblock The randomized complexity of initial value problems.
+\newblock {\em J. Complex.}, 24:77--88, 2008.
+
+\bibitem{jen_neuen1}
+A.~Jentzen and A.~Neuenkirch.
+\newblock A random {E}uler scheme for {C}arath\'eodory differential equations.
+\newblock {\em J. Comp. Appl. Math.}, 224:346--359, 2009.
+
+\bibitem{BK2006}
+B.~Kacewicz.
+\newblock Almost optimal solution of initial-value problems by randomized and
+  quantum algorithms.
+\newblock {\em J. Complex.}, 22:676--690, 2006.
+
+\bibitem{RKYW2017}
+R.~Kruse and Y.~Wu.
+\newblock Error analysis of randomized {R}unge--{K}utta methods for
+  differential equations with time-irregular coefficients.
+\newblock {\em Comput. Methods Appl. Math.}, 17:479--498, 2017.
+
+\bibitem{kruse2017randomized}
+Raphael Kruse and Yue Wu.
+\newblock A randomized milstein method for stochastic differential equations
+  with non-differentiable drift coefficients.
+\newblock {\em arXiv preprint arXiv:1706.09964}, 2017.
+
+\bibitem{Kuehn2004}
+J.~Kuehn.
+\newblock {\em Numerical methods for delay differential equations}.
+\newblock World Scientific Publishing Company, 2004.
+
+\bibitem{PARRAS}
+E.~Pardoux and A.~Rascanu.
+\newblock {\em Stochastic Differential Equations, Backward SDEs, Partial
+  Differential Equations}.
+\newblock Stochastic Modelling and Applied Probability. Springer International
+  Publishing Switzerland, 2014.
+
+\bibitem{PLBR}
+E.~Platen and N.~Bruti-Liberati.
+\newblock {\em Numerical Solution of Stochastic Differential Equations with
+  Jumps in Finance}.
+\newblock Stochastic Modelling and Applied Probability. Springer--Verlag Berlin
+  Heidelberg, 2010.
+
+\bibitem{Song2015}
+Y.~Song and X.~Yang.
+\newblock {A novel explicit two-stage Runge-Kutta method for delay differential
+  equations with constant delay}.
+\newblock {\em Applied Mathematics and Computation}, 272:317--322, 2015.
+
+\bibitem{1998000026.nh}
+冯象初.
+\newblock {\em 偏微分方程的小波分析方法}.
+\newblock PhD thesis, 西安电子科技大学, 1998.
+
+\bibitem{KJFT202304032}
+史周晰 and 赵临龙.
+\newblock 一类常微分方程的解法研究与推广.
+\newblock {\em 科技风}, (04):98--100, 2023.
+
+\bibitem{JAXK20251022002}
+周艳平, 陈艳萍, 陈振荣, and 秦芳芳.
+\newblock Caputo型分数阶积分微分方程的配置方法.
+\newblock {\em 中国科学:数学}, pages 1--14.
+
+\bibitem{1014403362.nh}
+徐宇锋.
+\newblock {\em 广义分数阶微积分中若干问题的研究}.
+\newblock PhD thesis, 中南大学, 2014.
+
+\bibitem{JGSS201906003}
+胡彦霞.
+\newblock 一阶常微分方程积分因子解法.
+\newblock {\em 井冈山大学学报(自然科学版)}, 40(06):6--10, 2019.
+
+\bibitem{XUSJ200803010}
+陈伟.
+\newblock 解一阶线性常微分方程的积分因子法.
+\newblock {\em 高等数学研究}, (03):27--28, 2008.
+
+\bibitem{XUSJ200703003}
+鲜大权.
+\newblock 一阶线性常微分方程解法及教学.
+\newblock {\em 高等数学研究}, (03):12--14+33, 2007.
+
+\end{thebibliography}

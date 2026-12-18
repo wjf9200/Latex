@@ -1,0 +1,195 @@
+% !TEX TS-program = xelatex
+% !TEX encoding = UTF-8 Unicode
+
+% \documentclass[AutoFakeBold]{LZUThesis}
+\documentclass[AutoFakeBold]{LZUThesis}
+%\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{graphicx}
+%\usepackage{showframe} %生成边框
+%\usepackage{subfigure}
+\usepackage{subcaption} %插入子图
+
+
+
+\begin{document}
+
+
+%=====%
+%
+%封皮页填写内容
+%
+%=====%
+
+% 标题样式 使用 \title{{}}; 使用时必须保证至少两个外侧括号
+%  如： 短标题 \title{{第一行}},  
+% 	      长标题 \title{{第一行}{第二行}}
+%             超长标题\tiitle{{第一行}{...}{第N行}}
+
+\title{{用于非线性 Volterra 时滞积分-微分方程的 Runge–Kutta 方法稳定性分析}}
+
+
+
+% 标题样式 使用 \entitle{{}}; 使用时必须保证至少两个外侧括号
+%  如： 短标题 \entitle{{First row}},  
+% 	      长标题 \entitle{{First row}{ Second row}}
+%             超长标题\entitle{{First row}{...}{ Next N row}}
+% 注意：  英文标题多行时 需要在开头加个空格 防止摘要标题处英语单词粘连。
+\entitle{{Studies in Analytic }}
+
+\author{吴建锋}
+\major{数学与应用数学（师范）}
+\advisor{蒋宜蓉}
+\college{数学科学学院}
+\grade{2022数学与应用数学（师范）01班}
+\studentnumber{202213141001818}
+\titleone{随机龙格-库塔方法求解一类非定常}
+\titletwo{时滞微分积分方程}
+\professionaltitle{教授}
+
+\maketitle
+
+%==============================%
+% ↓ ↓ ↓ 诚信说明页 授权说明书
+%==============================%
+
+% 1. 可以调整签字的宽度，现在是40
+% 2. 去掉raisebox的相关注释(注意上下大括号对应)，可以改变-5那个数字调整签名和横线的上下位置
+
+% 你的签名，signature.pdf 改为你的签名文件名，
+\mysignature{
+	% \raisebox{-5pt}{
+		\includegraphics[width=60pt]{我的签名.jpg}
+		% }
+}
+%% 你手写的日期，signature.pdf 改为你的手写的日期文件名
+\mytime{
+	% \raisebox{-5pt}{
+		\includegraphics[width=90pt]{我的日期.jpg}
+		% }
+}
+% 老师的手写签名，signature.pdf 改为老师的手写签名文件名
+%\supervisorsignature{
+%	% \raisebox{-5pt}{
+%		\includegraphics[width=40pt]{signature.pdf}
+%		% }
+%}
+% 老师手写的时间，signature.pdf 改为老师的手写的日期文件名
+%\teachertime{
+%	% \raisebox{-5pSt}{
+%		\includegraphics[width=40pt]{signature.pdf}
+%		% }
+%}
+% 老师手写的成绩
+%\recommendedgrade{
+%	% \raisebox{-5pt}{
+%		\includegraphics[width=40pt]{signature.pdf}
+%		% }
+%}
+
+
+
+%==============================%
+% ↑ ↑ ↑ 诚信说明页 授权说明书
+%==============================%
+%\makestatement
+
+%=====%
+%论文（设计）成绩：注意2007的模板要求，成绩页在最后，2021要求成绩页在摘要前面
+%=====%
+
+% 下面这些注释掉可以去掉成绩、评语什么的
+%\supervisorcomment{导师评价你人很好}
+%
+%\committeecomment{优秀}
+%%
+%\finalgrade{100}
+%% 上面这些注释掉可以去掉成绩、评语什么的
+%
+%
+
+%\clearpage
+%\pagestyle{empty} % 强制目录页不显示页码
+\tableofcontents
+\thispagestyle{empty} % 额外保险
+
+%\tableofcontents
+
+
+\frontmatter
+%中文摘要
+\ZhAbstract{本文研究了一类非线性 Volterra 时滞积分-微分方程的刚性系统上 Runge–Kutta 方法的稳定性问题。文中考虑两类方法：其一是将 Runge–Kutta 方法与复合求积公式相结合的扩展方法；其二是将 Runge–Kutta 方法与 Pouzet 型求积技术相结合的扩展方法。针对这两类方法，本文分别推导了其全局稳定性与渐近稳定性的判别准则。}{延迟积分微分方程，随机二阶龙格库塔，误差界}
+
+
+%英文摘要
+\EnAbstract{In this paper we investigate the existence, uniqueness and approximation of solutions of delay differential equations (DDEs) with the right-hand side functions $f=f(t,x,z)$ that are Lipschitz continuous with respect to $x$ but only H\"older continuous with respect to $(t,z)$. We give a construction of the  randomized two-stage Runge-Kutta scheme for DDEs and investigate its upper error bound in the $L^p(\Omega)$-norm for $p\in [2,+\infty)$. Finally, we report on results of numerical experiments.}
+{analytical philosophy; Chinese philosophers; philosophical analysis;
+    dialogue in philosophy.
+}
+
+%生成目录
+%\tableofcontents
+% 下面这个包含图表目录
+%\customcontent
+
+
+% % 部分同学需要专业术语注释表，* 表示不加入目录
+% \chapter*{专业术语注释表}
+% \begin{longtable}{lll}
+%   \caption*{缩略词说明}\\
+%   SS & Spread Spectrum & 扩展频谱 \\
+%   PAPR & Peak to Average Power Ratio & 峰均比\\
+%   DCSK & Differential Chaos Shift Keying &差分混移位键控\\
+%   dasd & fdhfudw eqwrqw fasfasfs fewev wqfwefew &\tabincell{l}{太长了\\换行一下}\\
+% \end{longtable}
+
+
+%文章主体
+\mainmatter
+
+
+
+% ！学校要求的规范，绪论是单独的，不是第一章，但是老师们都是让作为第一章，这里我把它放在了论文里，如果你要让在外面，只需要把上面的 \mainmatter 这一句话放在“绪论内容后面，正文第一章前面”即可，也就是 \chapter{latex部分用法简介} 这一句话上面
+
+
+
+
+\input{随机欧拉法.tex}
+
+%论文后部
+\backmatter
+
+
+%=======%
+%引入参考文献文件
+%=======%
+%\printbib
+%\bibliographystyle{unsrt}
+\nocite{JAXK20251022002,JGSS201906003,KJFT202304032,XUSJ200703003,1014403362.nh,1998000026.nh,XUSJ200803010}
+\printbib
+%\bibliographystyle{plain}
+%\bibliography{reference}
+ %显示数据库中有的，但是正文没有引用的文献
+
+
+
+%\Appendix  %%%附录
+
+
+
+%\Thanks
+%
+%在完成论文之际，满心感恩。
+%
+%我尤其要感谢我的导师。论文完成期间，每一步都离不开您的悉心指导。老师不仅在指导论文时面面俱到，还给我们的职业规划提供指导，在我们临近毕业正对找工作迷茫之际支起一盏明灯。也要感谢我成长路上遇到的每一位老师，正是对他们的感恩敬佩，让我坚定地迈上教育这条道路。感恩生命中的遇见，我会带着这份感恩继续前行。
+%
+%我还要谢谢我的父母，你们用无私的爱与辛勤付出，为我遮风挡雨，是我永远的温暖港湾与前进动力。还要谢谢我的朋友们，在我迷茫困惑、压力巨大时，给予陪伴、鼓励与支持，让我能一路坚持。
+
+%声明
+\newpage
+\makestatement
+
+%\Grade %这一句才是成绩页，上面是填写
+
+
+\end{document}

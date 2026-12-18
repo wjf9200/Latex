@@ -1,0 +1,51 @@
+This is BibTeX, Version 0.99d (TeX Live 2022)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: template.aux
+The style file: plain.bst
+Database file #1: reference.bib
+Warning--there's a number but no volume in KJFT202304032
+Warning--empty year in JAXK20251022002
+Warning--there's a number but no volume in XUSJ200803010
+Warning--there's a number but no volume in XUSJ200703003
+You've used 29 entries,
+            2118 wiz_defined-function locations,
+            687 strings with 8342 characters,
+and the built_in function-call counts, 8852 in all, are:
+= -- 868
+> -- 403
+< -- 1
++ -- 163
+- -- 130
+* -- 607
+:= -- 1538
+add.period$ -- 90
+call.type$ -- 29
+change.case$ -- 143
+chr.to.int$ -- 0
+cite$ -- 33
+duplicate$ -- 326
+empty$ -- 699
+format.name$ -- 130
+if$ -- 1819
+int.to.chr$ -- 0
+int.to.str$ -- 29
+missing$ -- 34
+newline$ -- 148
+num.names$ -- 58
+pop$ -- 140
+preamble$ -- 1
+purify$ -- 123
+quote$ -- 0
+skip$ -- 206
+stack$ -- 0
+substring$ -- 561
+swap$ -- 34
+text.length$ -- 1
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 102
+warning$ -- 4
+while$ -- 85
+width$ -- 31
+write$ -- 316
+(There were 4 warnings)
